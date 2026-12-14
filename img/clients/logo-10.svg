@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" width="220" height="80" role="img" aria-label="VECTRA RETAIL">
+  <circle cx="33" cy="40" r="14" fill="none" stroke="#be185d" stroke-width="5"/><circle cx="48" cy="40" r="14" fill="none" stroke="#ec4899" stroke-width="5"/>
+  <text x="74" y="40" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="0.8" fill="#be185d">VECTRA</text>
+  <text x="74" y="56" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#64748b">RETAIL</text>
+</svg>

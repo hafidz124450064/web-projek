@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" width="220" height="80" role="img" aria-label="KENSINGTON SUITES">
+  <polygon points="40,16 58,26 58,46 40,56 22,46 22,26" fill="#9a7b2c"/><polygon points="40,24 50,30 50,42 40,48 30,42 30,30" fill="#ca8a04"/>
+  <text x="74" y="40" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="0.8" fill="#9a7b2c">KENSINGTON</text>
+  <text x="74" y="56" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#64748b">SUITES</text>
+</svg>

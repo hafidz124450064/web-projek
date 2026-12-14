@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" width="220" height="80" role="img" aria-label="AURELIA GROUP">
+  <path d="M40 16L60 24V40C60 52 51 60 40 64C29 60 20 52 20 40V24L40 16Z" fill="#0f4c81"/><path d="M40 23L52 28V39C52 47 47 53 40 56V23Z" fill="#1d4ed8"/>
+  <text x="74" y="40" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="0.8" fill="#0f4c81">AURELIA</text>
+  <text x="74" y="56" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#64748b">GROUP</text>
+</svg>

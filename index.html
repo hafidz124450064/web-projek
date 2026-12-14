@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description"
+      content="Culpa est consectetur incididunt enim ullamco consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat officia.">
+   <title>Projek Web &amp; Hafidz</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+   <!-- Bootstrap 5.3 -->
+   <link href="css/bootstrap.min.css" rel="stylesheet" />
+   <!-- AOS Animate on Scroll -->
+   <link href="css/aos.css" rel="stylesheet" />
+   <!-- Swiper -->
+   <link href="css/swiper-bundle.min.css" rel="stylesheet" />
+   <!-- Font Awesome -->
+   <link rel="stylesheet" href="css/all.min.css" />
+   <!-- Magnific Popup CSS -->
+   <link rel="stylesheet" href="css/magnific-popup.css" />
+   <!-- Style CSS -->
+   <link rel="stylesheet" href="css/style.css" />
+   <style>
+      .port-card {
+         overflow: hidden;
+         display: flex;
+         flex-direction: column;
+      }
+
+      .port-vis {
+         height: 155px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         position: relative;
+         background: var(--bg3);
+         border-bottom: 1px solid var(--bd);
+      }
+
+      .port-vis::before {
+         content: "";
+         position: absolute;
+         inset: 0;
+         background: linear-gradient(135deg, rgba(220, 237, 38, 0.16), rgba(139, 195, 36, 0.08));
+      }
+
+      .port-badge {
+         position: absolute;
+         top: 14px;
+         right: 14px;
+         z-index: 2;
+         font-size: 0.7rem;
+         font-weight: 600;
+         padding: 3px 10px;
+         border-radius: 100px;
+         background: rgba(52, 211, 153, 0.14);
+         color: #34d399;
+         border: 1px solid rgba(52, 211, 153, 0.25);
+      }
+
+      .port-ico {
+         width: 58px;
+         height: 58px;
+         border-radius: 16px;
+         background: var(--grad);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: var(--on-grad);
+         font-size: 1.4rem;
+         position: relative;
+         z-index: 2;
+         box-shadow: 0 10px 28px rgba(220, 237, 38, 0.28);
+      }
+
+      .pf-btn {
+         padding: 7px 16px;
+         border-radius: 100px;
+         font-size: 0.82rem;
+         font-weight: 600;
+         border: 1px solid var(--bd2);
+         background: transparent;
+         color: var(--tx2);
+         cursor: pointer;
+         transition: 0.25s;
+      }
+
+      .pf-btn:hover,
+      .pf-btn.active {
+         background: var(--grad);
+         color: var(--on-grad);
+         border-color: transparent;
+         box-shadow: 0 6px 20px rgba(220, 237, 38, 0.25);
+      }
+
+      .team-av {
+         width: 72px;
+         height: 72px;
+         border-radius: 20px;
+         background: var(--grad);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: var(--on-grad);
+         font-size: 1.35rem;
+         font-weight: 700;
+         margin: 0 auto 16px;
+         box-shadow: 0 10px 26px rgba(220, 237, 38, 0.24);
+      }
+
+      .cinfo-ico {
+         width: 44px;
+         height: 44px;
+         border-radius: 12px;
+         background: rgba(220, 237, 38, 0.12);
+         border: 1px solid rgba(220, 237, 38, 0.24);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: var(--pur);
+         flex-shrink: 0;
+      }
+
+      .snap-pane {
+         display: none;
+      }
+
+      .snap-pane.active {
+         display: block;
+         animation: fadeIn 0.3s ease;
+      }
+
+      .form-ok {
+         background: rgba(52, 211, 153, 0.12);
+         border: 1px solid rgba(52, 211, 153, 0.3);
+         color: #34d399;
+         border-radius: 12px;
+         padding: 12px 16px;
+         font-size: 0.86rem;
+         display: none;
+         margin-bottom: 14px;
+      }
+
+      .lang-menu {
+         background: var(--bg2);
+         border: 1px solid var(--bd2);
+         border-radius: 14px;
+         padding: 6px;
+         min-width: 195px;
+         box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      }
+
+      .lang-opt {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         width: 100%;
+         padding: 8px 12px;
+         border: none;
+         border-radius: 9px;
+         background: transparent;
+         color: var(--tx2);
+         font-size: 0.84rem;
+         font-weight: 500;
+         text-align: left;
+         cursor: pointer;
+         transition: 0.18s;
+      }
+
+      .lang-opt:hover {
+         background: rgba(220, 237, 38, 0.12);
+         color: var(--tx);
+      }
+
+      .lang-opt.active {
+         background: rgba(220, 237, 38, 0.18);
+         color: var(--pur);
+         font-weight: 600;
+      }
+
+      .gif-frame {
+         border-radius: 14px;
+         overflow: hidden;
+         border: 1px solid rgba(220, 237, 38, 0.25);
+         background: var(--bg2);
+         box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+         transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .gif-frame:hover {
+         transform: translateY(-3px);
+         border-color: rgba(220, 237, 38, 0.55);
+         box-shadow: 0 18px 46px rgba(220, 237, 38, 0.2);
+      }
+
+      .gif-frame img {
+         width: 100%;
+         height: auto;
+         display: block;
+      }
+
+      .gc .ftico,
+      .gc .port-ico {
+         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      }
+
+      .gc:hover .ftico,
+      .gc:hover .port-ico {
+         transform: scale(1.08) rotate(-3deg);
+         box-shadow: 0 12px 30px rgba(220, 237, 38, 0.32);
+      }
+
+      @keyframes floatGentle {
+
+         0%,
+         100% {
+            transform: translateY(0);
+         }
+
+         50% {
+            transform: translateY(-5px);
+         }
+      }
+
+      .float-badge {
+         animation: floatGentle 4s ease-in-out infinite;
+      }
+
+      /* IconScout Lottie-style vector stage */
+      .lottie-stage {
+         position: relative;
+         border-radius: 18px;
+         padding: 14px;
+         background: radial-gradient(circle at 30% 25%, rgba(220, 237, 38, 0.16), rgba(139, 195, 36, 0.08) 55%, var(--bg3) 100%);
+         border: 1px solid var(--bd2);
+         overflow: hidden;
+      }
+
+      .lottie-stage svg {
+         width: 100%;
+         height: auto;
+         display: block;
+      }
+
+      @keyframes ltFloat {
+
+         0%,
+         100% {
+            transform: translateY(0px);
+         }
+
+         50% {
+            transform: translateY(-8px);
+         }
+      }
+
+      @keyframes ltFloatAlt {
+
+         0%,
+         100% {
+            transform: translateY(0px);
+         }
+
+         50% {
+            transform: translateY(6px);
+         }
+      }
+
+      @keyframes ltBob {
+
+         0%,
+         100% {
+            transform: translateY(0px) rotate(0deg);
+         }
+
+         50% {
+            transform: translateY(-4px) rotate(0.8deg);
+         }
+      }
+
+      @keyframes ltSpin {
+         from {
+            transform: rotate(0deg);
+         }
+
+         to {
+            transform: rotate(360deg);
+         }
+      }
+
+      @keyframes ltSpinRev {
+         from {
+            transform: rotate(360deg);
+         }
+
+         to {
+            transform: rotate(0deg);
+         }
+      }
+
+      @keyframes ltDash {
+         to {
+            stroke-dashoffset: -48;
+         }
+      }
+
+      @keyframes ltBarScale {
+
+         0%,
+         100% {
+            transform: scaleY(0.72);
+         }
+
+         50% {
+            transform: scaleY(1.06);
+         }
+      }
+
+      @keyframes ltPulse {
+
+         0%,
+         100% {
+            opacity: 0.55;
+            transform: scale(0.95);
+         }
+
+         50% {
+            opacity: 1;
+            transform: scale(1.06);
+         }
+      }
+
+      .lt-float {
+         animation: ltFloat 3.8s ease-in-out infinite;
+      }
+
+      .lt-float-alt {
+         animation: ltFloatAlt 4.4s ease-in-out infinite;
+      }
+
+      .lt-bob {
+         animation: ltBob 3.2s ease-in-out infinite;
+         transform-origin: center;
+      }
+
+      .lt-spin {
+         animation: ltSpin 10s linear infinite;
+         transform-box: fill-box;
+         transform-origin: center;
+      }
+
+      .lt-spin-rev {
+         animation: ltSpinRev 8s linear infinite;
+         transform-box: fill-box;
+         transform-origin: center;
+      }
+
+      .lt-dash {
+         stroke-dasharray: 8 8;
+         animation: ltDash 2.2s linear infinite;
+      }
+
+      .lt-bar {
+         transform-box: fill-box;
+         transform-origin: bottom;
+         animation: ltBarScale 2.4s ease-in-out infinite;
+      }
+
+      .lt-bar-2 {
+         animation-delay: 0.3s;
+      }
+
+      .lt-bar-3 {
+         animation-delay: 0.6s;
+      }
+
+      .lt-bar-4 {
+         animation-delay: 0.9s;
+      }
+
+      .lt-bar-5 {
+         animation-delay: 1.2s;
+      }
+
+      .lt-pulse {
+         transform-box: fill-box;
+         transform-origin: center;
+         animation: ltPulse 2.6s ease-in-out infinite;
+      }
+
+      /* Mobile responsiveness safeguards */
+      #company-profile,
+      #company-profile>section,
+      #company-profile>footer {
+         max-width: 100%;
+         overflow-x: hidden;
+      }
+
+      .dgrid>div,
+      .stpill,
+      .dtbar {
+         min-width: 0;
+      }
+
+      #mbmenu {
+         max-height: calc(100vh - var(--nav) - 34px);
+         overflow-y: auto;
+      }
+
+      @media (max-width: 575px) {
+         #nbar {
+            top: 10px;
+            width: calc(100% - 16px);
+            height: 60px;
+            padding: 0 10px 0 12px;
+            border-radius: 999px;
+         }
+
+         #mbmenu {
+            top: 78px;
+            left: 8px;
+            right: 8px;
+            border-radius: 22px;
+            max-height: calc(100vh - 90px);
+         }
+
+         #siteLogoImg {
+            width: 28px !important;
+            height: 28px !important;
+         }
+
+         #siteBrandNav {
+            max-width: 122px;
+            font-size: 0.88rem;
+            letter-spacing: -0.025em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block;
+         }
+
+         #nbar .gap-2 {
+            gap: 0.28rem !important;
+         }
+
+         #langBtn,
+         #sndbtn,
+         #thbtn,
+         #mbtog {
+            height: 34px !important;
+            min-height: 34px !important;
+            border-radius: 999px !important;
+         }
+
+         #sndbtn,
+         #thbtn,
+         #mbtog {
+            width: 34px !important;
+            padding: 0 !important;
+         }
+
+         .dwrap {
+            border-radius: 18px;
+         }
+
+         .dtbar {
+            padding: 10px 12px;
+         }
+      }
+
+      .client-logo-card {
+         background: #ffffff;
+         border: 1.5px solid var(--bd);
+         border-radius: 16px;
+         padding: 16px;
+         height: 112px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .client-logo-card:hover {
+         transform: translateY(-3px);
+         border-color: var(--pur);
+         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      }
+
+      .client-logo-card img {
+         max-width: 100%;
+         max-height: 68px;
+         width: auto;
+         height: auto;
+         object-fit: contain;
+         display: block;
+      }
+   </style>
+</head>
+
+<body>
+   <!-- ======================== COMPANY PROFILE ======================== -->
+   <div id="company-profile">
+      <!-- NAVBAR -->
+      <nav id="nbar">
+         <div class="d-flex align-items-center justify-content-between w-100">
+            <a href="#hero" class="d-flex align-items-center gap-2 flex-shrink-0"
+               style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx);white-space:nowrap">
+               <img id="siteLogoImg" src="img/logo.avif" alt="AdiJasaKreasi Logo"
+                  style="width:36px;height:36px;object-fit:contain;border-radius:999px;flex-shrink:0">
+               <span id="siteBrandNav">AdiJasaKreasi</span>
+            </a>
+            <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+               <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+               <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
+               <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Clients</a>
+               <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Testimonials</a>
+               <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+               <button type="button" class="boc d-none d-sm-inline-flex align-items-center gap-1 px-3" id="fontBtn"
+                  onclick="toggleFontSize()"
+                  style="height:40px;min-height:40px;border-radius:999px;font-size:.84rem;font-weight:700"
+                  aria-label="Toggle larger text" title="Perbesar / Perkecil Ukuran Teks">
+                  <i class="fa-solid fa-font"></i><span>A+</span>
+               </button>
+               <div class="dropdown">
+                  <button class="boc d-flex align-items-center gap-2 px-2 px-sm-3" id="langBtn" type="button"
+                     data-bs-toggle="dropdown" aria-expanded="false"
+                     style="height:40px;min-height:40px;border-radius:999px;font-size:.82rem;font-weight:600"
+                     aria-label="Select language" title="Translate Language">
+                     <i class="fa-solid fa-globe" style="color:var(--pur)"></i>
+                     <span id="langCode">EN</span>
+                     <i class="fa-solid fa-chevron-down fa-xs" style="opacity:.7"></i>
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-end lang-menu" aria-labelledby="langBtn">
+                     <button type="button" class="lang-opt active" data-lang="en" onclick="setLanguage('en')">
+                        <span>English</span><span style="font-size:.72rem;opacity:.7">EN</span>
+                     </button>
+                     <button type="button" class="lang-opt" data-lang="id" onclick="setLanguage('id')">
+                        <span>Bahasa Indonesia</span><span style="font-size:.72rem;opacity:.7">ID</span>
+                     </button>
+                     <button type="button" class="lang-opt" data-lang="zh" onclick="setLanguage('zh')">
+                        <span>&#20013;&#25991; (Mandarin)</span><span style="font-size:.72rem;opacity:.7">ZH</span>
+                     </button>
+                  </div>
+               </div>
+               <button class="boc d-flex align-items-center justify-content-center" id="sndbtn"
+                  style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px"
+                  aria-label="Toggle click sound" title="Toggle click sound">
+                  <i class="fa-solid fa-volume-high" id="sndOnI"></i>
+                  <i class="fa-solid fa-volume-xmark" id="sndOffI" style="display:none"></i>
+               </button>
+               <button class="boc d-flex align-items-center justify-content-center" id="thbtn"
+                  style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px"
+                  aria-label="Toggle theme">
+                  <i class="fa-solid fa-sun" id="suni" style="display:none"></i>
+                  <i class="fa-solid fa-moon" id="mooni"></i>
+               </button>
+               <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog"
+                  style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
+                  <i class="fa-solid fa-bars" id="barIcon"></i>
+                  <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
+               </button>
+            </div>
+         </div>
+      </nav>
+
+      <!-- MOBILE MENU -->
+      <div id="mbmenu">
+         <a href="#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+            data-i18n="nav_about">About</a>
+         <a href="#services" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+            data-i18n="nav_services">Services</a>
+         <a href="#portfolio" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+            data-i18n="nav_portfolio">Clients</a>
+         <a href="#testimonials" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+            data-i18n="nav_testimonials">Testimonials</a>
+         <a href="#contact" class="nav-link d-block py-3" data-i18n="nav_contact">Contact</a>
+         <button type="button" id="mbFontBtn" onclick="toggleFontSize()"
+            class="boc w-100 py-2 px-3 mt-2 btn d-flex align-items-center justify-content-center gap-2"
+            style="font-size:.94rem">
+            <i class="fa-solid fa-font"></i> <span data-i18n="font_btn">Larger Text (A+)</span>
+         </button>
+         <div class="d-flex gap-2 mt-2">
+            <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="en" onclick="setLanguage('en')"
+               style="font-size:.78rem">EN</button>
+            <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="id" onclick="setLanguage('id')"
+               style="font-size:.78rem">ID</button>
+            <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="zh" onclick="setLanguage('zh')"
+               style="font-size:.78rem">中文</button>
+         </div>
+         <div class="d-flex gap-2 mt-3">
+            <a href="#portfolio" class="bgrd flex-fill py-2 btn text-center" data-i18n="nav_work">Our Clients</a>
+         </div>
+      </div>
+
+      <!-- HERO -->
+      <section id="hero">
+         <div class="hero-bg-layer" id="heroBgLayer"></div>
+         <div class="container position-relative" style="z-index:2">
+            <div class="text-center">
+               <div class="afu" style="animation-delay:.05s">
+                  <span class="hbadge"><span class="bdot"></span><span id="siteHeroBadge">Selamat Datang
+                     </span></span>
+               </div>
+               <div class="hero-photo-spacer" aria-hidden="true"></div>
+            </div>
+         </div>
+
+         <!-- FULL-WIDTH COMPANY PROFILE SHOWCASE -->
+         <div class="cp-showcase rv in" id="companyProfileShowcase">
+            <div class="cp-head">
+               <div class="d-flex align-items-center gap-3">
+                  <img id="cpLogoImg" src="img/logo.avif" alt="AdiJasaKreasi"
+                     style="width:46px;height:46px;object-fit:contain;border-radius:12px;background:#fff;padding:4px;border:1px solid var(--bd)">
+                  <div>
+                     <h2 class="fs-4 fw-bold mb-0" id="cpBrandTitle">AdiJasaKreasi</h2>
+                     <div style="font-size:.88rem;color:var(--tx3)" data-i18n="cp_sub">Company Profile &amp; Corporate
+                        Overview</div>
+                  </div>
+               </div>
+               <div class="cp-tabs" role="tablist" aria-label="Company Profile Sections">
+                  <button type="button" class="cp-tab-btn on" onclick="switchSnapshot('overview', this)">
+                     <i class="fa-solid fa-building"></i> <span data-i18n="cp_tab_profile">Company Profile</span>
+                  </button>
+                  <button type="button" class="cp-tab-btn" onclick="switchSnapshot('vision', this)">
+                     <i class="fa-solid fa-bullseye"></i> <span data-i18n="cp_tab_vision">Vision &amp; Mission</span>
+                  </button>
+                  <button type="button" class="cp-tab-btn" onclick="switchSnapshot('services', this)">
+                     <i class="fa-solid fa-briefcase"></i> <span data-i18n="cp_tab_services">Core Business</span>
+                  </button>
+                  <button type="button" class="cp-tab-btn" onclick="switchSnapshot('commitment', this)">
+                     <i class="fa-solid fa-handshake"></i> <span data-i18n="cp_tab_commit">Commitment</span>
+                  </button>
+               </div>
+            </div>
+
+            <div class="row g-4 align-items-stretch">
+               <div class="col-lg-7">
+                  <!-- Tab 1: Overview -->
+                  <div class="snap-pane active h-100" id="snap-overview">
+                     <span class="slbl" data-i18n="cp_ov_lbl">About Company</span>
+                     <h3 class="fs-3 fw-bold mb-2" data-i18n="cp_ov_h">Trusted Partner for Digital &amp; Business
+                        Solutions</h3>
+                     <p style="font-size:1rem;color:var(--tx2);line-height:1.72;margin-bottom:20px" data-i18n="cp_ov_p">
+                        AdiJasaKreasi delivers integrated engineering, digital transformation, and professional
+                        consulting services with clear communication, reliable standards, and dedicated support.
+                     </p>
+                     <div class="row g-3 mb-4">
+                        <div class="col-6 col-sm-3">
+                           <div class="cp-stat-box">
+                              <div style="font-size:1.55rem;font-weight:700" class="gt">6+</div>
+                              <div style="font-size:.82rem;color:var(--tx2);font-weight:600" data-i18n="cp_s1">Years
+                                 Experience</div>
+                           </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                           <div class="cp-stat-box">
+                              <div style="font-size:1.55rem;font-weight:700" class="gt">150+</div>
+                              <div style="font-size:.82rem;color:var(--tx2);font-weight:600" data-i18n="cp_s2">Completed
+                                 Projects</div>
+                           </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                           <div class="cp-stat-box">
+                              <div style="font-size:1.55rem;font-weight:700" class="gt">98.4%</div>
+                              <div style="font-size:.82rem;color:var(--tx2);font-weight:600" data-i18n="cp_s3">Client
+                                 Satisfaction</div>
+                           </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                           <div class="cp-stat-box">
+                              <div style="font-size:1.55rem;font-weight:700" class="gt">24/7</div>
+                              <div style="font-size:.82rem;color:var(--tx2);font-weight:600" data-i18n="cp_s4">Dedicated
+                                 Support</div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="d-flex flex-wrap gap-3">
+                        <a href="#contact" class="bgrd btn px-4 py-2 d-inline-flex align-items-center gap-2">
+                           <span data-i18n="cp_cta1">Contact Our Team</span> <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#portfolio" class="boc btn px-4 py-2 d-inline-flex align-items-center gap-2">
+                           <i class="fa-solid fa-building"></i> <span data-i18n="cp_cta2">View Our Clients</span>
+                        </a>
+                     </div>
+                  </div>
+
+                  <!-- Tab 2: Vision & Mission -->
+                  <div class="snap-pane h-100" id="snap-vision">
+                     <div class="row g-3">
+                        <div class="col-md-6">
+                           <div class="cp-stat-box">
+                              <div class="d-flex align-items-center gap-2 mb-2">
+                                 <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem"><i
+                                       class="fa-solid fa-eye"></i></div>
+                                 <h4 class="fs-5 fw-bold mb-0" data-i18n="vision_t">Our Vision</h4>
+                              </div>
+                              <p style="font-size:.94rem;color:var(--tx2);line-height:1.68;margin:0"
+                                 data-i18n="cp_vis_d">
+                                 To become a reliable, friendly, and innovative partner helping enterprises and
+                                 institutions grow sustainably.
+                              </p>
+                           </div>
+                        </div>
+                        <div class="col-md-6">
+                           <div class="cp-stat-box">
+                              <div class="d-flex align-items-center gap-2 mb-2">
+                                 <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem"><i
+                                       class="fa-solid fa-bullseye"></i></div>
+                                 <h4 class="fs-5 fw-bold mb-0" data-i18n="mission_t">Our Mission</h4>
+                              </div>
+                              <p style="font-size:.94rem;color:var(--tx2);line-height:1.68;margin:0"
+                                 data-i18n="cp_mis_d">
+                                 Deliver easy-to-use solutions, transparent collaboration, and consistent long-term
+                                 technical assistance.
+                              </p>
+                           </div>
+                        </div>
+                        <div class="col-12">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-2" style="font-size:.95rem" data-i18n="values_t">Core Company
+                                 Values</div>
+                              <div class="d-flex flex-wrap gap-2">
+                                 <span class="ftag mt-0"><i class="fa-solid fa-circle-check me-1"></i><span
+                                       data-i18n="val_1">Integrity</span></span>
+                                 <span class="ftag mt-0"><i class="fa-solid fa-circle-check me-1"></i><span
+                                       data-i18n="val_2">Transparency</span></span>
+                                 <span class="ftag mt-0"><i class="fa-solid fa-circle-check me-1"></i><span
+                                       data-i18n="val_3">Client Focus</span></span>
+                                 <span class="ftag mt-0"><i class="fa-solid fa-circle-check me-1"></i><span
+                                       data-i18n="val_4">Reliability</span></span>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- Tab 3: Core Business -->
+                  <div class="snap-pane h-100" id="snap-services">
+                     <div class="row g-3">
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-laptop-code me-2"
+                                    style="color:var(--pur)"></i><span data-i18n="cp_srv1_t">System &amp; Web
+                                    Development</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv1_d">Corporate
+                                 websites, operational portals, and custom business applications tailored to client
+                                 workflows.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-cloud me-2"
+                                    style="color:var(--pur)"></i><span data-i18n="cp_srv2_t">Cloud &amp;
+                                    Infrastructure</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv2_d">Secure server
+                                 modernization, automated backup, and high-availability hosting management.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-pen-ruler me-2"
+                                    style="color:var(--pur)"></i><span data-i18n="cp_srv3_t">Accessible UI/UX
+                                    Design</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv3_d">Clean,
+                                 easy-to-read interfaces built for users of every age across desktop and mobile.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-shield-check me-2"
+                                    style="color:#34d399"></i><span data-i18n="cp_srv4_t">Maintenance &amp;
+                                    Support</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv4_d">Responsive
+                                 monitoring, regular security updates, and guided team assistance.</p>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- Tab 4: Commitment -->
+                  <div class="snap-pane h-100" id="snap-commitment">
+                     <div class="row g-3">
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-award me-2"
+                                    style="color:var(--pur)"></i><span data-i18n="cp_com1_t">Guaranteed Service
+                                    Quality</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_com1_d">Clear project
+                                 milestones, documented handover, and measurable quality assurance from day one.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="cp-stat-box">
+                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-users me-2"
+                                    style="color:#34d399"></i><span data-i18n="cp_com2_t">Friendly Client
+                                    Assistance</span></div>
+                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_com2_d">Patient
+                                 consultation and direct support via WhatsApp or email without confusing jargon.</p>
+                           </div>
+                        </div>
+                        <div class="col-12">
+                           <div class="cp-stat-box d-flex align-items-center justify-content-between flex-wrap gap-3">
+                              <div>
+                                 <div class="fw-bold" style="font-size:1rem" data-i18n="cp_com_cta_t">Need Company
+                                    Profile Brochure or Direct Consultation?</div>
+                                 <div style="font-size:.88rem;color:var(--tx3)" data-i18n="cp_com_cta_d">Reach our team
+                                    directly and we will respond promptly.</div>
+                              </div>
+                              <a href="#contact" class="bgrd btn px-4 py-2" data-i18n="cp_cta1">Contact Our Team</a>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <div class="col-lg-5">
+                  <div class="cp-photo-card">
+                     <img src="img/about1.jpg" alt="AdiJasaKreasi Office & Team">
+                     <div class="p-3 d-flex flex-column gap-2 flex-fill justify-content-center">
+                        <div class="d-flex align-items-center gap-2" style="font-size:.9rem;color:var(--tx)">
+                           <i class="fa-solid fa-location-dot"
+                              style="color:var(--pur);width:18px;text-align:center"></i>
+                           <span id="cpAddress">548 Market St, Suite 4200, San Francisco, CA 94104</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2" style="font-size:.9rem;color:var(--tx2)">
+                           <i class="fa-regular fa-envelope" style="color:var(--pur);width:18px;text-align:center"></i>
+                           <span id="cpEmail">hello@loremipsum.com</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2" style="font-size:.9rem;color:var(--tx2)">
+                           <i class="fa-solid fa-phone" style="color:#34d399;width:18px;text-align:center"></i>
+                           <span id="cpPhone">+1 (415) 890-4321</span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- SOCIAL PROOF & COMPANY STATS -->
+      <section id="proof">
+         <div class="container">
+            <div class="row g-3 align-items-center text-center">
+               <div class="col-6 col-sm-3">
+                  <div class="pnum" data-count="6" data-suffix="+ Yrs" data-i18n="stat1_val">6+ Voluptate</div>
+                  <div class="plbl" data-i18n="stat1_lbl">Nisi aute cillum</div>
+               </div>
+               <div class="col-6 col-sm-3">
+                  <div class="pnum" data-count="150" data-suffix="+">150+</div>
+                  <div class="plbl" data-i18n="stat2_lbl">Aute cillum</div>
+               </div>
+               <div class="col-6 col-sm-3">
+                  <div class="pnum" data-count="98.4" data-decimals="1" data-suffix="%">98.4%</div>
+                  <div class="plbl"><i class="fa-solid fa-star text-warning me-1"></i><span data-i18n="stat3_lbl">Sit
+                        eiusmod magna</span></div>
+               </div>
+               <div class="col-6 col-sm-3">
+                  <div class="pnum" data-count="99.9" data-decimals="1" data-suffix="%">99.9%</div>
+                  <div class="plbl" data-i18n="stat4_lbl">Dolor do dolore</div>
+               </div>
+            </div>
+            <div class="lscroll">
+               <div class="ltrack">
+                  <span class="lbr">Consequat velit</span><span class="lbr">Occaecat officia</span><span
+                     class="lbr">Aute
+                     cillum</span><span class="lbr">Duis</span><span class="lbr">Sunt id</span><span class="lbr">Sed
+                     et</span><span class="lbr">Laborum adipiscing</span><span class="lbr">Aliqua</span>
+                  <span class="lbr">Consequat velit</span><span class="lbr">Occaecat officia</span><span
+                     class="lbr">Aute
+                     cillum</span><span class="lbr">Duis</span><span class="lbr">Sunt id</span><span class="lbr">Sed
+                     et</span><span class="lbr">Laborum adipiscing</span><span class="lbr">Aliqua</span>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- ABOUT US, VISION & MISSION -->
+      <section id="about" class="sp position-relative">
+         <div class="aur aur-b" style="top:50%;right:-200px;transform:translateY(-50%)"></div>
+         <div class="container position-relative" style="z-index:1">
+            <div class="row g-5 align-items-center">
+               <div class="col-lg-6 rv">
+                  <span class="slbl" data-i18n="about_lbl">Nulla proident</span>
+                  <h2 class="stitle"><span data-i18n="about_title1">Ipsum sed et veniam aliquip</span> <span class="gt"
+                        data-i18n="about_title2">fugiat non</span></h2>
+                  <p style="font-size:.98rem;color:var(--tx2);line-height:1.75;margin-bottom:18px" data-i18n="about_p1">
+                     Anim sit 2020, eiusmod magna nostrud ea reprehenderit pariatur sunt: id amet tempor
+                     aliqua exercitation, commodo voluptate excepteur culpa. est, consectetur incididunt enim ullamco
+                     consequat velit, sint
+                     qui, laborum adipiscing ut ad laboris duis esse occaecat officia lorem elit,
+                     labore, minim nisi aute.
+                  </p>
+                  <p style="font-size:.95rem;color:var(--tx2);line-height:1.75;margin-bottom:26px" data-i18n="about_p2">
+                     Minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip
+                     irure, fugiat non mollit dolor do dolore quis ex.
+                  </p>
+                  <div class="row g-3">
+                     <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3 p-3"
+                           style="background:var(--sf);border:1px solid var(--bd);border-radius:14px">
+                           <div class="cinfo-ico"><i class="fa-solid fa-shield-check"></i></div>
+                           <div>
+                              <div class="fw-semibold" style="font-size:.9rem" data-i18n="about_b1_t">Occaecat
+                                 officia</div>
+                              <div style="font-size:.76rem;color:var(--tx3)" data-i18n="about_b1_s">Occaecat 2 officia
+                                 lorem
+                                 elit</div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3 p-3"
+                           style="background:var(--sf);border:1px solid var(--bd);border-radius:14px">
+                           <div class="cinfo-ico"><i class="fa-solid fa-bolt"></i></div>
+                           <div>
+                              <div class="fw-semibold" style="font-size:.9rem" data-i18n="about_b2_t">Velit sint
+                              </div>
+                              <div style="font-size:.76rem;color:var(--tx3)" data-i18n="about_b2_s">2-minim nisi
+                                 aute</div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-lg-6 rv" style="transition-delay:.1s">
+                  <div class="d-flex flex-column gap-3">
+                     <div class="gc p-4">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
+                                 class="fa-solid fa-eye"></i></div>
+                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="vision_t">Eiusmod magna</h3>
+                        </div>
+                        <p id="siteVision" style="font-size:.89rem;color:var(--tx2);line-height:1.68;margin:0">
+                           Proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor
+                           aliqua exercitation commodo voluptate excepteur, culpa, est consectetur incididunt.
+                        </p>
+                     </div>
+                     <div class="gc p-4">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
+                                 class="fa-solid fa-bullseye"></i></div>
+                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="mission_t">Veniam aliquip</h3>
+                        </div>
+                        <p id="siteMission" style="font-size:.89rem;color:var(--tx2);line-height:1.68;margin:0">
+                           Pariatur sunt id, amet tempor aliqua, exercitation commodo voluptate excepteur culpa
+                           est consectetur, incididunt enim, ullamco consequat velit.
+                        </p>
+                     </div>
+                     <div class="gc p-4">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
+                                 class="fa-solid fa-gem"></i></div>
+                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="values_t">Lorem elit</h3>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                           <span class="ftag mt-0" data-i18n="val_1">Mollit</span>
+                           <span class="ftag mt-0" data-i18n="val_2">Velit sint</span>
+                           <span class="ftag mt-0" data-i18n="val_3">Exercitation commodo</span>
+                           <span class="ftag mt-0" data-i18n="val_4">Esse occaecat</span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="sp" style="background:var(--bg2)">
+         <div class="container">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="srv_lbl">Proident anim</span>
+               <h2 class="stitle"><span data-i18n="srv_title1">Pariatur sunt id</span> <span class="gt"
+                     data-i18n="srv_title2">esse occaecat officia</span></h2>
+               <p class="ssub mx-auto" data-i18n="srv_sub">Ullamco consequat velit sint qui laborum adipiscing ut ad
+                  laboris duis esse occaecat officia.</p>
+            </div>
+            <div class="row g-3" id="servicesGrid">
+               <div class="col-md-4 rv">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-laptop-code"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Aliqua exercitation commodo</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">Veniam aliquip irure, fugiat non, mollit dolor
+                        do dolore quis ex in nulla proident anim.</p>
+                     <span class="ftag">Qui laborum adipiscing ut</span>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.05s">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-robot"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Quis ex in nulla</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">Ea reprehenderit pariatur, sunt id amet,
+                        tempor aliqua exercitation, commodo voluptate excepteur culpa.</p>
+                     <span class="ftag">Velit sint qui laborum</span>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.1s">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-cloud"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Proident anim sit eiusmod</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">Excepteur culpa est, consectetur
+                        incididunt, enim, ullamco consequat velit sint.</p>
+                     <span class="ftag">Eiusmod &bull; magna &bull; nostrud</span>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.15s">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-pen-ruler"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Voluptate excepteur culpa est</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">Labore minim, nisi aute, cillum cupidatat
+                        deserunt ipsum sed et veniam, aliquip, irure fugiat.</p>
+                     <span class="ftag">Est consectetur</span>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.2s">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-chart-line"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Sit eiusmod magna nostrud</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">Ex in nulla, proident anim
+                        sit, eiusmod magna nostrud ea reprehenderit pariatur sunt id.</p>
+                     <span class="ftag">Cupidatat deserunt</span>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.25s">
+                  <div class="gc p-4 h-100">
+                     <div class="ftico"><i class="fa-solid fa-shield-check"></i></div>
+                     <h3 class="fs-5 fw-semibold mb-2">Cupidatat deserunt ipsum sed</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)">24/7 excepteur, culpa est consectetur,
+                        incididunt enim, ullamco consequat velit sint qui laborum adipiscing.</p>
+                     <span class="ftag">24/7 Irure fugiat</span>
+                  </div>
+               </div>
+            </div>
+
+            <!-- LIVE DATA & AI TELEMETRY SHOWCASE -->
+            <div class="gc p-4 mt-4 rv">
+               <div class="row g-4 align-items-center">
+                  <div class="col-lg-6">
+                     <div class="lottie-stage">
+                        <svg viewBox="0 0 560 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                           aria-label="Animated Data Scientist and Analytics Illustration">
+                           <defs>
+                              <linearGradient id="dsGrad1" x1="0" y1="0" x2="1" y2="1">
+                                 <stop offset="0%" stop-color="#dced26" />
+                                 <stop offset="100%" stop-color="#65a30d" />
+                              </linearGradient>
+                              <linearGradient id="dsGrad2" x1="0" y1="1" x2="0" y2="0">
+                                 <stop offset="0%" stop-color="#3f5432" />
+                                 <stop offset="100%" stop-color="#a5d51f" />
+                              </linearGradient>
+                              <linearGradient id="dsCardBg" x1="0" y1="0" x2="1" y2="1">
+                                 <stop offset="0%" stop-color="#ffffff" />
+                                 <stop offset="100%" stop-color="#f4f7ef" />
+                              </linearGradient>
+                           </defs>
+
+                           <path
+                              d="M95,275 C42,225 46,122 118,74 C186,28 310,22 412,58 C504,90 528,186 484,254 C442,318 162,324 95,275 Z"
+                              fill="#dced26" fill-opacity="0.14" />
+                           <circle cx="468" cy="72" r="24" fill="#38bdf8" fill-opacity="0.16" class="lt-pulse" />
+                           <circle cx="92" cy="84" r="16" fill="#34d399" fill-opacity="0.2" class="lt-pulse" />
+
+                           <path d="M138 145 Q225 90 315 112" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.55"
+                              class="lt-dash" />
+                           <path d="M355 215 Q420 235 452 195" stroke="#dced26" stroke-width="2.5" stroke-opacity="0.65"
+                              class="lt-dash" />
+
+                           <g class="lt-float">
+                              <rect x="44" y="64" width="126" height="122" rx="18" fill="url(#dsCardBg)"
+                                 stroke="#c7d2fe" stroke-width="2" />
+                              <path
+                                 d="M107 84 L132 94 V114 C132 129 121 141 107 146 C93 141 82 129 82 114 V94 L107 84 Z"
+                                 fill="url(#dsGrad1)" />
+                              <path d="M98 114 L105 121 L118 106" stroke="#ffffff" stroke-width="4"
+                                 stroke-linecap="round" stroke-linejoin="round" />
+                              <rect x="66" y="158" width="82" height="8" rx="4" fill="#cbd5e1" />
+                              <rect x="78" y="171" width="58" height="6" rx="3" fill="#34d399" />
+                           </g>
+
+                           <g class="lt-float-alt">
+                              <rect x="314" y="42" width="204" height="156" rx="20" fill="url(#dsCardBg)"
+                                 stroke="#c7d2fe" stroke-width="2" />
+                              <circle cx="334" cy="60" r="4" fill="#f87171" />
+                              <circle cx="347" cy="60" r="4" fill="#fbbf24" />
+                              <circle cx="360" cy="60" r="4" fill="#34d399" />
+                              <rect x="436" y="54" width="64" height="14" rx="7" fill="#dcfce7" />
+                              <text x="468" y="64" text-anchor="middle" font-size="9" font-weight="700"
+                                 fill="#10b981">+48% ROI</text>
+
+                              <rect x="332" y="138" width="16" height="40" rx="5" fill="url(#dsGrad2)" class="lt-bar" />
+                              <rect x="355" y="122" width="16" height="56" rx="5" fill="url(#dsGrad2)"
+                                 class="lt-bar lt-bar-2" />
+                              <rect x="378" y="130" width="16" height="48" rx="5" fill="url(#dsGrad2)"
+                                 class="lt-bar lt-bar-3" />
+                              <rect x="401" y="106" width="16" height="72" rx="5" fill="url(#dsGrad1)"
+                                 class="lt-bar lt-bar-4" />
+                              <rect x="424" y="92" width="16" height="86" rx="5" fill="url(#dsGrad1)"
+                                 class="lt-bar lt-bar-5" />
+
+                              <g transform="translate(476 128)">
+                                 <circle r="24" stroke="#e2e8f0" stroke-width="9" fill="none" />
+                                 <circle r="24" stroke="#65a30d" stroke-width="9" stroke-dasharray="95 56"
+                                    stroke-linecap="round" fill="none" class="lt-spin" />
+                                 <circle r="24" stroke="#22d3ee" stroke-width="9" stroke-dasharray="38 113"
+                                    stroke-dashoffset="-100" stroke-linecap="round" fill="none" />
+                                 <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="700"
+                                    fill="#1e293b">98%</text>
+                              </g>
+                              <rect x="454" y="166" width="44" height="7" rx="3.5" fill="#cbd5e1" />
+                           </g>
+
+                           <g transform="translate(448 248)">
+                              <g class="lt-spin">
+                                 <circle r="22" fill="#38bdf8" fill-opacity="0.22" stroke="#38bdf8" stroke-width="4"
+                                    stroke-dasharray="10 6" />
+                                 <circle r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+                              </g>
+                           </g>
+                           <g transform="translate(490 278)">
+                              <g class="lt-spin-rev">
+                                 <circle r="16" fill="#dced26" fill-opacity="0.24" stroke="#dced26" stroke-width="3.5"
+                                    stroke-dasharray="8 5" />
+                                 <circle r="7" fill="#1c2914" stroke="#dced26" stroke-width="2.5" />
+                              </g>
+                           </g>
+
+                           <rect x="122" y="274" width="278" height="14" rx="7" fill="#334155" />
+                           <rect x="148" y="288" width="12" height="30" rx="5" fill="#1e293b" />
+                           <rect x="362" y="288" width="12" height="30" rx="5" fill="#1e293b" />
+
+                           <g class="lt-bob">
+                              <rect x="192" y="198" width="66" height="72" rx="16" fill="#1e293b" stroke="#475569"
+                                 stroke-width="2" />
+                              <path d="M196 274 C196 226 212 204 242 204 C272 204 288 226 290 274 Z"
+                                 fill="url(#dsGrad1)" />
+                              <path d="M226 205 L242 224 L258 205" stroke="#c4b5fd" stroke-width="4"
+                                 stroke-linecap="round" stroke-linejoin="round" />
+                              <path d="M266 226 Q288 248 296 262" stroke="#f5c6a5" stroke-width="14"
+                                 stroke-linecap="round" />
+                              <rect x="234" y="184" width="16" height="22" rx="7" fill="#f5c6a5" />
+                              <circle cx="244" cy="166" r="24" fill="#f5c6a5" />
+                              <path
+                                 d="M220 162 C220 142 238 134 256 140 C268 144 270 158 266 168 C260 154 242 152 224 162 Z"
+                                 fill="#1e1b4b" />
+                              <rect x="234" y="162" width="12" height="9" rx="3" fill="#ffffff" fill-opacity="0.35"
+                                 stroke="#1e1b4b" stroke-width="2" />
+                              <rect x="250" y="162" width="12" height="9" rx="3" fill="#ffffff" fill-opacity="0.35"
+                                 stroke="#1e1b4b" stroke-width="2" />
+                              <line x1="246" y1="166" x2="250" y2="166" stroke="#1e1b4b" stroke-width="2" />
+                              <path d="M244 176 Q250 181 255 176" stroke="#7c2d12" stroke-width="2"
+                                 stroke-linecap="round" />
+                           </g>
+
+                           <polygon points="286,274 354,274 372,226 304,226" fill="#0f172a" stroke="#38bdf8"
+                              stroke-width="2.5" />
+                           <polygon points="310,234 364,234 350,268 296,268" fill="#1e293b" />
+                           <polyline points="308,260 322,250 334,254 352,240" stroke="#34d399" stroke-width="3"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                           <rect x="272" y="270" width="90" height="6" rx="3" fill="#64748b" />
+
+                           <circle cx="294" cy="144" r="5" fill="#22d3ee" class="lt-float" />
+                           <circle cx="182" cy="128" r="4" fill="#fbbf24" class="lt-float-alt" />
+                           <circle cx="404" cy="240" r="5" fill="#34d399" class="lt-float" />
+                        </svg>
+                     </div>
+                  </div>
+                  <div class="col-lg-6">
+                     <span class="slbl" data-i18n="telem_lbl">Sit eiusmod</span>
+                     <h3 class="fs-3 fw-bold mb-3"><span data-i18n="telem_title1">Sed et veniam aliquip</span> <span
+                           class="gt" data-i18n="telem_title2">Commodo voluptate</span></h3>
+                     <p style="font-size:.92rem;color:var(--tx2);line-height:1.7;margin-bottom:20px"
+                        data-i18n="telem_desc">
+                        Pariatur sunt id amet tempor aliqua exercitation commodo voluptate, excepteur culpa est,
+                        consectetur
+                        incididunt enim ullamco consequat velit sint qui laborum adipiscing ut ad, laboris, duis
+                        esse.
+                     </p>
+                     <div class="d-flex flex-wrap gap-2">
+                        <span class="ftag mt-0"><i class="fa-solid fa-bolt me-1"></i><span data-i18n="telem_b1">Elit
+                              labore</span></span>
+                        <span class="ftag mt-0"><i class="fa-solid fa-shield-check me-1"></i><span
+                              data-i18n="telem_b2">99.9% Ex in</span></span>
+                        <span class="ftag mt-0"><i class="fa-solid fa-arrows-rotate me-1"></i><span
+                              data-i18n="telem_b3">Consectetur incididunt</span></span>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- OUR PROCESS -->
+      <section id="process" class="sp" style="background:var(--bg3)">
+         <div class="container">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="proc_lbl">Quis ex in</span>
+               <h2 class="stitle"><span data-i18n="proc_title1">Consequat velit sint qui laborum</span> <span class="gt"
+                     data-i18n="proc_title2">3 adipiscing ut</span></h2>
+               <p class="ssub mx-auto" data-i18n="proc_sub">Velit sint qui laborum adipiscing ut ad
+                  laboris duis esse occaecat officia.</p>
+            </div>
+            <div class="row g-4">
+               <div class="col-md-4 rv">
+                  <div class="gc p-4 h-100 text-center">
+                     <div class="hnum">1</div>
+                     <h3 class="fs-5 fw-semibold mb-2" data-i18n="proc1_t">Duis esse occaecat</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)" data-i18n="proc1_d">Veniam aliquip irure fugiat non,
+                        mollit dolor do, dolore quis ex, in nulla proident anim sit eiusmod magna
+                        nostrud ea.</p>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.1s">
+                  <div class="gc p-4 h-100 text-center">
+                     <div class="hnum">2</div>
+                     <h3 class="fs-5 fw-semibold mb-2" data-i18n="proc2_t">Labore minim</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)" data-i18n="proc2_d">Consectetur incididunt enim
+                        ullamco
+                        consequat velit sint qui laborum adipiscing ut ad, laboris duis, esse occaecat
+                        officia.</p>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.2s">
+                  <div class="gc p-4 h-100 text-center">
+                     <div class="hnum">3</div>
+                     <h3 class="fs-5 fw-semibold mb-2" data-i18n="proc3_t">Quis ex in nulla</h3>
+                     <p style="font-size:.875rem;color:var(--tx2)" data-i18n="proc3_d">Esse occaecat officia lorem
+                        elit, labore minim, nisi aute cillum cupidatat deserunt ipsum sed et veniam
+                        aliquip irure.</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- CLIENT LOGOS GRID -->
+      <section id="portfolio" class="sp position-relative">
+         <div class="aur aur-a" style="top:35%;left:-180px;opacity:.5"></div>
+         <div class="container position-relative" style="z-index:1">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="port_lbl">Consequat velit</span>
+               <h2 class="stitle"><span data-i18n="port_title1">Trusted by</span> <span class="gt"
+                     data-i18n="port_title2">Our Clients</span></h2>
+               <p class="ssub mx-auto" data-i18n="port_sub">Commodo voluptate excepteur culpa est consectetur incididunt
+                  enim ullamco.</p>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center"
+               id="portfolioGrid">
+               <div class="col rv">
+                  <div class="client-logo-card"><img src="img/clients/logo-01.svg" alt="Aurelia Group" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.03s">
+                  <div class="client-logo-card"><img src="img/clients/logo-02.svg" alt="Nusantara Banking"
+                        loading="lazy"></div>
+               </div>
+               <div class="col rv" style="transition-delay:.06s">
+                  <div class="client-logo-card"><img src="img/clients/logo-03.svg" alt="Univ Harapan" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.09s">
+                  <div class="client-logo-card"><img src="img/clients/logo-04.svg" alt="Grandia Hotels" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.12s">
+                  <div class="client-logo-card"><img src="img/clients/logo-05.svg" alt="Kensington Suites"
+                        loading="lazy"></div>
+               </div>
+               <div class="col rv" style="transition-delay:.15s">
+                  <div class="client-logo-card"><img src="img/clients/logo-06.svg" alt="Summarei Estate" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.18s">
+                  <div class="client-logo-card"><img src="img/clients/logo-07.svg" alt="Sherwood Residence"
+                        loading="lazy"></div>
+               </div>
+               <div class="col rv" style="transition-delay:.21s">
+                  <div class="client-logo-card"><img src="img/clients/logo-08.svg" alt="Menara Digital" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.24s">
+                  <div class="client-logo-card"><img src="img/clients/logo-09.svg" alt="Alamanda Park" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.27s">
+                  <div class="client-logo-card"><img src="img/clients/logo-10.svg" alt="Vectra Retail" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.30s">
+                  <div class="client-logo-card"><img src="img/clients/logo-11.svg" alt="Karya Logistik" loading="lazy">
+                  </div>
+               </div>
+               <div class="col rv" style="transition-delay:.33s">
+                  <div class="client-logo-card"><img src="img/clients/logo-12.svg" alt="Optima Data" loading="lazy">
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials" class="sp">
+         <div class="container">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="test_lbl">Culpa est</span>
+               <h2 class="stitle"><span data-i18n="test_title1">Est consectetur</span> <span class="gt"
+                     data-i18n="test_title2">aliquip irure</span></h2>
+            </div>
+            <div class="row g-3">
+               <div class="col-md-4 rv">
+                  <div class="gc p-4 h-100">
+                     <div class="d-flex gap-1 mb-3"><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i></div>
+                     <p style="font-size:.875rem;color:var(--tx2);line-height:1.65;font-style:italic;margin-bottom:18px"
+                        data-i18n="test_q1">"Dolore quis ex in nulla proident 10 anim. sit
+                        eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation
+                        commodo."</p>
+                     <div class="d-flex align-items-center gap-2">
+                        <img class="tav" src="img/testimonial/1.jpg" alt="Esse occaecat">
+                        <div>
+                           <div style="font-size:.88rem;font-weight:600">Esse occaecat</div>
+                           <div style="font-size:.76rem;color:var(--tx3)">Aute cillum cupidatat deserunt, ipsum</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.1s">
+                  <div class="gc p-4 h-100">
+                     <div class="d-flex gap-1 mb-3"><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i></div>
+                     <p style="font-size:.875rem;color:var(--tx2);line-height:1.65;font-style:italic;margin-bottom:18px"
+                        data-i18n="test_q2">"Est consectetur incididunt enim ullamco consequat. velit sint qui laborum
+                        adipiscing
+                        ut ad laboris duis esse occaecat officia lorem elit labore 35%."</p>
+                     <div class="d-flex align-items-center gap-2">
+                        <img class="tav" src="img/testimonial/2.jpg" alt="Sed et">
+                        <div>
+                           <div style="font-size:.88rem;font-weight:600">Sed et</div>
+                           <div style="font-size:.76rem;color:var(--tx3)">Sed, et veniam</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.2s">
+                  <div class="gc p-4 h-100">
+                     <div class="d-flex gap-1 mb-3"><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i><i
+                           class="fa-solid fa-star text-warning"></i><i class="fa-solid fa-star text-warning"></i></div>
+                     <p style="font-size:.875rem;color:var(--tx2);line-height:1.65;font-style:italic;margin-bottom:18px"
+                        data-i18n="test_q3">"Aliquip irure fugiat non mollit dolor do, dolore quis ex in
+                        nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur."</p>
+                     <div class="d-flex align-items-center gap-2">
+                        <div class="cav" style="width:40px;height:40px;font-size:.82rem">PP</div>
+                        <div>
+                           <div style="font-size:.88rem;font-weight:600">Veniam aliquip</div>
+                           <div style="font-size:.76rem;color:var(--tx3)">Pariatur, sunt id</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="sp" style="background:var(--bg2)">
+         <div class="container">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="faq_lbl">Irure</span>
+               <h2 class="stitle"><span data-i18n="faq_title1">Dolor do</span> <span class="gt"
+                     data-i18n="faq_title2">laborum</span></h2>
+            </div>
+            <div class="row justify-content-center rv">
+               <div class="col-lg-8">
+                  <div class="accordion acco" id="faqAcc">
+                     <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#f1" data-i18n="faq1_q">Minim nisi aute
+                              cillum cupidatat deserunt ipsum?</button></h2>
+                        <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+                           <div class="accordion-body" data-i18n="faq1_a">Sit eiusmod magna nostrud ea: reprehenderit
+                              pariatur sunt id amet tempor, aliqua exercitation commodo voluptate excepteur
+                              culpa est consectetur incididunt, enim ullamco consequat velit sint qui.</div>
+                        </div>
+                     </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#f2" data-i18n="faq2_q">Qui laborum adipiscing
+                              ut
+                              ad laboris duis?</button></h2>
+                        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                           <div class="accordion-body" data-i18n="faq2_a">Laboris duis esse occaecat officia 5
+                              lorem elit labore minim, nisi aute cillum cupidatat deserunt ipsum sed et veniam
+                              aliquip 1 irure 2 fugiat.</div>
+                        </div>
+                     </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#f3" data-i18n="faq3_q">Reprehenderit pariatur
+                              sunt
+                              id amet tempor aliqua exercitation?</button></h2>
+                        <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                           <div class="accordion-body" data-i18n="faq3_a">Pariatur sunt 100% id amet tempor aliqua
+                              exercitation
+                              commodo, voluptate, excepteur, culpa est consectetur incididunt enim ullamco. consequat
+                              velit sint
+                              qui laborum adipiscing ut ad laboris 2 duis esse occaecat.</div>
+                        </div>
+                     </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" type="button"
+                              data-bs-toggle="collapse" data-bs-target="#f4" data-i18n="faq4_q">Velit sint qui
+                              laborum adipiscing ut ad laboris?</button></h2>
+                        <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                           <div class="accordion-body" data-i18n="faq4_a">Amet. tempor aliqua exercitation commodo
+                              voluptate
+                              excepteur culpa, est consectetur incididunt enim 24/7 ullamco consequat velit, sint qui,
+                              laborum adipiscing ut ad.</div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- CONTACT US -->
+      <section id="contact" class="sp position-relative">
+         <div class="aur aur-b" style="bottom:-120px;left:-150px"></div>
+         <div class="container position-relative" style="z-index:1">
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="cnt_lbl">Exercitation commodo</span>
+               <h2 class="stitle"><span data-i18n="cnt_title1">Ut ad laboris</span> <span class="gt"
+                     data-i18n="cnt_title2">adipiscing</span></h2>
+               <p class="ssub mx-auto" data-i18n="cnt_sub">Ipsum sed et veniam aliquip irure fugiat non mollit dolor
+                  do dolore 1 quis ex.</p>
+            </div>
+            <div class="row g-4 align-items-stretch rv">
+               <div class="col-lg-5">
+                  <div class="gc p-4 h-100 d-flex flex-column justify-content-between">
+                     <div>
+                        <h3 class="fs-4 fw-semibold mb-2" data-i18n="cnt_get_t">Sunt id amet</h3>
+                        <p style="font-size:.875rem;color:var(--tx2);margin-bottom:24px" data-i18n="cnt_get_d">
+                           Incididunt enim
+                           ullamco consequat velit sint, qui laborum, adipiscing ut, ad laboris duis.
+                        </p>
+                        <div class="d-flex flex-column gap-3 mb-4">
+                           <div class="d-flex align-items-start gap-3">
+                              <div class="cinfo-ico"><i class="fa-solid fa-location-dot"></i></div>
+                              <div>
+                                 <div class="fw-semibold" style="font-size:.88rem" data-i18n="cnt_hq">Aliquip</div>
+                                 <div id="siteAddress" style="font-size:.82rem;color:var(--tx2)">548 Market St, Suite
+                                    4200, San Francisco, CA 94104</div>
+                              </div>
+                           </div>
+                           <div class="d-flex align-items-start gap-3">
+                              <div class="cinfo-ico"><i class="fa-regular fa-envelope"></i></div>
+                              <div>
+                                 <div class="fw-semibold" style="font-size:.88rem" data-i18n="cnt_email_lbl">Lorem</div>
+                                 <div id="siteEmail" style="font-size:.82rem;color:var(--tx2)">
+                                    hello@loremipsum.com</div>
+                              </div>
+                           </div>
+                           <div class="d-flex align-items-start gap-3">
+                              <div class="cinfo-ico"><i class="fa-solid fa-phone"></i></div>
+                              <div>
+                                 <div class="fw-semibold" style="font-size:.88rem" data-i18n="cnt_phone_lbl">Do</div>
+                                 <div id="sitePhone" style="font-size:.82rem;color:var(--tx2)">+1 (415) 890-4321</div>
+                              </div>
+                           </div>
+                           <div class="d-flex align-items-start gap-3">
+                              <div class="cinfo-ico"><i class="fa-regular fa-clock"></i></div>
+                              <div>
+                                 <div class="fw-semibold" style="font-size:.88rem" data-i18n="cnt_hours_lbl">Eiusmod
+                                    magna</div>
+                                 <div id="siteHours" style="font-size:.82rem;color:var(--tx2)">Mon &ndash; Fri, 09:00
+                                    &ndash; 18:00 (24/7 SLA Desk)</div>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="pt-3" style="border-top:1px solid var(--bd)">
+                        <div
+                           style="font-size:.76rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px"
+                           data-i18n="cnt_connect">Officia lorem elit</div>
+                        <div class="d-flex gap-2">
+                           <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                           <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                           <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
+                           <a href="#" class="sico" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-lg-7">
+                  <div class="gc p-4 h-100">
+                     <h3 class="fs-4 fw-semibold mb-3" data-i18n="cnt_form_t">In nulla proident</h3>
+                     <div id="contactOk" class="form-ok"><i class="fa-solid fa-circle-check me-2"></i><span
+                           data-i18n="cnt_ok">Laborum adipiscing! ut ad laboris duis esse. occaecat officia lorem elit
+                           labore
+                           minim 24 nisi.</span></div>
+                     <div id="contactErr" class="err-msg"><i class="fa-solid fa-circle-exclamation me-1"></i><span
+                           id="contactErrMsg">Aliqua exercitation commodo voluptate excepteur.</span></div>
+                     <form id="contactForm" onsubmit="submitContact(event)" novalidate>
+                        <div class="row g-3">
+                           <div class="col-sm-6">
+                              <label class="olbl" for="cName" data-i18n="cnt_f_name">Irure fugiat *</label>
+                              <input class="oinp mb-0" type="text" id="cName" placeholder="Exercitation commodo"
+                                 data-i18n-ph="cnt_ph_name" required>
+                           </div>
+                           <div class="col-sm-6">
+                              <label class="olbl" for="cCompany" data-i18n="cnt_f_company">Dolor do</label>
+                              <input class="oinp mb-0" type="text" id="cCompany" placeholder="Irure fugiat"
+                                 data-i18n-ph="cnt_ph_company">
+                           </div>
+                           <div class="col-sm-6">
+                              <label class="olbl" for="cEmail" data-i18n="cnt_f_email">Veniam aliquip *</label>
+                              <input class="oinp mb-0" type="email" id="cEmail" placeholder="you@company.com" required>
+                           </div>
+                           <div class="col-sm-6">
+                              <label class="olbl" for="cService" data-i18n="cnt_f_service">Non mollit dolor</label>
+                              <select class="oinp mb-0" id="cService">
+                                 <option value="Custom Software Engineering" data-i18n="opt_s1">Laboris duis
+                                    esse</option>
+                                 <option value="Applied AI & Automation" data-i18n="opt_s2">Quis ex in nulla
+                                 </option>
+                                 <option value="Cloud & DevOps Modernization" data-i18n="opt_s3">Quis ex in
+                                    nulla</option>
+                                 <option value="UI/UX & Product Design" data-i18n="opt_s4">Voluptate excepteur culpa est
+                                 </option>
+                                 <option value="Data Engineering & BI" data-i18n="opt_s5">Duis esse occaecat officia
+                                 </option>
+                                 <option value="Managed Support & Security" data-i18n="opt_s6">Est consectetur
+                                    incididunt
+                                    enim</option>
+                              </select>
+                           </div>
+                           <div class="col-12">
+                              <label class="olbl" for="cMsg" data-i18n="cnt_f_msg">Enim ullamco *</label>
+                              <textarea class="oinp mb-0" id="cMsg" rows="4"
+                                 placeholder="Duis esse occaecat officia lorem elit, labore, minim nisi..."
+                                 data-i18n-ph="cnt_ph_msg" required></textarea>
+                           </div>
+                           <div class="col-12 pt-1">
+                              <button type="submit" class="bgrd btn px-4 py-3 fw-semibold fs-6 w-100">
+                                 <span data-i18n="cnt_submit">Do dolore</span> <i
+                                    class="fa-solid fa-paper-plane ms-2 fa-sm"></i>
+                              </button>
+                           </div>
+                        </div>
+                     </form>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section id="cta">
+         <div class="aur aur-a" style="top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+         <div
+            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(220,237,38,.16),transparent 70%);pointer-events:none">
+         </div>
+         <div class="container position-relative" style="z-index:2">
+            <div class="row g-5 align-items-center rv">
+               <div class="col-lg-7 text-center text-lg-start">
+                  <span class="hbadge mb-4 d-inline-flex"><span class="bdot"></span><span data-i18n="cta_badge">Ut
+                        45-ad laboris duis esse</span></span>
+                  <h2
+                     style="font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px">
+                     <span data-i18n="cta_t1">In nulla proident anim</span><br><span class="gt" data-i18n="cta_t2">ut
+                        ad?</span>
+                  </h2>
+                  <p style="font-size:1.05rem;color:var(--tx2);max-width:540px;margin:0 0 32px" class="mx-auto mx-lg-0"
+                     data-i18n="cta_sub">
+                     Nulla proident anim sit eiusmod magna nostrud ea, reprehenderit pariatur, sunt id
+                     amet tempor aliqua.
+                  </p>
+                  <div
+                     class="d-flex align-items-center justify-content-center justify-content-lg-start gap-3 flex-wrap">
+                     <a href="#contact" class="bgrd btn px-4 py-3 fs-6"><span data-i18n="cta_b1">Dolore
+                           quis</span> <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                     <a href="#portfolio" class="boc btn px-4 py-3 fs-6"><i
+                           class="fa-regular fa-folder-open me-2"></i><span data-i18n="cta_b2">Et veniam
+                           aliquip</span></a>
+                  </div>
+               </div>
+               <div class="col-lg-5">
+                  <div class="lottie-stage">
+                     <svg viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+                        aria-label="Animated Data Analytics Team Illustration">
+                        <defs>
+                           <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#3f5432" />
+                              <stop offset="100%" stop-color="#65a30d" />
+                           </linearGradient>
+                           <linearGradient id="ctaPanel" x1="0" y1="0" x2="1" y2="1">
+                              <stop offset="0%" stop-color="#ffffff" />
+                              <stop offset="100%" stop-color="#f4f7ef" />
+                           </linearGradient>
+                        </defs>
+
+                        <circle cx="250" cy="170" r="128" stroke="#dced26" stroke-width="2" stroke-opacity="0.35"
+                           class="lt-dash" />
+                        <circle cx="250" cy="170" r="95" fill="#8bc324" fill-opacity="0.14" />
+
+                        <g class="lt-float">
+                           <rect x="172" y="42" width="156" height="248" rx="24" fill="url(#ctaPanel)" stroke="#c7d2fe"
+                              stroke-width="2.5" />
+                           <rect x="224" y="54" width="52" height="6" rx="3" fill="#cbd5e1" />
+
+                           <rect x="188" y="74" width="124" height="72" rx="14" fill="url(#ctaGrad)" />
+                           <text x="204" y="98" font-size="11" font-weight="700" fill="#e0e7ff">AI GROWTH</text>
+                           <text x="204" y="128" font-size="22" font-weight="700" fill="#ffffff">+184%</text>
+                           <circle cx="288" cy="110" r="16" fill="#34d399" fill-opacity="0.25" />
+                           <path d="M280 114 L286 106 L292 110 L298 101" stroke="#34d399" stroke-width="3"
+                              stroke-linecap="round" stroke-linejoin="round" />
+
+                           <rect x="188" y="162" width="124" height="10" rx="5" fill="#e2e8f0" />
+                           <rect x="188" y="162" width="94" height="10" rx="5" fill="#84cc16" class="lt-bar" />
+                           <rect x="188" y="182" width="124" height="10" rx="5" fill="#e2e8f0" />
+                           <rect x="188" y="182" width="76" height="10" rx="5" fill="#3f5432" class="lt-bar lt-bar-2" />
+                           <rect x="188" y="202" width="124" height="10" rx="5" fill="#e2e8f0" />
+                           <rect x="188" y="202" width="108" height="10" rx="5" fill="#34d399"
+                              class="lt-bar lt-bar-3" />
+
+                           <rect x="188" y="228" width="58" height="44" rx="10" fill="#eef2ff" />
+                           <text x="217" y="248" text-anchor="middle" font-size="12" font-weight="700"
+                              fill="#4f46e5">99.9%</text>
+                           <text x="217" y="262" text-anchor="middle" font-size="8" font-weight="600"
+                              fill="#64748b">UPTIME</text>
+
+                           <rect x="254" y="228" width="58" height="44" rx="10" fill="#ecfdf5" />
+                           <text x="283" y="248" text-anchor="middle" font-size="12" font-weight="700"
+                              fill="#059669">24/7</text>
+                           <text x="283" y="262" text-anchor="middle" font-size="8" font-weight="600"
+                              fill="#64748b">SLA</text>
+                        </g>
+
+                        <g class="lt-bob">
+                           <circle cx="96" cy="146" r="18" fill="#f5c6a5" />
+                           <path d="M78 144 C78 126 92 122 106 126 C114 128 116 138 114 146 C108 136 90 134 78 144 Z"
+                              fill="#1e1b4b" />
+                           <path d="M68 232 C68 188 80 170 98 170 C116 170 128 188 128 232 Z" fill="#3f5432" />
+                           <path d="M118 186 L156 164" stroke="#f5c6a5" stroke-width="11" stroke-linecap="round" />
+                           <rect x="78" y="232" width="14" height="58" rx="6" fill="#1e293b" />
+                           <rect x="102" y="232" width="14" height="58" rx="6" fill="#0f172a" />
+                        </g>
+
+                        <g class="lt-bob" style="animation-delay:0.6s">
+                           <circle cx="404" cy="150" r="18" fill="#eab38f" />
+                           <path
+                              d="M386 146 C388 128 402 124 418 130 C422 136 422 146 418 152 C412 138 396 138 386 146 Z"
+                              fill="#312e81" />
+                           <path d="M374 234 C374 190 386 172 404 172 C422 172 434 190 434 234 Z" fill="#65a30d" />
+                           <path d="M382 188 L342 168" stroke="#eab38f" stroke-width="11" stroke-linecap="round" />
+                           <rect x="386" y="234" width="14" height="56" rx="6" fill="#1e293b" />
+                           <rect x="410" y="234" width="14" height="56" rx="6" fill="#0f172a" />
+                        </g>
+
+                        <g class="lt-float-alt">
+                           <rect x="44" y="64" width="84" height="44" rx="12" fill="url(#ctaPanel)" stroke="#c7d2fe"
+                              stroke-width="2" />
+                           <circle cx="66" cy="86" r="11" fill="#38bdf8" fill-opacity="0.25" />
+                           <path d="M61 89 L66 82 L71 86 L76 79" stroke="#0284c7" stroke-width="2.5"
+                              stroke-linecap="round" />
+                           <rect x="84" y="80" width="32" height="5" rx="2.5" fill="#64748b" />
+                           <rect x="84" y="89" width="22" height="4" rx="2" fill="#34d399" />
+                        </g>
+
+                        <g class="lt-float">
+                           <rect x="366" y="62" width="90" height="46" rx="12" fill="url(#ctaPanel)" stroke="#c7d2fe"
+                              stroke-width="2" />
+                           <circle cx="388" cy="85" r="11" fill="#84cc16" fill-opacity="0.24" />
+                           <text x="388" y="89" text-anchor="middle" font-size="10" font-weight="700"
+                              fill="#3f5432">AI</text>
+                           <rect x="406" y="79" width="36" height="5" rx="2.5" fill="#475569" />
+                           <rect x="406" y="88" width="26" height="4" rx="2" fill="#65a30d" />
+                        </g>
+
+                        <g transform="translate(426 266)">
+                           <g class="lt-spin">
+                              <circle r="18" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-width="3.5"
+                                 stroke-dasharray="8 5" />
+                              <circle r="7" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
+                           </g>
+                        </g>
+                     </svg>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer id="foot">
+         <div class="container">
+            <div class="row g-5 mb-5">
+               <div class="col-lg-4">
+                  <a class="d-flex align-items-center gap-2 mb-3" href="#hero"
+                     style="font-size:1.15rem;font-weight:700;color:var(--tx)">
+                     <div class="logo-i"><i class="fa-solid fa-layer-group"></i></div>
+                     Quis ex
+                  </a>
+                  <p style="font-size:.875rem;color:var(--tx3);line-height:1.65;max-width:300px" data-i18n="foot_desc">
+                     Amet tempor aliqua exercitation commodo voluptate excepteur culpa est, consectetur incididunt, enim
+                     ullamco consequat.
+                  </p>
+                  <form class="d-flex flex-wrap gap-2 mt-3" onsubmit="subscribeNewsletter(event)">
+                     <input class="nli" id="nlEmail" type="email" placeholder="your@company.com"
+                        style="min-width:0;flex:1 1 160px;max-width:230px" required>
+                     <button type="submit" class="bgrd btn px-3 py-2" style="font-size:.85rem;white-space:nowrap"
+                        data-i18n="foot_sub_btn">Sint</button>
+                  </form>
+                  <div id="nlMsg" style="font-size:.76rem;color:#34d399;margin-top:6px;display:none"
+                     data-i18n="foot_sub_ok">Dolor! do dolore quis ex in nulla.</div>
+               </div>
+               <div class="col-6 col-md-2 fcol">
+                  <h5 data-i18n="foot_c1">Fugiat</h5>
+                  <a href="#about" data-i18n="foot_about">Nulla proident</a>
+                  <a href="#portfolio" data-i18n="foot_cases">Eiusmod magna</a>
+                  <a href="#contact" data-i18n="nav_contact">Contact</a>
+               </div>
+               <div class="col-6 col-md-3 fcol">
+                  <h5 data-i18n="nav_services">Services</h5>
+                  <a href="#services" data-i18n="foot_s1">Occaecat officia</a>
+                  <a href="#services" data-i18n="foot_s2">Veniam aliquip irure fugiat</a>
+                  <a href="#services" data-i18n="foot_s3">Proident anim sit</a>
+                  <a href="#services" data-i18n="foot_s4">Ullamco consequat velit sint</a>
+               </div>
+               <div class="col-6 col-md-3 fcol">
+                  <h5 data-i18n="foot_c3">Sint</h5>
+                  <a href="#process" data-i18n="foot_r1">Culpa est</a>
+                  <a href="#testimonials" data-i18n="foot_r2">Cillum cupidatat</a>
+                  <a href="#faq">Irure</a>
+                  <a href="#contact" data-i18n="foot_r4">Amet tempor</a>
+               </div>
+            </div>
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4"
+               style="border-top:1px solid var(--bd)">
+               <p style="font-size:.8rem;color:var(--tx3);margin:0" data-i18n="foot_copy">&copy; 2026 nisi aute.
+                  cillum cupidatat deserunt.</p>
+               <div class="d-flex gap-2">
+                  <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
+                  <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                  <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                  <a href="#" class="sico" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+               </div>
+            </div>
+         </div>
+      </footer>
+   </div>
+   <!-- /company-profile -->
+
+   <a id="waFloatBtn" class="wa-float-btn"
+      href="https://wa.me/6281234567890?text=Halo%20AdiJasaKreasi%2C%20saya%20ingin%20konsultasi." target="_blank"
+      rel="noopener noreferrer" aria-label="Chat WhatsApp AdiJasaKreasi" title="Chat WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+   </a>
+
+   <!-- ======================== SCRIPTS ======================== -->
+   <script src="js/jquery-3.7.1.min.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/aos.js"></script>
+   <script src="js/chart.umd.min.js"></script>
+   <script src="js/jquery.magnific-popup.min.js"></script>
+   <script src="js/main.js"></script>
+   <script>
+      const I18N = {
+         en: {
+            htmlLang: 'en', code: 'EN',
+            nav_about: 'About', nav_services: 'Services', nav_portfolio: 'Clients',
+            nav_gallery: 'Gallery', nav_testimonials: 'Testimonials', nav_contact: 'Contact',
+            nav_work: 'Our Clients', nav_login: 'Login', nav_admin: 'Admin',
+            font_btn: 'Larger Text (A+)', gal_tap: 'Tap to view photo', gal_close: 'Close Photo', wa_cta: 'WhatsApp',
+            hero_badge: 'Est consectetur incididunt enim ullamco consequat velit 2020',
+            hero_t1: 'Enim ullamco', hero_t2: 'Deserunt ipsum',
+            hero_desc: 'Pariatur sunt id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt, enim ullamco consequat, velit sint qui laborum adipiscing.',
+            hero_cta1: 'Veniam aliquip irure', hero_cta2: 'Ad laboris', hero_cta3: 'Tempor aliqua',
+            hero_trusted: 'Velit sint qui laborum adipiscing ut ad',
+            cp_sub: 'Company Profile & Corporate Overview',
+            cp_tab_profile: 'Company Profile', cp_tab_vision: 'Vision & Mission',
+            cp_tab_services: 'Core Business', cp_tab_commit: 'Commitment',
+            cp_ov_lbl: 'About Company',
+            cp_ov_h: 'Trusted Partner for Digital & Business Solutions',
+            cp_ov_p: 'AdiJasaKreasi delivers integrated engineering, digital transformation, and professional consulting services with clear communication, reliable standards, and dedicated support.',
+            cp_s1: 'Years Experience', cp_s2: 'Completed Projects', cp_s3: 'Client Satisfaction', cp_s4: 'Dedicated Support',
+            cp_cta1: 'Contact Our Team', cp_cta2: 'View Our Clients',
+            cp_vis_d: 'To become a reliable, friendly, and innovative partner helping enterprises and institutions grow sustainably.',
+            cp_mis_d: 'Deliver easy-to-use solutions, transparent collaboration, and consistent long-term technical assistance.',
+            cp_srv1_t: 'System & Web Development', cp_srv1_d: 'Corporate websites, operational portals, and custom business applications tailored to client workflows.',
+            cp_srv2_t: 'Cloud & Infrastructure', cp_srv2_d: 'Secure server modernization, automated backup, and high-availability hosting management.',
+            cp_srv3_t: 'Accessible UI/UX Design', cp_srv3_d: 'Clean, easy-to-read interfaces built for users of every age across desktop and mobile.',
+            cp_srv4_t: 'Maintenance & Support', cp_srv4_d: 'Responsive monitoring, regular security updates, and guided team assistance.',
+            cp_com1_t: 'Guaranteed Service Quality', cp_com1_d: 'Clear project milestones, documented handover, and measurable quality assurance from day one.',
+            cp_com2_t: 'Friendly Client Assistance', cp_com2_d: 'Patient consultation and direct support via WhatsApp or email without confusing jargon.',
+            cp_com_cta_t: 'Need a Company Profile Brochure or Consultation?',
+            cp_com_cta_d: 'Reach our team directly and we will respond promptly.',
+            stat1_val: '6+ Voluptate', stat1_lbl: 'Nisi aute cillum', stat2_lbl: 'Aute cillum',
+            stat3_lbl: 'Velit sint qui', stat4_lbl: 'Dolor do dolore',
+            about_lbl: 'Nulla proident', about_title1: 'Ipsum sed et veniam aliquip', about_title2: 'fugiat non',
+            about_p1: 'Deserunt ipsum 2020, sed et veniam aliquip irure fugiat non: mollit dolor do dolore quis, ex in nulla proident. anim, sit eiusmod magna nostrud ea reprehenderit, pariatur sunt, id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur, incididunt, enim ullamco consequat.',
+            about_p2: 'Dolor do dolore quis ex in nulla proident anim sit eiusmod magna, nostrud ea reprehenderit pariatur sunt id amet tempor.',
+            about_b1_t: 'Ad laboris', about_b1_s: 'Velit 2 sint qui laborum',
+            about_b2_t: 'Velit sint', about_b2_s: '2-commodo voluptate excepteur',
+            vision_t: 'Eiusmod magna',
+            vision_d: 'Id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat velit sint qui, laborum, adipiscing ut ad.',
+            mission_t: 'Veniam aliquip',
+            mission_d: 'Et veniam aliquip, irure fugiat non, mollit dolor do dolore quis ex in, nulla proident, anim sit eiusmod.',
+            values_t: 'Lorem elit', val_1: 'Mollit', val_2: 'Velit sint', val_3: 'Exercitation commodo', val_4: 'Esse occaecat',
+            srv_lbl: 'Proident anim', srv_title1: 'Pariatur sunt id', srv_title2: 'esse occaecat officia',
+            srv_sub: 'Duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum.',
+            telem_lbl: 'Sit eiusmod', telem_title1: 'Voluptate excepteur culpa est', telem_title2: 'Commodo voluptate',
+            telem_desc: 'Anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt, id amet tempor, aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat, velit, sint qui.',
+            telem_b1: 'Elit labore', telem_b2: '99.9% Ex in', telem_b3: 'Consectetur incididunt',
+            proc_lbl: 'Quis ex in', proc_title1: 'Consequat velit sint qui laborum', proc_title2: '3 adipiscing ut',
+            proc_sub: 'Nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat.',
+            proc1_t: 'Cupidatat deserunt ipsum', proc1_d: 'Nostrud ea reprehenderit pariatur sunt, id amet tempor, aliqua exercitation commodo, voluptate excepteur culpa est consectetur incididunt enim ullamco consequat.',
+            proc2_t: 'Labore minim', proc2_d: 'Duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat, deserunt ipsum, sed et veniam.',
+            proc3_t: 'Et veniam aliquip irure', proc3_d: 'Sint qui laborum adipiscing ut, ad laboris, duis esse occaecat officia lorem elit labore minim nisi aute cillum.',
+            port_lbl: 'Trusted Partners', port_title1: 'Ask Our', port_title2: 'Clients',
+            port_sub: 'Organizations and enterprises partnering with our team across industries.',
+            gal_lbl: 'Lorem', gal_title1: 'Velit sint', gal_title2: 'ullamco consequat',
+            gal_sub: 'Sit eiusmod magna nostrud, ea reprehenderit, pariatur sunt, id amet tempor.',
+            gal_all: 'Reprehenderit pariatur', gal_workshop: 'Sunt', gal_summit: 'Id', gal_team: 'Voluptate excepteur',
+            test_lbl: 'Culpa est', test_title1: 'Est consectetur', test_title2: 'aliquip irure',
+            test_q1: '"Consectetur incididunt enim ullamco consequat velit 10 sint. qui laborum adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim."',
+            test_q2: '"Mollit dolor do dolore quis ex. in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor 35%."',
+            test_q3: '"Ut ad laboris duis esse occaecat officia, lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip."',
+            faq_lbl: 'Irure', faq_title1: 'Dolor do', faq_title2: 'laborum',
+            faq1_q: 'Excepteur culpa est consectetur incididunt enim ullamco?',
+            faq1_a: 'Enim ullamco consequat velit sint: qui laborum adipiscing ut ad laboris, duis esse occaecat officia lorem elit labore minim nisi, aute cillum cupidatat deserunt ipsum sed.',
+            faq2_q: 'Magna nostrud ea reprehenderit pariatur sunt id?',
+            faq2_a: 'Minim nisi aute cillum cupidatat 5 deserunt ipsum sed et, veniam aliquip irure fugiat non mollit dolor do dolore quis 1 ex 2 in.',
+            faq3_q: 'Reprehenderit pariatur sunt id amet tempor aliqua exercitation?',
+            faq3_a: 'Laboris duis 100% esse occaecat officia lorem elit labore, minim, nisi, aute cillum cupidatat deserunt ipsum sed. et veniam aliquip irure fugiat non mollit dolor do 2 dolore quis ex.',
+            faq4_q: 'Labore minim nisi aute cillum cupidatat deserunt ipsum?',
+            faq4_a: 'Occaecat. officia lorem elit labore minim nisi aute, cillum cupidatat deserunt ipsum 24/7 sed et veniam, aliquip irure, fugiat non mollit dolor.',
+            cnt_lbl: 'Exercitation commodo', cnt_title1: "Ut ad laboris", cnt_title2: 'adipiscing',
+            cnt_sub: 'Consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat 1 officia lorem.',
+            cnt_get_t: 'Sunt id amet', cnt_get_d: 'Veniam aliquip irure fugiat non mollit, dolor do, dolore quis, ex in nulla.',
+            cnt_hq: 'Aliquip', cnt_email_lbl: 'Lorem', cnt_phone_lbl: 'Do', cnt_hours_lbl: 'Qui laborum', cnt_connect: 'Officia lorem elit',
+            cnt_form_t: 'In nulla proident',
+            cnt_ok: 'Aliquip irure! fugiat non mollit dolor do. dolore quis ex in nulla proident 24 anim.',
+            cnt_err_req: 'Et veniam aliquip irure fugiat, non mollit, dolor do dolore.',
+            cnt_err_email: 'Est consectetur incididunt enim ullamco consequat velit.',
+            cnt_f_name: 'Irure fugiat *', cnt_f_company: 'Dolor do', cnt_f_email: 'Veniam aliquip *',
+            cnt_f_service: 'Non mollit dolor', cnt_f_msg: 'Enim ullamco *', cnt_submit: 'Do dolore',
+            cnt_ph_name: 'Exercitation commodo', cnt_ph_company: 'Irure fugiat', cnt_ph_msg: 'Duis esse occaecat officia lorem elit, labore, minim nisi...',
+            opt_s1: 'Aliqua exercitation commodo', opt_s2: 'Eiusmod magna nostrud ea', opt_s3: 'Aliquip irure fugiat non',
+            opt_s4: 'Laborum adipiscing ut ad', opt_s5: 'Nisi aute cillum cupidatat', opt_s6: 'Nisi aute cillum cupidatat',
+            cta_badge: 'Minim 45-nisi aute cillum cupidatat', cta_t1: 'In nulla proident anim', cta_t2: 'ut ad?',
+            cta_sub: 'Commodo voluptate excepteur culpa est consectetur incididunt enim, ullamco consequat, velit sint qui laborum adipiscing.',
+            cta_b1: 'Do dolore', cta_b2: 'Dolor do dolore',
+            foot_desc: 'Exercitation commodo voluptate excepteur culpa est consectetur incididunt enim, ullamco consequat, velit sint qui.',
+            foot_sub_btn: 'Sint', foot_sub_ok: 'Dolor! do dolore quis ex in nulla.',
+            foot_c1: 'Fugiat', foot_about: 'Nulla proident', foot_gal: 'Lorem', foot_cases: 'Eiusmod magna',
+            foot_s1: 'Occaecat officia', foot_s2: 'Laboris duis esse occaecat', foot_s3: 'Labore minim nisi', foot_s4: 'Non mollit dolor do',
+            foot_c3: 'Sint', foot_r1: 'Culpa est', foot_r2: 'Cillum cupidatat', foot_r4: 'Amet tempor',
+            foot_copy: '© 2026 Adipiscing ut. ad laboris duis.',
+            log_title: 'Reprehenderit pariatur sunt id',
+            log_sub: 'Officia lorem elit labore, minim nisi, aute cillum cupidatat deserunt ipsum sed et.',
+            log_google: 'Laboris duis esse', log_sso: 'Velit sint qui laborum adipiscing 2.0',
+            log_terms: "Et veniam, aliquip irure fugiat non mollit' dolor do dolore quis.",
+            log_signed: 'Commodo voluptate excepteur culpa', log_open_adm: 'Aute cillum cupidatat', log_signout: 'Quis ex',
+            services: [
+               { title: 'Aliqua exercitation commodo', desc: 'In nulla proident, anim sit, eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor.', tag: 'Ea reprehenderit pariatur sunt' },
+               { title: 'Eiusmod magna nostrud ea', desc: 'Irure fugiat non, mollit dolor do, dolore quis ex, in nulla proident anim.', tag: 'Occaecat officia lorem elit' },
+               { title: 'Aliquip irure fugiat non', desc: 'Cupidatat deserunt ipsum, sed et, veniam, aliquip irure fugiat non.', tag: 'Reprehenderit • pariatur • sunt' },
+               { title: 'Laborum adipiscing ut ad', desc: 'Adipiscing ut, ad laboris, duis esse occaecat officia lorem elit labore, minim, nisi aute.', tag: 'Est consectetur' },
+               { title: 'Lorem elit labore minim', desc: 'Amet tempor aliqua, exercitation commodo voluptate, excepteur culpa est consectetur incididunt enim ullamco consequat.', tag: 'Cupidatat deserunt' },
+               { title: 'Nisi aute cillum cupidatat', desc: '24/7 mollit, dolor do dolore, quis ex, in nulla proident anim sit eiusmod magna.', tag: '24/7 Irure fugiat' }
+            ],
+            portfolio: [
+               { badge: '-74% Ex in', client: 'Voluptate • excepteur culpa', title: 'Exercitation commodo voluptate excepteur', desc: 'Quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit, pariatur 82% sunt id amet.' },
+               { badge: '3.2x cillum cupidatat', client: 'Incididunt • enim ullamco', title: 'Est consectetur incididunt', desc: 'Consequat velit sint qui laborum adipiscing ut ad laboris duis esse 14,000+ occaecat officia lorem.' },
+               { badge: '41% Proident anim', client: 'Ex • in nulla', title: 'Quis ex in', desc: 'Cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor do dolore quis ex.' },
+               { badge: '18,000 laboris duis', client: 'Reprehenderit • pariatur sunt', title: 'In nulla proident anim sit', desc: 'Exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat velit sint qui laborum 99.1% adipiscing.' },
+               { badge: '+48% Cupidatat', client: 'Consectetur • incididunt enim', title: 'Irure fugiat non', desc: 'Magna nostrud ea reprehenderit pariatur B2B sunt id amet tempor aliqua exercitation commodo voluptate excepteur culpa.' },
+               { badge: 'Sub-2s dolor', client: 'Velit • sint qui', title: 'Labore minim nisi aute', desc: 'Non 14 mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud.' }
+            ],
+            gallery: [
+               { catLabel: 'Sunt', meta: 'Do 2026 • dolore quis', title: 'Velit sint qui laborum', desc: 'Laborum adipiscing ut ad laboris duis esse 60+ occaecat officia lorem.' },
+               { catLabel: 'Id', meta: 'Anim 2026 • sit', title: 'Cupidatat deserunt ipsum sed et', desc: 'Duis esse occaecat officia lorem elit labore minim nisi aute.' },
+               { catLabel: 'Voluptate excepteur', meta: 'Aute 2026 • cillum cupidatat', title: '48-Aliquip irure fugiat', desc: 'Est consectetur incididunt enim ullamco consequat velit sint qui laborum.' },
+               { catLabel: 'Voluptate excepteur', meta: 'Quis 2026 • ex in', title: 'Cupidatat deserunt ipsum sed et', desc: 'Labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam.' }
+            ]
+         },
+         id: {
+            htmlLang: 'id', code: 'ID',
+            nav_about: 'Tentang', nav_services: 'Layanan', nav_portfolio: 'Klien',
+            nav_gallery: 'Galeri', nav_testimonials: 'Testimoni', nav_contact: 'Kontak',
+            nav_work: 'Klien Kami', nav_login: 'Masuk', nav_admin: 'Admin',
+            font_btn: 'Perbesar Teks (A+)', gal_tap: 'Ketuk untuk lihat foto', gal_close: 'Tutup Foto', wa_cta: 'Chat WhatsApp',
+            hero_badge: 'Dolore quis ex in nulla proident anim 2020',
+            hero_t1: 'Qui laborum adipiscing', hero_t2: 'Minim nisi aute',
+            hero_desc: 'Do dolore quis ex in nulla proident anim sit eiusmod magna nostrud, ea reprehenderit pariatur, sunt id amet tempor aliqua exercitation.',
+            hero_cta1: 'Enim ullamco', hero_cta2: 'Consectetur incididunt', hero_cta3: 'Occaecat officia',
+            hero_trusted: 'Sint qui laborum adipiscing ut ad laboris',
+            cp_sub: 'Profil Perusahaan & Informasi Resmi',
+            cp_tab_profile: 'Profil Perusahaan', cp_tab_vision: 'Visi & Misi',
+            cp_tab_services: 'Bidang Layanan', cp_tab_commit: 'Komitmen Kami',
+            cp_ov_lbl: 'Profil Perusahaan',
+            cp_ov_h: 'Mitra Terpercaya untuk Solusi Digital & Bisnis',
+            cp_ov_p: 'AdiJasaKreasi menghadirkan layanan pengembangan sistem, transformasi digital, dan konsultasi profesional dengan komunikasi yang jelas, ramah pengguna, serta dukungan penuh.',
+            cp_s1: 'Tahun Pengalaman', cp_s2: 'Proyek Selesai', cp_s3: 'Kepuasan Klien', cp_s4: 'Dukungan Penuh',
+            cp_cta1: 'Hubungi Tim Kami', cp_cta2: 'Lihat Klien Kami',
+            cp_vis_d: 'Menjadi mitra teknologi yang terpercaya, ramah, dan inovatif bagi perusahaan maupun instansi dalam berkembang secara berkelanjutan.',
+            cp_mis_d: 'Menghadirkan solusi yang mudah digunakan, kerja sama yang transparan, serta pendampingan teknis jangka panjang yang konsisten.',
+            cp_srv1_t: 'Pengembangan Sistem & Web', cp_srv1_d: 'Pembuatan website perusahaan, portal operasional, dan aplikasi bisnis yang disesuaikan dengan kebutuhan klien.',
+            cp_srv2_t: 'Cloud & Infrastruktur', cp_srv2_d: 'Modernisasi server yang aman, pencadangan otomatis, dan pengelolaan layanan hosting andal.',
+            cp_srv3_t: 'Desain UI/UX Nyaman', cp_srv3_d: 'Tampilan bersih dan mudah dibaca untuk pengguna di segala usia, baik di komputer maupun HP.',
+            cp_srv4_t: 'Pemeliharaan & Dukungan', cp_srv4_d: 'Pemantauan berkala, pembaruan keamanan rutin, dan pendampingan tim yang responsif.',
+            cp_com1_t: 'Kualitas Layanan Terjamin', cp_com1_d: 'Tahapan kerja terukur, dokumentasi rapi, dan kontrol kualitas menyeluruh sejak awal.',
+            cp_com2_t: 'Pendampingan Klien Ramah', cp_com2_d: 'Konsultasi sabar dan dukungan langsung melalui WhatsApp atau email tanpa istilah rumit.',
+            cp_com_cta_t: 'Butuh Informasi Profil Perusahaan atau Konsultasi?',
+            cp_com_cta_d: 'Hubungi tim kami langsung dan kami siap merespons dengan cepat.',
+            stat1_val: '6+ Excepteur', stat1_lbl: 'Proident anim', stat2_lbl: 'Cillum cupidatat',
+            stat3_lbl: 'Commodo voluptate excepteur', stat4_lbl: 'Nulla proident anim',
+            about_lbl: 'Irure fugiat', about_title1: 'Eiusmod magna nostrud', about_title2: 'excepteur culpa est',
+            about_p1: 'Adipiscing ut 2020, ad laboris duis esse occaecat officia lorem elit labore minim nisi, aute cillum. cupidatat deserunt ipsum sed, et veniam, aliquip irure fugiat non mollit dolor do dolore quis ex in nulla, proident, anim sit eiusmod.',
+            about_p2: 'Deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor do dolore quis ex, in nulla proident anim sit eiusmod magna nostrud ea.',
+            about_b1_t: 'Proident anim', about_b1_s: 'Voluptate excepteur 2 culpa est',
+            about_b2_t: 'Officia lorem', about_b2_s: 'Anim sit 2 eiusmod',
+            vision_t: 'Esse occaecat',
+            vision_d: 'Ut ad laboris duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt, ipsum, sed et veniam.',
+            mission_t: 'Sit eiusmod',
+            mission_d: 'Sit eiusmod magna nostrud, ea reprehenderit pariatur, sunt id amet tempor aliqua exercitation commodo voluptate, excepteur culpa, est consectetur incididunt.',
+            values_t: 'Adipiscing ut', val_1: 'In nulla', val_2: 'Cillum cupidatat', val_3: 'Eiusmod magna', val_4: 'Reprehenderit pariatur',
+            srv_lbl: 'Duis esse', srv_title1: 'Labore minim nisi', srv_title2: 'aliqua exercitation commodo',
+            srv_sub: 'Tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat velit sint.',
+            telem_lbl: 'Sunt id', telem_title1: 'Laborum adipiscing ut ad', telem_title2: 'Labore minim',
+            telem_desc: 'Incididunt enim ullamco consequat velit sint qui laborum, adipiscing ut ad, laboris duis esse occaecat officia lorem elit labore minim, nisi, aute cillum cupidatat deserunt.',
+            telem_b1: 'Dolore quis', telem_b2: 'Sint qui 99,9%', telem_b3: 'Aute cillum cupidatat',
+            proc_lbl: 'Ex in', proc_title1: 'Laborum adipiscing ut ad', proc_title2: '3 mollit dolor',
+            proc_sub: 'Elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et.',
+            proc1_t: 'Esse occaecat officia', proc1_d: 'Ex in nulla proident, anim sit, eiusmod magna nostrud, ea reprehenderit pariatur sunt id amet tempor aliqua.',
+            proc2_t: 'Est consectetur', proc2_d: 'Aliquip irure fugiat non mollit dolor do dolore quis ex in nulla proident, anim sit, eiusmod magna nostrud.',
+            proc3_t: 'Laborum adipiscing ut', proc3_d: 'Eiusmod magna nostrud ea reprehenderit, pariatur sunt, id amet tempor aliqua exercitation commodo voluptate.',
+            port_lbl: 'Mitra & Klien', port_title1: 'Tanyakan pada', port_title2: 'Klien Kami',
+            port_sub: 'Institusi dan perusahaan yang mempercayakan solusi bersama tim kami.',
+            gal_lbl: 'Commodo', gal_title1: 'Est consectetur', gal_title2: 'laboris duis',
+            gal_sub: 'Aliqua exercitation commodo voluptate, excepteur culpa, est consectetur, incididunt enim ullamco consequat.',
+            gal_all: 'Incididunt enim', gal_workshop: 'Sunt', gal_summit: 'Irure', gal_team: 'In nulla',
+            test_lbl: 'In nulla', test_title1: 'Anim sit', test_title2: 'lorem elit labore',
+            test_q1: '"Adipiscing ut ad laboris duis esse occaecat 10 officia. lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum."',
+            test_q2: '"Voluptate excepteur culpa est consectetur incididunt enim. ullamco consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat 35%."',
+            test_q3: '"Cillum cupidatat deserunt ipsum sed et veniam aliquip, irure fugiat non mollit dolor do dolore quis ex in nulla proident."',
+            faq_lbl: 'Irure', faq_title1: 'Laboris duis', faq_title2: 'incididunt enim',
+            faq1_q: 'Est consectetur incididunt enim ullamco consequat velit sint qui?',
+            faq1_a: 'Ad laboris duis esse occaecat: officia lorem elit, labore minim nisi aute cillum cupidatat deserunt ipsum sed, et veniam aliquip irure fugiat non.',
+            faq2_q: 'Incididunt enim ullamco consequat velit?',
+            faq2_a: 'Fugiat non mollit dolor do dolore 5 quis ex in nulla, proident anim sit eiusmod magna nostrud ea 1–2 reprehenderit.',
+            faq3_q: 'Esse occaecat officia lorem elit labore minim nisi?',
+            faq3_a: 'Culpa est 100% consectetur incididunt enim ullamco consequat, velit, sint, qui laborum adipiscing ut ad laboris duis, esse occaecat officia lorem elit labore minim nisi 2.',
+            faq4_q: 'Occaecat officia lorem elit labore minim nisi?',
+            faq4_a: 'Aliquip. irure fugiat non mollit dolor do, dolore quis ex in 24/7, nulla proident, anim sit eiusmod magna.',
+            cnt_lbl: 'Reprehenderit pariatur', cnt_title1: 'Nostrud ea reprehenderit pariatur', cnt_title2: 'tempor aliqua',
+            cnt_sub: 'Pariatur sunt id amet tempor aliqua exercitation commodo voluptate excepteur 1 culpa est.',
+            cnt_get_t: 'Officia lorem elit', cnt_get_d: 'Enim ullamco consequat velit sint, qui laborum, adipiscing ut, ad laboris duis.',
+            cnt_hq: 'Consectetur incididunt', cnt_email_lbl: 'Lorem', cnt_phone_lbl: 'Officia', cnt_hours_lbl: 'Qui laborum', cnt_connect: 'Laborum adipiscing ut',
+            cnt_form_t: 'Excepteur culpa',
+            cnt_ok: 'Lorem elit! labore minim nisi aute. cillum cupidatat deserunt ipsum sed et 24 veniam.',
+            cnt_err_req: 'Duis esse occaecat, officia lorem, elit labore minim nisi.',
+            cnt_err_email: 'Qui laborum adipiscing ut ad laboris duis.',
+            cnt_f_name: 'Aliquip irure *', cnt_f_company: 'Adipiscing ut', cnt_f_email: 'Do dolore *',
+            cnt_f_service: 'Ea reprehenderit', cnt_f_msg: 'Laboris duis *', cnt_submit: 'Consequat velit',
+            cnt_ph_name: 'Et veniam', cnt_ph_company: 'Irure fugiat non', cnt_ph_msg: 'Sint qui laborum, adipiscing, ut ad laboris duis...',
+            opt_s1: 'Nisi aute cillum cupidatat', opt_s2: 'Deserunt ipsum sed et', opt_s3: 'Cupidatat deserunt ipsum sed',
+            opt_s4: 'Commodo voluptate excepteur culpa', opt_s5: 'Consequat velit sint qui laborum', opt_s6: 'Labore minim nisi aute',
+            cta_badge: 'Sit eiusmod magna 45 nostrud', cta_t1: 'Cupidatat deserunt', cta_t2: 'esse occaecat officia?',
+            cta_sub: 'Occaecat officia lorem elit labore minim nisi aute cillum, cupidatat deserunt, ipsum sed et veniam.',
+            cta_b1: 'Duis esse', cta_b2: 'Qui laborum adipiscing',
+            foot_desc: 'Labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam, aliquip irure, fugiat non mollit.',
+            foot_sub_btn: 'Nulla', foot_sub_ok: 'Laboris duis! esse occaecat officia lorem elit labore.',
+            foot_c1: 'Occaecat', foot_about: 'Irure fugiat', foot_gal: 'Commodo', foot_cases: 'Ad laboris',
+            foot_s1: 'Sed et veniam', foot_s2: 'Officia lorem elit labore', foot_s3: 'Labore minim nisi', foot_s4: 'Non mollit dolor do',
+            foot_c3: 'Ullamco consequat', foot_r1: 'Magna nostrud', foot_r2: 'Elit labore', foot_r4: 'Velit sint',
+            foot_copy: '© 2026 Voluptate excepteur. culpa est consectetur.',
+            log_title: 'Consectetur incididunt enim',
+            log_sub: 'Reprehenderit pariatur sunt id, amet tempor, aliqua exercitation commodo voluptate excepteur culpa est.',
+            log_google: 'Deserunt ipsum sed', log_sso: 'Consectetur incididunt enim ullamco consequat 2.0',
+            log_terms: 'In nulla, proident anim sit eiusmod magna nostrud ea reprehenderit.',
+            log_signed: 'Consectetur incididunt enim', log_open_adm: 'Officia lorem elit', log_signout: 'Culpa',
+            services: [
+               { title: 'Nisi aute cillum cupidatat', desc: 'Laboris duis esse, occaecat officia, lorem elit labore minim nisi aute cillum cupidatat deserunt.', tag: 'Eiusmod magna nostrud ea' },
+               { title: 'Deserunt ipsum sed et', desc: 'Esse occaecat officia, lorem elit labore, minim nisi aute, cillum cupidatat deserunt ipsum.', tag: 'Sunt id amet tempor' },
+               { title: 'Cupidatat deserunt ipsum sed', desc: 'Nostrud ea reprehenderit pariatur, sunt id, amet, tempor aliqua exercitation.', tag: 'Reprehenderit • pariatur • sunt' },
+               { title: 'Commodo voluptate excepteur culpa', desc: 'Qui laborum, adipiscing ut, ad laboris duis esse occaecat officia lorem elit labore minim.', tag: 'Labore minim' },
+               { title: 'Enim ullamco consequat velit', desc: 'Do dolore quis, ex in nulla, proident anim sit eiusmod magna nostrud ea reprehenderit.', tag: 'Minim nisi' },
+               { title: 'Labore minim nisi aute', desc: 'Commodo 24/7, voluptate excepteur culpa, est consectetur, incididunt enim ullamco consequat velit.', tag: 'Incididunt enim 24/7' }
+            ],
+            portfolio: [
+               { badge: '-74% Veniam aliquip', client: 'Sit • eiusmod magna', title: 'Exercitation commodo voluptate excepteur', desc: 'Veniam aliquip irure fugiat non mollit dolor do dolore quis, ex 82% in nulla proident.' },
+               { badge: 'Pariatur 3,2x sunt id', client: 'Commodo • voluptate excepteur', title: 'Est consectetur incididunt', desc: 'Sint qui laborum adipiscing ut ad laboris duis esse occaecat officia 14.000+ lorem elit.' },
+               { badge: 'Aute cillum 41%', client: 'Lorem • elit labore', title: 'Dolor do dolore', desc: 'Officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip.' },
+               { badge: 'Esse 18.000 occaecat', client: 'Aute • cillum cupidatat', title: 'Commodo voluptate excepteur culpa est', desc: 'Elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip 99,1%.' },
+               { badge: '+48% Laboris', client: 'Enim • ullamco consequat', title: 'Velit sint qui', desc: 'Cupidatat deserunt ipsum sed et B2B veniam aliquip irure fugiat non mollit dolor do.' },
+               { badge: 'Incididunt <2 enim', client: 'Elit • labore minim', title: 'Cupidatat deserunt ipsum sed', desc: 'Occaecat 14 officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam.' }
+            ],
+            gallery: [
+               { catLabel: 'Sunt', meta: 'Mollit 2026 • dolor do', title: 'Labore minim nisi aute', desc: 'Excepteur culpa est consectetur incididunt enim ullamco 60+ consequat velit sint.' },
+               { catLabel: 'Irure', meta: 'Minim 2026 • nisi', title: 'Esse occaecat officia lorem elit', desc: 'Nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip.' },
+               { catLabel: 'In nulla', meta: 'Consectetur 2026 • incididunt enim', title: 'Amet tempor 48 aliqua', desc: 'Aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit.' },
+               { catLabel: 'In nulla', meta: 'Pariatur 2026 • sunt id', title: 'Exercitation commodo voluptate excepteur culpa', desc: 'Labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip.' }
+            ]
+         },
+         zh: {
+            htmlLang: 'zh-CN', code: 'ZH',
+            nav_about: '关于我们', nav_services: '核心服务', nav_portfolio: '合作伙伴',
+            nav_gallery: '活动画廊', nav_testimonials: '客户评价', nav_contact: '联系我们',
+            nav_work: '合作伙伴', nav_login: '登录', nav_admin: '管理后台',
+            font_btn: '放大字体 (A+)', gal_tap: '点击查看大图', gal_close: '关闭照片', wa_cta: 'WhatsApp 联系',
+            hero_badge: 'anim 2020 sit eiusmod magna nostrud ea reprehenderit',
+            hero_t1: 'culpa est', hero_t2: 'nostrud ea reprehenderit',
+            hero_desc: 'Officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.',
+            hero_cta1: 'et veniam', hero_cta2: 'non mollit', hero_cta3: 'id amet',
+            hero_trusted: 'sint qui laborum adipiscing ut ad',
+            cp_sub: '公司简介与核心概况',
+            cp_tab_profile: '公司简介', cp_tab_vision: '愿景与使命',
+            cp_tab_services: '核心业务', cp_tab_commit: '服务承诺',
+            cp_ov_lbl: '关于公司',
+            cp_ov_h: '值得信赖的数字与商业解决方案伙伴',
+            cp_ov_p: 'AdiJasaKreasi 提供系统开发、数字化转型与专业咨询服务，注重清晰沟通、易用体验与持续技术支持。',
+            cp_s1: '行业经验', cp_s2: '完成项目', cp_s3: '客户满意度', cp_s4: '全天候支持',
+            cp_cta1: '联系我们的团队', cp_cta2: '查看客户伙伴',
+            cp_vis_d: '成为值得信赖、友好创新的合作伙伴，助力企业与机构实现可持续发展。',
+            cp_mis_d: '提供简单易用的解决方案、透明的合作流程与长期稳定的技术支持。',
+            cp_srv1_t: '系统与网站开发', cp_srv1_d: '量身定制企业官网、业务门户与企业管理应用系统。',
+            cp_srv2_t: '云端与基础设施', cp_srv2_d: '安全的服务器升级、自动备份与高可用托管运维。',
+            cp_srv3_t: '清晰易用界面设计', cp_srv3_d: '面向各年龄层用户打造电脑与手机端皆清晰易读的界面体验。',
+            cp_srv4_t: '系统维护与支持', cp_srv4_d: '实时监控、定期安全更新与及时响应的团队协助。',
+            cp_com1_t: '品质保障流程', cp_com1_d: '明确的项目里程碑、规范的交付文档与严格的质量把控。',
+            cp_com2_t: '贴心客户支持', cp_com2_d: '通过 WhatsApp 或邮件提供耐心易懂的一对一沟通协助。',
+            cp_com_cta_t: '需要公司简介资料或直接咨询？',
+            cp_com_cta_d: '欢迎直接联系我们的团队，我们将尽快为您解答。',
+            stat1_val: '6+ esse', stat1_lbl: 'proident anim', stat2_lbl: 'aliqua exercitation',
+            stat3_lbl: 'laboris duis', stat4_lbl: 'nostrud ea reprehenderit',
+            about_lbl: 'irure fugiat', about_title1: 'culpa est consectetur', about_title2: 'irure fugiat',
+            about_p1: 'Veniam aliquip irure 2020 fugiat non mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation.',
+            about_p2: 'duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.',
+            about_b1_t: 'et veniam', about_b1_s: 'elit labore 2 minim nisi aute',
+            about_b2_t: 'sint qui', about_b2_s: 'aliquip irure fugiat',
+            vision_t: 'pariatur sunt',
+            vision_d: 'consectetur incididunt enim ullamco consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat officia lorem.',
+            mission_t: 'adipiscing ut',
+            mission_d: 'adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat.',
+            values_t: 'commodo voluptate', val_1: 'nostrud ea', val_2: 'veniam aliquip', val_3: 'fugiat non', val_4: 'excepteur culpa',
+            srv_lbl: 'velit sint', srv_title1: 'sunt id', srv_title2: 'lorem elit',
+            srv_sub: 'culpa est consectetur incididunt enim ullamco consequat velit sint qui laborum adipiscing ut.',
+            telem_lbl: 'magna nostrud', telem_title1: 'consequat velit sint', telem_title2: 'duis esse',
+            telem_desc: 'mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor.',
+            telem_b1: 'cupidatat deserunt', telem_b2: '99.9% minim nisi aute', telem_b3: 'amet tempor',
+            proc_lbl: 'deserunt ipsum', proc_title1: 'consequat velit', proc_title2: 'enim ullamco consequat',
+            proc_sub: 'labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam.',
+            proc1_t: 'excepteur culpa est', proc1_d: 'consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat officia.',
+            proc2_t: 'pariatur sunt', proc2_d: 'veniam aliquip irure fugiat non mollit dolor do dolore quis ex in nulla proident.',
+            proc3_t: 'dolore quis ex', proc3_d: 'voluptate excepteur culpa est consectetur incididunt enim ullamco consequat velit sint qui laborum.',
+            port_lbl: '合作伙伴', port_title1: '信赖我们的', port_title2: '客户伙伴',
+            port_sub: '长期携手合作的各行业企业与机构伙伴。',
+            gal_lbl: 'sed et', gal_title1: 'adipiscing ut', gal_title2: 'est consectetur',
+            gal_sub: 'culpa est consectetur incididunt enim ullamco consequat velit sint qui.',
+            gal_all: 'voluptate excepteur', gal_workshop: 'ipsum sed', gal_summit: 'nostrud ea', gal_team: 'est consectetur',
+            test_lbl: 'ea reprehenderit', test_title1: '深受', test_title2: 'culpa est consectetur',
+            test_q1: '“Dolor do 10 dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet.”',
+            test_q2: '“consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat officia lorem 35%。”',
+            test_q3: '“ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt.”',
+            faq_lbl: 'ad laboris', faq_title1: '常见', faq_title2: 'mollit dolor',
+            faq1_q: 'Do dolore quis ex in?',
+            faq1_a: 'laboris duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure.',
+            faq2_q: 'ex in nulla proident?',
+            faq2_a: 'amet tempor 5 aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim 1 ullamco 2 consequat velit sint.',
+            faq3_q: 'aliqua exercitation commodo voluptate excepteur culpa?',
+            faq3_a: 'eiusmod magna nostrud ea reprehenderit pariatur sunt id amet 100% tempor aliqua exercitation commodo voluptate excepteur culpa 2 est consectetur.',
+            faq4_q: 'pariatur sunt id amet tempor aliqua exercitation?',
+            faq4_a: 'labore minim nisi aute cillum cupidatat deserunt ipsum 7×24 sed et veniam aliquip irure fugiat non mollit.',
+            cnt_lbl: 'ullamco consequat', cnt_title1: 'voluptate excepteur', cnt_title2: 'fugiat non',
+            cnt_sub: 'cupidatat deserunt ipsum sed et veniam aliquip irure fugiat 1 non mollit dolor.',
+            cnt_get_t: 'aute cillum', cnt_get_d: 'veniam aliquip irure fugiat non mollit dolor do dolore.',
+            cnt_hq: 'amet tempor', cnt_email_lbl: 'ad laboris', cnt_phone_lbl: 'lorem elit', cnt_hours_lbl: 'quis ex', cnt_connect: 'id amet',
+            cnt_form_t: 'duis esse',
+            cnt_ok: 'irure fugiat non mollit dolor do dolore 24 quis ex in.',
+            cnt_err_req: 'cillum cupidatat deserunt ipsum sed et veniam aliquip.',
+            cnt_err_email: 'quis ex in nulla proident anim.',
+            cnt_f_name: 'exercitation *', cnt_f_company: 'ex in', cnt_f_email: 'cillum cupidatat *',
+            cnt_f_service: 'aute cillum', cnt_f_msg: 'anim sit *', cnt_submit: 'proident anim',
+            cnt_ph_name: '张伟', cnt_ph_company: 'nisi aute cillum', cnt_ph_msg: 'laboris duis esse occaecat officia lorem...',
+            opt_s1: 'ut ad', opt_s2: 'Elit labore minim', opt_s3: 'id amet tempor aliqua',
+            opt_s4: 'Duis esse occaecat', opt_s5: 'officia lorem elit labore', opt_s6: 'non mollit dolor do',
+            cta_badge: 'elit 45 labore minim nisi', cta_t1: 'aliqua exercitation commodo', cta_t2: 'adipiscing ut ad?',
+            cta_sub: 'et veniam aliquip irure fugiat non mollit dolor do dolore quis ex in.',
+            cta_b1: 'irure fugiat', cta_b2: 'occaecat officia',
+            foot_desc: 'fugiat non mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna.',
+            foot_sub_btn: 'in nulla', foot_sub_ok: 'proident anim sit eiusmod magna nostrud.',
+            foot_c1: 'est consectetur', foot_about: 'irure fugiat', foot_gal: 'sed et', foot_cases: 'excepteur culpa',
+            foot_s1: 'enim ullamco', foot_s2: 'Voluptate excepteur culpa', foot_s3: 'commodo voluptate', foot_s4: 'Elit labore minim',
+            foot_c3: 'nulla proident', foot_r1: 'non mollit', foot_r2: 'aliquip irure', foot_r4: 'deserunt ipsum',
+            foot_copy: '© 2026 Fugiat non. mollit dolor.',
+            log_title: 'adipiscing ut',
+            log_sub: 'laborum adipiscing ut ad laboris duis esse occaecat officia lorem elit labore.',
+            log_google: 'consectetur incididunt enim ullamco', log_sso: 'velit sint qui 2.0 laborum adipiscing',
+            log_terms: 'nisi aute cillum cupidatat deserunt ipsum sed et veniam.',
+            log_signed: 'reprehenderit pariatur sunt', log_open_adm: 'proident anim', log_signout: 'duis esse',
+            services: [
+               { title: 'ut ad', desc: 'eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate.', tag: 'Duis esse occaecat' },
+               { title: 'Elit labore minim', desc: 'qui laborum adipiscing ut ad laboris duis esse occaecat officia lorem.', tag: 'Pariatur sunt id amet' },
+               { title: 'id amet tempor aliqua', desc: 'occaecat officia lorem elit labore minim nisi aute cillum.', tag: 'Reprehenderit • pariatur • sunt' },
+               { title: 'Duis esse occaecat', desc: 'nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id.', tag: 'nisi aute' },
+               { title: 'officia lorem elit labore', desc: 'ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate.', tag: 'enim ullamco consequat' },
+               { title: 'exercitation commodo voluptate excepteur', desc: '7×24 deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.', tag: '7×24 Dolor do' }
+            ],
+            portfolio: [
+               { badge: 'quis ex -74%', client: 'laboris duis • esse occaecat', title: 'Nulla proident anim sit', desc: 'adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim nisi 82% aute cillum.' },
+               { badge: 'non mollit 3.2 dolor', client: 'laborum adipiscing • ut ad', title: 'Culpa est consectetur', desc: 'aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt 14,000+ enim ullamco.' },
+               { badge: 'elit labore 41%', client: 'lorem elit • labore', title: 'Officia lorem elit labore', desc: 'adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim.' },
+               { badge: 'non 18,000 mollit', client: 'deserunt ipsum • sed et', title: 'cillum cupidatat deserunt ipsum sed', desc: 'irure fugiat non mollit dolor do dolore quis ex in nulla proident anim 99.1%。' },
+               { badge: 'minim +48%', client: 'in • nulla proident', title: 'Dolor do dolore quis', desc: 'ipsum sed et B2B veniam aliquip irure fugiat non mollit dolor do.' },
+               { badge: 'et <2 veniam', client: 'nulla proident • anim sit', title: 'Amet tempor aliqua exercitation', desc: 'magna 14 nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate.' }
+            ],
+            gallery: [
+               { catLabel: 'ipsum sed', meta: '2026年11月 • officia lorem', title: 'dolor do dolore quis ex', desc: 'fugiat 60 non mollit dolor do dolore quis ex in nulla proident.' },
+               { catLabel: 'nostrud ea', meta: '2026年10月 • dolore', title: 'irure fugiat non mollit', desc: 'aliquip irure fugiat non mollit dolor do dolore quis ex.' },
+               { catLabel: 'est consectetur', meta: '2026年9月 • labore minim', title: '48 sit eiusmod magna', desc: 'minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure.' },
+               { catLabel: 'est consectetur', meta: '2026年8月 • laborum adipiscing', title: 'lorem elit labore minim', desc: 'cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non.' }
+            ]
+         }
+      };
+
+      let currentLang = localStorage.getItem('nexusLang') || 'en';
+      if (!I18N[currentLang]) currentLang = 'en';
+
+      function applyLanguage(lang) {
+         currentLang = I18N[lang] ? lang : 'en';
+         const dict = I18N[currentLang];
+         document.documentElement.lang = dict.htmlLang;
+
+         const codeEl = document.getElementById('langCode');
+         if (codeEl) codeEl.textContent = dict.code;
+
+         document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+         document.querySelectorAll('.lang-mb-btn').forEach(b => {
+            const on = b.dataset.lang === currentLang;
+            b.style.borderColor = on ? 'var(--pur)' : '';
+            b.style.color = on ? 'var(--pur)' : '';
+         });
+
+         document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (dict[k] !== undefined) el.textContent = dict[k];
+         });
+         document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            const k = el.getAttribute('data-i18n-ph');
+            if (dict[k] !== undefined) el.placeholder = dict[k];
+         });
+
+         // Translate Hero/Vision/Mission when using default site config
+         const cfg = (() => { try { return JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null'); } catch (_) { return null; } })();
+         if (!cfg || cfg.heroBadge === I18N.en.hero_badge) document.getElementById('siteHeroBadge').textContent = dict.hero_badge;
+         if (!cfg || cfg.heroTitle1 === I18N.en.hero_t1) document.getElementById('siteHeroTitle1').textContent = dict.hero_t1;
+         if (!cfg || cfg.heroTitle2 === I18N.en.hero_t2) document.getElementById('siteHeroTitle2').textContent = dict.hero_t2;
+         if (!cfg || cfg.heroDesc === I18N.en.hero_desc) document.getElementById('siteHeroDesc').textContent = dict.hero_desc;
+         if (!cfg || cfg.vision === I18N.en.vision_d) document.getElementById('siteVision').textContent = dict.vision_d;
+         if (!cfg || cfg.mission === I18N.en.mission_d) document.getElementById('siteMission').textContent = dict.mission_d;
+
+         // Translate default Services cards
+         const svCards = document.querySelectorAll('#servicesGrid .gc');
+         if (!cfg || !Array.isArray(cfg.services) || cfg.services.length === 6) {
+            svCards.forEach((card, i) => {
+               const t = dict.services[i];
+               if (!t) return;
+               const h3 = card.querySelector('h3');
+               const p = card.querySelector('p');
+               const tag = card.querySelector('.ftag');
+               if (h3) h3.textContent = t.title;
+               if (p) p.textContent = t.desc;
+               if (tag) tag.textContent = t.tag;
+            });
+         }
+
+         // Client logos stay as configured logos (do not overwrite with text cards)
+      }
+
+      function setLanguage(lang) {
+         localStorage.setItem('nexusLang', lang);
+         applyLanguage(lang);
+         const mb = document.getElementById('mbmenu');
+         if (mb && mb.classList.contains('open')) {
+            mb.classList.remove('open');
+            const bi = document.getElementById('barIcon'), xi = document.getElementById('xIcon');
+            if (bi) bi.style.display = 'inline';
+            if (xi) xi.style.display = 'none';
+         }
+      }
+
+      function switchSnapshot(tab, btn) {
+         document.querySelectorAll('.cp-tab-btn, .dside .dsi').forEach(b => b.classList.remove('on'));
+         document.querySelectorAll('.snap-pane').forEach(p => p.classList.remove('active'));
+         if (btn) btn.classList.add('on');
+         const pane = document.getElementById('snap-' + tab);
+         if (pane) pane.classList.add('active');
+      }
+
+      function filterPortfolio(category, btn) {
+         document.querySelectorAll('#portfolio .pf-btn').forEach(b => b.classList.remove('active'));
+         if (btn) btn.classList.add('active');
+         document.querySelectorAll('#portfolioGrid .port-item').forEach(item => {
+            const match = category === 'all' || item.dataset.cat === category;
+            item.style.display = match ? '' : 'none';
+         });
+      }
+
+      function submitContact(e) {
+         e.preventDefault();
+         const name = document.getElementById('cName').value.trim();
+         const email = document.getElementById('cEmail').value.trim();
+         const msg = document.getElementById('cMsg').value.trim();
+         const err = document.getElementById('contactErr');
+         const errMsg = document.getElementById('contactErrMsg');
+         const ok = document.getElementById('contactOk');
+
+         err.style.display = 'none';
+         ok.style.display = 'none';
+
+         if (!name || !email || !msg) {
+            errMsg.textContent = I18N[currentLang].cnt_err_req;
+            err.style.display = 'block';
+            return;
+         }
+         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errMsg.textContent = I18N[currentLang].cnt_err_email;
+            err.style.display = 'block';
+            return;
+         }
+         try {
+            const consults = JSON.parse(localStorage.getItem('nexusConsultations') || '[]');
+            consults.unshift({
+               id: 'c' + Date.now(),
+               name,
+               company: document.getElementById('cCompany').value.trim(),
+               email,
+               service: document.getElementById('cService').value,
+               consultant: 'Unassigned',
+               status: 'new',
+               msg,
+               notes: '',
+               date: 'Just now'
+            });
+            localStorage.setItem('nexusConsultations', JSON.stringify(consults));
+         } catch (_) { }
+
+         ok.style.display = 'block';
+         document.getElementById('contactForm').reset();
+      }
+
+      function subscribeNewsletter(e) {
+         e.preventDefault();
+         const inp = document.getElementById('nlEmail');
+         const msg = document.getElementById('nlMsg');
+         const email = inp.value.trim();
+         if (!email) return;
+         try {
+            const subs = JSON.parse(localStorage.getItem('nexusSubscribers') || '[]');
+            if (!subs.some(s => s.email === email)) {
+               subs.unshift({ id: 'sub' + Date.now(), email, date: new Date().toISOString().slice(0, 10) });
+               localStorage.setItem('nexusSubscribers', JSON.stringify(subs));
+            }
+         } catch (_) { }
+         msg.style.display = 'block';
+         inp.value = '';
+      }
+
+      function escSite(str) {
+         return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function applySiteConfig() {
+         try {
+            const cfg = JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null');
+            if (cfg) {
+               if (cfg.brand) {
+                  document.getElementById('siteBrandNav').textContent = cfg.brand;
+                  const cpb = document.getElementById('cpBrandTitle');
+                  if (cpb) cpb.textContent = cfg.brand;
+               }
+               if (cfg.logo) {
+                  const sl = document.getElementById('siteLogoImg');
+                  if (sl) sl.src = cfg.logo;
+                  const cpl = document.getElementById('cpLogoImg');
+                  if (cpl) cpl.src = cfg.logo;
+               }
+               if (cfg.heroBg) {
+                  const hb = document.getElementById('heroBgLayer');
+                  if (hb) hb.style.backgroundImage = `url('${String(cfg.heroBg).replace(/'/g, "\\'")}')`;
+               }
+               const hbEl = document.getElementById('siteHeroBadge');
+               if (cfg.heroBadge && hbEl) hbEl.textContent = cfg.heroBadge;
+               const ht1El = document.getElementById('siteHeroTitle1');
+               if (cfg.heroTitle1 && ht1El) ht1El.textContent = cfg.heroTitle1;
+               const ht2El = document.getElementById('siteHeroTitle2');
+               if (cfg.heroTitle2 && ht2El) ht2El.textContent = cfg.heroTitle2;
+               const hdEl = document.getElementById('siteHeroDesc');
+               if (cfg.heroDesc && hdEl) hdEl.textContent = cfg.heroDesc;
+               if (cfg.vision) document.getElementById('siteVision').textContent = cfg.vision;
+               if (cfg.mission) document.getElementById('siteMission').textContent = cfg.mission;
+               if (cfg.address) {
+                  document.getElementById('siteAddress').textContent = cfg.address;
+                  const cpa = document.getElementById('cpAddress');
+                  if (cpa) cpa.textContent = cfg.address;
+               }
+               if (cfg.email) {
+                  document.getElementById('siteEmail').textContent = cfg.email;
+                  const cpe = document.getElementById('cpEmail');
+                  if (cpe) cpe.textContent = cfg.email;
+               }
+               if (cfg.phone) {
+                  document.getElementById('sitePhone').textContent = cfg.phone;
+                  const cpp = document.getElementById('cpPhone');
+                  if (cpp) cpp.textContent = cfg.phone;
+               }
+               if (cfg.hours) document.getElementById('siteHours').textContent = cfg.hours;
+
+               const waEl = document.getElementById('waFloatBtn');
+               const rawWa = cfg.whatsapp || cfg.phone;
+               if (waEl && rawWa) {
+                  let digits = String(rawWa).replace(/\D+/g, '');
+                  if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+                  if (digits) {
+                     const brandTxt = encodeURIComponent(`Halo ${cfg.brand || 'AdiJasaKreasi'}, saya ingin konsultasi.`);
+                     waEl.href = `https://wa.me/${digits}?text=${brandTxt}`;
+                  }
+               }
+
+               if (Array.isArray(cfg.services)) {
+                  const sg = document.getElementById('servicesGrid');
+                  const activeSv = cfg.services.filter(s => s.active !== false);
+                  sg.innerHTML = activeSv.map((s, idx) => `
+                        <div class="col-md-4 rv in" style="transition-delay:${idx * 0.05}s">
+                           <div class="gc p-4 h-100">
+                              <div class="ftico"><i class="fa-solid ${escSite(s.icon === 'fa-shield-halved' ? 'fa-shield-check' : s.icon)}"></i></div>
+                              <h3 class="fs-5 fw-semibold mb-2">${escSite(s.title)}</h3>
+                              <p style="font-size:.875rem;color:var(--tx2)">${escSite(s.desc)}</p>
+                              <span class="ftag">${escSite(s.tag)}</span>
+                           </div>
+                        </div>
+                     `).join('');
+               }
+
+               if (Array.isArray(cfg.clients)) {
+                  const pg = document.getElementById('portfolioGrid');
+                  const activeClients = cfg.clients.filter(c => c.active !== false);
+                  pg.innerHTML = activeClients.map((c, idx) => `
+                        <div class="col rv in" style="transition-delay:${Math.min(idx, 10) * 0.03}s">
+                           <div class="client-logo-card" title="${escSite(c.name)}">
+                              <img src="${escSite(c.logo || 'img/clients/logo-01.svg')}" alt="${escSite(c.name || 'Client Logo')}" loading="lazy">
+                           </div>
+                        </div>
+                     `).join('');
+               }
+            }
+         } catch (_) { }
+      }
+
+      /* drop stale saved config or upgrade old default brand/logo */
+      try {
+         const _c = localStorage.getItem('nexusSiteConfig');
+         if (_c && /nexusai/i.test(_c)) {
+            localStorage.removeItem('nexusSiteConfig');
+            localStorage.removeItem('nexusGallery');
+         } else if (_c) {
+            const parsed = JSON.parse(_c);
+            let changed = false;
+            if (parsed.brand === 'Incididunt') { parsed.brand = 'AdiJasaKreasi'; changed = true; }
+            if (!parsed.logo || parsed.logo === 'img/company-logo.svg') { parsed.logo = 'img/logo.avif'; changed = true; }
+            if (changed) localStorage.setItem('nexusSiteConfig', JSON.stringify(parsed));
+         }
+      } catch (_) { }
+
+      applySiteConfig();
+      applyLanguage(currentLang);
+
+      /* Count-up animation for company stats */
+      const countObs = new IntersectionObserver((entries) => {
+         entries.forEach(entry => {
+            if (!entry.isIntersecting || entry.target.dataset.counted) return;
+            entry.target.dataset.counted = '1';
+            const el = entry.target;
+            const target = parseFloat(el.dataset.count || '0');
+            const decimals = parseInt(el.dataset.decimals || '0', 10);
+            const suffix = el.dataset.suffix || '';
+            const dur = 1100;
+            const start = performance.now();
+            function step(now) {
+               const p = Math.min(1, (now - start) / dur);
+               const eased = 1 - Math.pow(1 - p, 3);
+               const val = (target * eased).toFixed(decimals);
+               if (el.dataset.i18n && I18N[currentLang][el.dataset.i18n]) {
+                  const lbl = I18N[currentLang][el.dataset.i18n];
+                  const sfx = lbl.replace(/^[0-9.,]+/, '');
+                  el.textContent = val + sfx;
+               } else {
+                  el.textContent = val + suffix;
+               }
+               if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+         });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.pnum[data-count]').forEach(el => countObs.observe(el));
+
+      /* Senior-friendly Text Size (A+) & WhatsApp button helpers */
+      function applyFontSizePref(isLarge) {
+         document.documentElement.classList.toggle('fs-large', !!isLarge);
+         const fb = document.getElementById('fontBtn');
+         const mb = document.getElementById('mbFontBtn');
+         if (fb) {
+            fb.classList.toggle('active', !!isLarge);
+            fb.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+         }
+         if (mb) {
+            mb.classList.toggle('active', !!isLarge);
+            mb.style.borderColor = isLarge ? 'var(--pur)' : '';
+            mb.style.color = isLarge ? 'var(--pur)' : '';
+         }
+      }
+      function toggleFontSize() {
+         const next = !document.documentElement.classList.contains('fs-large');
+         localStorage.setItem('nexusFontLarge', next ? '1' : '0');
+         applyFontSizePref(next);
+         if (typeof playClickSound === 'function') playClickSound('nav');
+      }
+      applyFontSizePref(localStorage.getItem('nexusFontLarge') === '1');
+
+      document.getElementById('waFloatBtn')?.addEventListener('click', () => {
+         if (typeof playClickSound === 'function') playClickSound('primary');
+      });
+   </script>
+</body>
+
+</html>
