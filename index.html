@@ -519,12 +519,6 @@
                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
             </div>
             <div class="d-flex align-items-center gap-2 flex-shrink-0">
-               <button type="button" class="boc d-none d-sm-inline-flex align-items-center gap-1 px-3" id="fontBtn"
-                  onclick="toggleFontSize()"
-                  style="height:40px;min-height:40px;border-radius:999px;font-size:.84rem;font-weight:700"
-                  aria-label="Toggle larger text" title="Perbesar / Perkecil Ukuran Teks">
-                  <i class="fa-solid fa-font"></i><span>A+</span>
-               </button>
                <div class="dropdown">
                   <button class="boc d-flex align-items-center gap-2 px-2 px-sm-3" id="langBtn" type="button"
                      data-bs-toggle="dropdown" aria-expanded="false"
@@ -578,11 +572,6 @@
          <a href="#testimonials" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
             data-i18n="nav_testimonials">Testimonials</a>
          <a href="#contact" class="nav-link d-block py-3" data-i18n="nav_contact">Contact</a>
-         <button type="button" id="mbFontBtn" onclick="toggleFontSize()"
-            class="boc w-100 py-2 px-3 mt-2 btn d-flex align-items-center justify-content-center gap-2"
-            style="font-size:.94rem">
-            <i class="fa-solid fa-font"></i> <span data-i18n="font_btn">Larger Text (A+)</span>
-         </button>
          <div class="d-flex gap-2 mt-2">
             <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="en" onclick="setLanguage('en')"
                style="font-size:.78rem">EN</button>
@@ -601,10 +590,6 @@
          <div class="hero-bg-layer" id="heroBgLayer"></div>
          <div class="container position-relative" style="z-index:2">
             <div class="text-center">
-               <div class="afu" style="animation-delay:.05s">
-                  <span class="hbadge"><span class="bdot"></span><span id="siteHeroBadge">Selamat Datang
-                     </span></span>
-               </div>
                <div class="hero-photo-spacer" aria-hidden="true"></div>
             </div>
          </div>
@@ -836,43 +821,6 @@
                         </div>
                      </div>
                   </div>
-               </div>
-            </div>
-         </div>
-      </section>
-
-      <!-- SOCIAL PROOF & COMPANY STATS -->
-      <section id="proof">
-         <div class="container">
-            <div class="row g-3 align-items-center text-center">
-               <div class="col-6 col-sm-3">
-                  <div class="pnum" data-count="6" data-suffix="+ Yrs" data-i18n="stat1_val">6+ Voluptate</div>
-                  <div class="plbl" data-i18n="stat1_lbl">Nisi aute cillum</div>
-               </div>
-               <div class="col-6 col-sm-3">
-                  <div class="pnum" data-count="150" data-suffix="+">150+</div>
-                  <div class="plbl" data-i18n="stat2_lbl">Aute cillum</div>
-               </div>
-               <div class="col-6 col-sm-3">
-                  <div class="pnum" data-count="98.4" data-decimals="1" data-suffix="%">98.4%</div>
-                  <div class="plbl"><i class="fa-solid fa-star text-warning me-1"></i><span data-i18n="stat3_lbl">Sit
-                        eiusmod magna</span></div>
-               </div>
-               <div class="col-6 col-sm-3">
-                  <div class="pnum" data-count="99.9" data-decimals="1" data-suffix="%">99.9%</div>
-                  <div class="plbl" data-i18n="stat4_lbl">Dolor do dolore</div>
-               </div>
-            </div>
-            <div class="lscroll">
-               <div class="ltrack">
-                  <span class="lbr">Consequat velit</span><span class="lbr">Occaecat officia</span><span
-                     class="lbr">Aute
-                     cillum</span><span class="lbr">Duis</span><span class="lbr">Sunt id</span><span class="lbr">Sed
-                     et</span><span class="lbr">Laborum adipiscing</span><span class="lbr">Aliqua</span>
-                  <span class="lbr">Consequat velit</span><span class="lbr">Occaecat officia</span><span
-                     class="lbr">Aute
-                     cillum</span><span class="lbr">Duis</span><span class="lbr">Sunt id</span><span class="lbr">Sed
-                     et</span><span class="lbr">Laborum adipiscing</span><span class="lbr">Aliqua</span>
                </div>
             </div>
          </div>
@@ -1777,8 +1725,7 @@
             nav_about: 'About', nav_services: 'Services', nav_portfolio: 'Clients',
             nav_gallery: 'Gallery', nav_testimonials: 'Testimonials', nav_contact: 'Contact',
             nav_work: 'Our Clients', nav_login: 'Login', nav_admin: 'Admin',
-            font_btn: 'Larger Text (A+)', gal_tap: 'Tap to view photo', gal_close: 'Close Photo', wa_cta: 'WhatsApp',
-            hero_badge: 'Est consectetur incididunt enim ullamco consequat velit 2020',
+            gal_tap: 'Tap to view photo', gal_close: 'Close Photo', wa_cta: 'WhatsApp',
             hero_t1: 'Enim ullamco', hero_t2: 'Deserunt ipsum',
             hero_desc: 'Pariatur sunt id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt, enim ullamco consequat, velit sint qui laborum adipiscing.',
             hero_cta1: 'Veniam aliquip irure', hero_cta2: 'Ad laboris', hero_cta3: 'Tempor aliqua',
@@ -1801,8 +1748,6 @@
             cp_com2_t: 'Friendly Client Assistance', cp_com2_d: 'Patient consultation and direct support via WhatsApp or email without confusing jargon.',
             cp_com_cta_t: 'Need a Company Profile Brochure or Consultation?',
             cp_com_cta_d: 'Reach our team directly and we will respond promptly.',
-            stat1_val: '6+ Voluptate', stat1_lbl: 'Nisi aute cillum', stat2_lbl: 'Aute cillum',
-            stat3_lbl: 'Velit sint qui', stat4_lbl: 'Dolor do dolore',
             about_lbl: 'Nulla proident', about_title1: 'Ipsum sed et veniam aliquip', about_title2: 'fugiat non',
             about_p1: 'Deserunt ipsum 2020, sed et veniam aliquip irure fugiat non: mollit dolor do dolore quis, ex in nulla proident. anim, sit eiusmod magna nostrud ea reprehenderit, pariatur sunt, id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur, incididunt, enim ullamco consequat.',
             about_p2: 'Dolor do dolore quis ex in nulla proident anim sit eiusmod magna, nostrud ea reprehenderit pariatur sunt id amet tempor.',
@@ -1896,8 +1841,7 @@
             nav_about: 'Tentang', nav_services: 'Layanan', nav_portfolio: 'Klien',
             nav_gallery: 'Galeri', nav_testimonials: 'Testimoni', nav_contact: 'Kontak',
             nav_work: 'Klien Kami', nav_login: 'Masuk', nav_admin: 'Admin',
-            font_btn: 'Perbesar Teks (A+)', gal_tap: 'Ketuk untuk lihat foto', gal_close: 'Tutup Foto', wa_cta: 'Chat WhatsApp',
-            hero_badge: 'Dolore quis ex in nulla proident anim 2020',
+            gal_tap: 'Ketuk untuk lihat foto', gal_close: 'Tutup Foto', wa_cta: 'Chat WhatsApp',
             hero_t1: 'Qui laborum adipiscing', hero_t2: 'Minim nisi aute',
             hero_desc: 'Do dolore quis ex in nulla proident anim sit eiusmod magna nostrud, ea reprehenderit pariatur, sunt id amet tempor aliqua exercitation.',
             hero_cta1: 'Enim ullamco', hero_cta2: 'Consectetur incididunt', hero_cta3: 'Occaecat officia',
@@ -1920,8 +1864,6 @@
             cp_com2_t: 'Pendampingan Klien Ramah', cp_com2_d: 'Konsultasi sabar dan dukungan langsung melalui WhatsApp atau email tanpa istilah rumit.',
             cp_com_cta_t: 'Butuh Informasi Profil Perusahaan atau Konsultasi?',
             cp_com_cta_d: 'Hubungi tim kami langsung dan kami siap merespons dengan cepat.',
-            stat1_val: '6+ Excepteur', stat1_lbl: 'Proident anim', stat2_lbl: 'Cillum cupidatat',
-            stat3_lbl: 'Commodo voluptate excepteur', stat4_lbl: 'Nulla proident anim',
             about_lbl: 'Irure fugiat', about_title1: 'Eiusmod magna nostrud', about_title2: 'excepteur culpa est',
             about_p1: 'Adipiscing ut 2020, ad laboris duis esse occaecat officia lorem elit labore minim nisi, aute cillum. cupidatat deserunt ipsum sed, et veniam, aliquip irure fugiat non mollit dolor do dolore quis ex in nulla, proident, anim sit eiusmod.',
             about_p2: 'Deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor do dolore quis ex, in nulla proident anim sit eiusmod magna nostrud ea.',
@@ -2015,8 +1957,7 @@
             nav_about: '关于我们', nav_services: '核心服务', nav_portfolio: '合作伙伴',
             nav_gallery: '活动画廊', nav_testimonials: '客户评价', nav_contact: '联系我们',
             nav_work: '合作伙伴', nav_login: '登录', nav_admin: '管理后台',
-            font_btn: '放大字体 (A+)', gal_tap: '点击查看大图', gal_close: '关闭照片', wa_cta: 'WhatsApp 联系',
-            hero_badge: 'anim 2020 sit eiusmod magna nostrud ea reprehenderit',
+            gal_tap: '点击查看大图', gal_close: '关闭照片', wa_cta: 'WhatsApp 联系',
             hero_t1: 'culpa est', hero_t2: 'nostrud ea reprehenderit',
             hero_desc: 'Officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.',
             hero_cta1: 'et veniam', hero_cta2: 'non mollit', hero_cta3: 'id amet',
@@ -2039,8 +1980,6 @@
             cp_com2_t: '贴心客户支持', cp_com2_d: '通过 WhatsApp 或邮件提供耐心易懂的一对一沟通协助。',
             cp_com_cta_t: '需要公司简介资料或直接咨询？',
             cp_com_cta_d: '欢迎直接联系我们的团队，我们将尽快为您解答。',
-            stat1_val: '6+ esse', stat1_lbl: 'proident anim', stat2_lbl: 'aliqua exercitation',
-            stat3_lbl: 'laboris duis', stat4_lbl: 'nostrud ea reprehenderit',
             about_lbl: 'irure fugiat', about_title1: 'culpa est consectetur', about_title2: 'irure fugiat',
             about_p1: 'Veniam aliquip irure 2020 fugiat non mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation.',
             about_p2: 'duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.',
@@ -2160,7 +2099,6 @@
 
          // Translate Hero/Vision/Mission when using default site config
          const cfg = (() => { try { return JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null'); } catch (_) { return null; } })();
-         if (!cfg || cfg.heroBadge === I18N.en.hero_badge) document.getElementById('siteHeroBadge').textContent = dict.hero_badge;
          if (!cfg || cfg.heroTitle1 === I18N.en.hero_t1) document.getElementById('siteHeroTitle1').textContent = dict.hero_t1;
          if (!cfg || cfg.heroTitle2 === I18N.en.hero_t2) document.getElementById('siteHeroTitle2').textContent = dict.hero_t2;
          if (!cfg || cfg.heroDesc === I18N.en.hero_desc) document.getElementById('siteHeroDesc').textContent = dict.hero_desc;
@@ -2297,8 +2235,6 @@
                   const hb = document.getElementById('heroBgLayer');
                   if (hb) hb.style.backgroundImage = `url('${String(cfg.heroBg).replace(/'/g, "\\'")}')`;
                }
-               const hbEl = document.getElementById('siteHeroBadge');
-               if (cfg.heroBadge && hbEl) hbEl.textContent = cfg.heroBadge;
                const ht1El = document.getElementById('siteHeroTitle1');
                if (cfg.heroTitle1 && ht1El) ht1El.textContent = cfg.heroTitle1;
                const ht2El = document.getElementById('siteHeroTitle2');
@@ -2382,58 +2318,6 @@
 
       applySiteConfig();
       applyLanguage(currentLang);
-
-      /* Count-up animation for company stats */
-      const countObs = new IntersectionObserver((entries) => {
-         entries.forEach(entry => {
-            if (!entry.isIntersecting || entry.target.dataset.counted) return;
-            entry.target.dataset.counted = '1';
-            const el = entry.target;
-            const target = parseFloat(el.dataset.count || '0');
-            const decimals = parseInt(el.dataset.decimals || '0', 10);
-            const suffix = el.dataset.suffix || '';
-            const dur = 1100;
-            const start = performance.now();
-            function step(now) {
-               const p = Math.min(1, (now - start) / dur);
-               const eased = 1 - Math.pow(1 - p, 3);
-               const val = (target * eased).toFixed(decimals);
-               if (el.dataset.i18n && I18N[currentLang][el.dataset.i18n]) {
-                  const lbl = I18N[currentLang][el.dataset.i18n];
-                  const sfx = lbl.replace(/^[0-9.,]+/, '');
-                  el.textContent = val + sfx;
-               } else {
-                  el.textContent = val + suffix;
-               }
-               if (p < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-         });
-      }, { threshold: 0.4 });
-      document.querySelectorAll('.pnum[data-count]').forEach(el => countObs.observe(el));
-
-      /* Senior-friendly Text Size (A+) & WhatsApp button helpers */
-      function applyFontSizePref(isLarge) {
-         document.documentElement.classList.toggle('fs-large', !!isLarge);
-         const fb = document.getElementById('fontBtn');
-         const mb = document.getElementById('mbFontBtn');
-         if (fb) {
-            fb.classList.toggle('active', !!isLarge);
-            fb.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
-         }
-         if (mb) {
-            mb.classList.toggle('active', !!isLarge);
-            mb.style.borderColor = isLarge ? 'var(--pur)' : '';
-            mb.style.color = isLarge ? 'var(--pur)' : '';
-         }
-      }
-      function toggleFontSize() {
-         const next = !document.documentElement.classList.contains('fs-large');
-         localStorage.setItem('nexusFontLarge', next ? '1' : '0');
-         applyFontSizePref(next);
-         if (typeof playClickSound === 'function') playClickSound('nav');
-      }
-      applyFontSizePref(localStorage.getItem('nexusFontLarge') === '1');
 
       document.getElementById('waFloatBtn')?.addEventListener('click', () => {
          if (typeof playClickSound === 'function') playClickSound('primary');

@@ -41,9 +41,6 @@ html {
   max-width: 100%;
   font-size: 17px;
 }
-html.fs-large {
-  font-size: 19.5px;
-}
 body {
   font-family: "Arial", sans-serif;
   background: var(--bg);
@@ -305,15 +302,10 @@ a {
   z-index: 0;
   pointer-events: none;
 }
-#hero .hbadge {
-  background: rgba(12, 16, 13, 0.72);
-  backdrop-filter: blur(8px);
-}
 #hero .boc {
   background: rgba(12, 16, 13, 0.66);
   backdrop-filter: blur(8px);
 }
-.lm #hero .hbadge,
 .lm #hero .boc {
   background: rgba(255, 255, 255, 0.92);
 }
@@ -569,44 +561,6 @@ a {
   .dside {
     display: none;
   }
-}
-/* PROOF */
-#proof {
-  background: var(--bg2);
-  border-top: 1px solid var(--bd);
-  border-bottom: 1px solid var(--bd);
-  padding: 44px 0;
-}
-.pnum {
-  font-size: 1.9rem;
-  font-weight: 700;
-  background: var(--grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-}
-.plbl {
-  font-size: 0.77rem;
-  color: var(--tx3);
-  margin-top: 3px;
-}
-.lscroll {
-  overflow: hidden;
-  margin-top: 28px;
-}
-.ltrack {
-  display: flex;
-  gap: 36px;
-  width: max-content;
-  animation: lscr 18s linear infinite;
-}
-.lbr {
-  font-size: 0.87rem;
-  font-weight: 700;
-  color: var(--tx3);
-  opacity: 0.5;
-  white-space: nowrap;
 }
 /* FEATURES */
 .ftico {
@@ -1907,14 +1861,6 @@ a {
     transform: translateY(-5px);
   }
 }
-@keyframes lscr {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
 @keyframes fadU {
   from {
     opacity: 0;
@@ -2040,11 +1986,6 @@ a {
   .wa-float-btn i {
     font-size: 1.55rem;
   }
-}
-#fontBtn.active {
-  background: var(--grad);
-  color: var(--on-grad);
-  border-color: transparent;
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
