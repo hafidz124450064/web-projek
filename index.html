@@ -195,10 +195,54 @@
          box-shadow: 0 18px 46px rgba(220, 237, 38, 0.2);
       }
 
-      .gif-frame img {
+      .gif-frame img,
+      .gif-frame video {
          width: 100%;
          height: auto;
          display: block;
+         object-fit: cover;
+      }
+
+      .media-grid-slot {
+         position: relative;
+      }
+
+      .media-slot-badge {
+         position: absolute;
+         left: 10px;
+         bottom: 10px;
+         padding: 4px 10px;
+         border-radius: 999px;
+         font-size: .72rem;
+         font-weight: 700;
+         background: rgba(12, 16, 13, 0.78);
+         color: #f7faf3;
+         backdrop-filter: blur(6px);
+         border: 1px solid rgba(220, 237, 38, 0.35);
+         pointer-events: none;
+      }
+
+      .srv-img-wrap {
+         position: relative;
+         width: 100%;
+         aspect-ratio: 16/10;
+         overflow: hidden;
+         border-radius: 12px;
+         margin-bottom: 16px;
+         border: 1px solid var(--bd);
+         background: var(--bg3);
+      }
+
+      .srv-img-wrap img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         display: block;
+         transition: transform .35s ease;
+      }
+
+      .gc:hover .srv-img-wrap img {
+         transform: scale(1.04);
       }
 
       .gc .ftico,
@@ -515,7 +559,7 @@
                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
                <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
                <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Clients</a>
-               <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Testimonials</a>
+               <!-- <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Testimonials</a> -->
                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
             </div>
             <div class="d-flex align-items-center gap-2 flex-shrink-0">
@@ -569,8 +613,8 @@
             data-i18n="nav_services">Services</a>
          <a href="#portfolio" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
             data-i18n="nav_portfolio">Clients</a>
-         <a href="#testimonials" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
-            data-i18n="nav_testimonials">Testimonials</a>
+         <!-- <a href="#testimonials" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+            data-i18n="nav_testimonials">Testimonials</a> -->
          <a href="#contact" class="nav-link d-block py-3" data-i18n="nav_contact">Contact</a>
          <div class="d-flex gap-2 mt-2">
             <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="en" onclick="setLanguage('en')"
@@ -587,11 +631,8 @@
 
       <!-- HERO -->
       <section id="hero">
-         <div class="hero-bg-layer" id="heroBgLayer"></div>
-         <div class="container position-relative" style="z-index:2">
-            <div class="text-center">
-               <div class="hero-photo-spacer" aria-hidden="true"></div>
-            </div>
+         <div class="hero-bg-layer" id="heroBgLayer">
+            <img id="heroBgImg" src="img/hero-bg.jpg" alt="AdiJasaKreasi" class="hero-bg-img">
          </div>
 
          <!-- FULL-WIDTH COMPANY PROFILE SHOWCASE -->
@@ -612,9 +653,6 @@
                   </button>
                   <button type="button" class="cp-tab-btn" onclick="switchSnapshot('vision', this)">
                      <i class="fa-solid fa-bullseye"></i> <span data-i18n="cp_tab_vision">Vision &amp; Mission</span>
-                  </button>
-                  <button type="button" class="cp-tab-btn" onclick="switchSnapshot('services', this)">
-                     <i class="fa-solid fa-briefcase"></i> <span data-i18n="cp_tab_services">Core Business</span>
                   </button>
                   <button type="button" class="cp-tab-btn" onclick="switchSnapshot('commitment', this)">
                      <i class="fa-solid fa-handshake"></i> <span data-i18n="cp_tab_commit">Commitment</span>
@@ -723,50 +761,7 @@
                      </div>
                   </div>
 
-                  <!-- Tab 3: Core Business -->
-                  <div class="snap-pane h-100" id="snap-services">
-                     <div class="row g-3">
-                        <div class="col-sm-6">
-                           <div class="cp-stat-box">
-                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-laptop-code me-2"
-                                    style="color:var(--pur)"></i><span data-i18n="cp_srv1_t">System &amp; Web
-                                    Development</span></div>
-                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv1_d">Corporate
-                                 websites, operational portals, and custom business applications tailored to client
-                                 workflows.</p>
-                           </div>
-                        </div>
-                        <div class="col-sm-6">
-                           <div class="cp-stat-box">
-                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-cloud me-2"
-                                    style="color:var(--pur)"></i><span data-i18n="cp_srv2_t">Cloud &amp;
-                                    Infrastructure</span></div>
-                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv2_d">Secure server
-                                 modernization, automated backup, and high-availability hosting management.</p>
-                           </div>
-                        </div>
-                        <div class="col-sm-6">
-                           <div class="cp-stat-box">
-                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-pen-ruler me-2"
-                                    style="color:var(--pur)"></i><span data-i18n="cp_srv3_t">Accessible UI/UX
-                                    Design</span></div>
-                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv3_d">Clean,
-                                 easy-to-read interfaces built for users of every age across desktop and mobile.</p>
-                           </div>
-                        </div>
-                        <div class="col-sm-6">
-                           <div class="cp-stat-box">
-                              <div class="fw-bold mb-1" style="font-size:1rem"><i class="fa-solid fa-shield-check me-2"
-                                    style="color:#34d399"></i><span data-i18n="cp_srv4_t">Maintenance &amp;
-                                    Support</span></div>
-                              <p style="font-size:.9rem;color:var(--tx2);margin:0" data-i18n="cp_srv4_d">Responsive
-                                 monitoring, regular security updates, and guided team assistance.</p>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-
-                  <!-- Tab 4: Commitment -->
+                  <!-- Tab 3: Commitment -->
                   <div class="snap-pane h-100" id="snap-commitment">
                      <div class="row g-3">
                         <div class="col-sm-6">
@@ -826,160 +821,117 @@
          </div>
       </section>
 
-      <!-- ABOUT US, VISION & MISSION -->
+      <!-- CLIENT KAMI -->
       <section id="about" class="sp position-relative">
          <div class="aur aur-b" style="top:50%;right:-200px;transform:translateY(-50%)"></div>
          <div class="container position-relative" style="z-index:1">
-            <div class="row g-5 align-items-center">
-               <div class="col-lg-6 rv">
-                  <span class="slbl" data-i18n="about_lbl">Nulla proident</span>
-                  <h2 class="stitle"><span data-i18n="about_title1">Ipsum sed et veniam aliquip</span> <span class="gt"
-                        data-i18n="about_title2">fugiat non</span></h2>
-                  <p style="font-size:.98rem;color:var(--tx2);line-height:1.75;margin-bottom:18px" data-i18n="about_p1">
-                     Anim sit 2020, eiusmod magna nostrud ea reprehenderit pariatur sunt: id amet tempor
-                     aliqua exercitation, commodo voluptate excepteur culpa. est, consectetur incididunt enim ullamco
-                     consequat velit, sint
-                     qui, laborum adipiscing ut ad laboris duis esse occaecat officia lorem elit,
-                     labore, minim nisi aute.
-                  </p>
-                  <p style="font-size:.95rem;color:var(--tx2);line-height:1.75;margin-bottom:26px" data-i18n="about_p2">
-                     Minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip
-                     irure, fugiat non mollit dolor do dolore quis ex.
-                  </p>
-                  <div class="row g-3">
-                     <div class="col-sm-6">
-                        <div class="d-flex align-items-center gap-3 p-3"
-                           style="background:var(--sf);border:1px solid var(--bd);border-radius:14px">
-                           <div class="cinfo-ico"><i class="fa-solid fa-shield-check"></i></div>
-                           <div>
-                              <div class="fw-semibold" style="font-size:.9rem" data-i18n="about_b1_t">Occaecat
-                                 officia</div>
-                              <div style="font-size:.76rem;color:var(--tx3)" data-i18n="about_b1_s">Occaecat 2 officia
-                                 lorem
-                                 elit</div>
-                           </div>
-                        </div>
-                     </div>
-                     <div class="col-sm-6">
-                        <div class="d-flex align-items-center gap-3 p-3"
-                           style="background:var(--sf);border:1px solid var(--bd);border-radius:14px">
-                           <div class="cinfo-ico"><i class="fa-solid fa-bolt"></i></div>
-                           <div>
-                              <div class="fw-semibold" style="font-size:.9rem" data-i18n="about_b2_t">Velit sint
-                              </div>
-                              <div style="font-size:.76rem;color:var(--tx3)" data-i18n="about_b2_s">2-minim nisi
-                                 aute</div>
-                           </div>
-                        </div>
-                     </div>
-                  </div>
-               </div>
-               <div class="col-lg-6 rv" style="transition-delay:.1s">
-                  <div class="d-flex flex-column gap-3">
-                     <div class="gc p-4">
-                        <div class="d-flex align-items-center gap-3 mb-2">
-                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
-                                 class="fa-solid fa-eye"></i></div>
-                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="vision_t">Eiusmod magna</h3>
-                        </div>
-                        <p id="siteVision" style="font-size:.89rem;color:var(--tx2);line-height:1.68;margin:0">
-                           Proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor
-                           aliqua exercitation commodo voluptate excepteur, culpa, est consectetur incididunt.
-                        </p>
-                     </div>
-                     <div class="gc p-4">
-                        <div class="d-flex align-items-center gap-3 mb-2">
-                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
-                                 class="fa-solid fa-bullseye"></i></div>
-                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="mission_t">Veniam aliquip</h3>
-                        </div>
-                        <p id="siteMission" style="font-size:.89rem;color:var(--tx2);line-height:1.68;margin:0">
-                           Pariatur sunt id, amet tempor aliqua, exercitation commodo voluptate excepteur culpa
-                           est consectetur, incididunt enim, ullamco consequat velit.
-                        </p>
-                     </div>
-                     <div class="gc p-4">
-                        <div class="d-flex align-items-center gap-3 mb-2">
-                           <div class="ftico mb-0" style="width:42px;height:42px;font-size:.95rem"><i
-                                 class="fa-solid fa-gem"></i></div>
-                           <h3 class="fs-5 fw-semibold mb-0" data-i18n="values_t">Lorem elit</h3>
-                        </div>
-                        <div class="d-flex flex-wrap gap-2 mt-2">
-                           <span class="ftag mt-0" data-i18n="val_1">Mollit</span>
-                           <span class="ftag mt-0" data-i18n="val_2">Velit sint</span>
-                           <span class="ftag mt-0" data-i18n="val_3">Exercitation commodo</span>
-                           <span class="ftag mt-0" data-i18n="val_4">Esse occaecat</span>
-                        </div>
-                     </div>
-                  </div>
-               </div>
+            <div class="text-center mb-5 rv">
+               <span class="slbl" data-i18n="about_clients_lbl">Klien Kami</span>
+               <h2 class="stitle" data-i18n="about_clients_title">Dipercaya oleh Berbagai Mitra</h2>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 rv" id="aboutClientsGrid">
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-01.svg" alt="Client 1" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-02.svg" alt="Client 2" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-03.svg" alt="Client 3" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-04.svg" alt="Client 4" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-05.svg" alt="Client 5" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-06.svg" alt="Client 6" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-07.svg" alt="Client 7" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-08.svg" alt="Client 8" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-09.svg" alt="Client 9" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-10.svg" alt="Client 10" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-11.svg" alt="Client 11" loading="lazy"></div></div>
+               <div class="col"><div class="client-logo-card"><img src="img/clients/logo-12.svg" alt="Client 12" loading="lazy"></div></div>
             </div>
          </div>
       </section>
 
-      <!-- SERVICES -->
+      <!-- CORE BUSINESS / LAYANAN KAMI -->
       <section id="services" class="sp" style="background:var(--bg2)">
          <div class="container">
             <div class="text-center mb-5 rv">
-               <span class="slbl" data-i18n="srv_lbl">Proident anim</span>
-               <h2 class="stitle"><span data-i18n="srv_title1">Pariatur sunt id</span> <span class="gt"
-                     data-i18n="srv_title2">esse occaecat officia</span></h2>
-               <p class="ssub mx-auto" data-i18n="srv_sub">Ullamco consequat velit sint qui laborum adipiscing ut ad
-                  laboris duis esse occaecat officia.</p>
+               <span class="slbl" data-i18n="srv_lbl">Layanan Kami</span>
+               <h2 class="stitle"><span data-i18n="srv_title1">Core Business &amp;</span> <span class="gt"
+                     data-i18n="srv_title2">Layanan Utama</span></h2>
+               <p class="ssub mx-auto" data-i18n="srv_sub">Solusi terintegrasi yang kami hadirkan untuk mendukung pertumbuhan dan operasional bisnis Anda.</p>
             </div>
             <div class="row g-3" id="servicesGrid">
                <div class="col-md-4 rv">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-laptop-code"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Aliqua exercitation commodo</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">Veniam aliquip irure, fugiat non, mollit dolor
-                        do dolore quis ex in nulla proident anim.</p>
-                     <span class="ftag">Qui laborum adipiscing ut</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/about1.avif" alt="Pengembangan Sistem &amp; Web" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Pengembangan Sistem &amp; Web</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Pembuatan website perusahaan, portal operasional, dan aplikasi bisnis yang disesuaikan dengan alur kerja klien.</p>
+                     <span class="ftag mt-auto align-self-start">Web &amp; Aplikasi Bisnis</span>
                   </div>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.05s">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-robot"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Quis ex in nulla</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">Ea reprehenderit pariatur, sunt id amet,
-                        tempor aliqua exercitation, commodo voluptate excepteur culpa.</p>
-                     <span class="ftag">Velit sint qui laborum</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/off-img.jpg" alt="Otomasi &amp; Integrasi AI" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-robot"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Otomasi &amp; Integrasi AI</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Otomasi alur kerja bisnis, integrasi API antar sistem, dan pemanfaatan analitik cerdas.</p>
+                     <span class="ftag mt-auto align-self-start">Efisiensi Operasional</span>
                   </div>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.1s">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-cloud"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Proident anim sit eiusmod</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">Excepteur culpa est, consectetur
-                        incididunt, enim, ullamco consequat velit sint.</p>
-                     <span class="ftag">Eiusmod &bull; magna &bull; nostrud</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/banner-img.jpg" alt="Cloud &amp; Infrastruktur" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-cloud"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Cloud &amp; Infrastruktur</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Modernisasi server yang aman, pencadangan otomatis, dan pengelolaan layanan hosting andal.</p>
+                     <span class="ftag mt-auto align-self-start">Cloud &bull; Server &bull; Backup</span>
                   </div>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.15s">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-pen-ruler"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Voluptate excepteur culpa est</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">Labore minim, nisi aute, cillum cupidatat
-                        deserunt ipsum sed et veniam, aliquip, irure fugiat.</p>
-                     <span class="ftag">Est consectetur</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/about1.jpg" alt="Desain UI/UX Nyaman" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-pen-ruler"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Desain UI/UX Nyaman</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Tampilan bersih dan mudah dibaca untuk pengguna di segala usia, baik di komputer maupun HP.</p>
+                     <span class="ftag mt-auto align-self-start">Desain Responsif</span>
                   </div>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.2s">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-chart-line"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Sit eiusmod magna nostrud</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">Ex in nulla, proident anim
-                        sit, eiusmod magna nostrud ea reprehenderit pariatur sunt id.</p>
-                     <span class="ftag">Cupidatat deserunt</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/hero-bg.jpg" alt="Konsultasi &amp; Analitik Data" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Konsultasi &amp; Analitik Data</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Dashboard laporan real-time dan pendampingan transformasi digital berbasis data.</p>
+                     <span class="ftag mt-auto align-self-start">Business Intelligence</span>
                   </div>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.25s">
-                  <div class="gc p-4 h-100">
-                     <div class="ftico"><i class="fa-solid fa-shield-check"></i></div>
-                     <h3 class="fs-5 fw-semibold mb-2">Cupidatat deserunt ipsum sed</h3>
-                     <p style="font-size:.875rem;color:var(--tx2)">24/7 excepteur, culpa est consectetur,
-                        incididunt enim, ullamco consequat velit sint qui laborum adipiscing.</p>
-                     <span class="ftag">24/7 Irure fugiat</span>
+                  <div class="gc p-4 h-100 d-flex flex-column">
+                     <div class="srv-img-wrap">
+                        <img src="img/about2.jpg" alt="Pemeliharaan &amp; Dukungan 24/7" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid fa-shield-check"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">Pemeliharaan &amp; Dukungan</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Pemantauan berkala, pembaruan keamanan rutin, dan pendampingan tim yang responsif.</p>
+                     <span class="ftag mt-auto align-self-start">Dukungan 24/7</span>
                   </div>
                </div>
             </div>
@@ -1117,23 +1069,64 @@
                      </div>
                   </div>
                   <div class="col-lg-6">
-                     <span class="slbl" data-i18n="telem_lbl">Sit eiusmod</span>
-                     <h3 class="fs-3 fw-bold mb-3"><span data-i18n="telem_title1">Sed et veniam aliquip</span> <span
-                           class="gt" data-i18n="telem_title2">Commodo voluptate</span></h3>
-                     <p style="font-size:.92rem;color:var(--tx2);line-height:1.7;margin-bottom:20px"
-                        data-i18n="telem_desc">
-                        Pariatur sunt id amet tempor aliqua exercitation commodo voluptate, excepteur culpa est,
-                        consectetur
-                        incididunt enim ullamco consequat velit sint qui laborum adipiscing ut ad, laboris, duis
-                        esse.
-                     </p>
-                     <div class="d-flex flex-wrap gap-2">
-                        <span class="ftag mt-0"><i class="fa-solid fa-bolt me-1"></i><span data-i18n="telem_b1">Elit
-                              labore</span></span>
-                        <span class="ftag mt-0"><i class="fa-solid fa-shield-check me-1"></i><span
-                              data-i18n="telem_b2">99.9% Ex in</span></span>
-                        <span class="ftag mt-0"><i class="fa-solid fa-arrows-rotate me-1"></i><span
-                              data-i18n="telem_b3">Consectetur incididunt</span></span>
+                     <span class="slbl" data-i18n="why_lbl">Mengapa Kami</span>
+                     <h3 class="fs-3 fw-bold mb-3"><span data-i18n="why_title1">Mengapa Memilih</span> <span
+                           class="gt" data-i18n="why_title2">AdiJasaKreasi?</span></h3>
+                     <div class="row g-2">
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-award" style="color:var(--pur)"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why1_t">Pengalaman Terbukti</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why1_d">Berpengalaman menangani proyek digital untuk berbagai perusahaan dan instansi.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-microchip" style="color:var(--pur)"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why2_t">Teknologi Terkini</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why2_d">Menggunakan arsitektur modern yang cepat, stabil, dan siap berkembang.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-comments" style="color:var(--pur)"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why3_t">Komunikasi Transparan</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why3_d">Progres pengerjaan dilaporkan secara berkala dan mudah dipahami klien.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-shield-check" style="color:#34d399"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why4_t">Keamanan Terjamin</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why4_d">Perlindungan data dan pencadangan rutin untuk menjaga kelancaran operasional.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-mobile-screen-button" style="color:var(--pur)"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why5_t">Desain Ramah Pengguna</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why5_d">Tampilan bersih, responsif, dan nyaman digunakan di desktop maupun ponsel.</p>
+                           </div>
+                        </div>
+                        <div class="col-sm-6">
+                           <div class="p-3 h-100" style="background:var(--bg2);border:1px solid var(--bd);border-radius:12px">
+                              <div class="d-flex align-items-center gap-2 mb-1">
+                                 <i class="fa-solid fa-headset" style="color:#34d399"></i>
+                                 <div class="fw-semibold" style="font-size:.9rem" data-i18n="why6_t">Dukungan Responsif</div>
+                              </div>
+                              <p style="font-size:.8rem;color:var(--tx2);line-height:1.45;margin:0" data-i18n="why6_d">Tim siap membantu pemeliharaan dan konsultasi teknis kapan pun dibutuhkan.</p>
+                           </div>
+                        </div>
                      </div>
                   </div>
                </div>
@@ -1249,7 +1242,7 @@
          </div>
       </section>
 
-      <!-- TESTIMONIALS -->
+      <!-- TESTIMONIALS (disabled)
       <section id="testimonials" class="sp">
          <div class="container">
             <div class="text-center mb-5 rv">
@@ -1314,6 +1307,7 @@
             </div>
          </div>
       </section>
+      -->
 
       <!-- FAQ -->
       <section id="faq" class="sp" style="background:var(--bg2)">
@@ -1684,7 +1678,7 @@
                <div class="col-6 col-md-3 fcol">
                   <h5 data-i18n="foot_c3">Sint</h5>
                   <a href="#process" data-i18n="foot_r1">Culpa est</a>
-                  <a href="#testimonials" data-i18n="foot_r2">Cillum cupidatat</a>
+                  <!-- <a href="#testimonials" data-i18n="foot_r2">Cillum cupidatat</a> -->
                   <a href="#faq">Irure</a>
                   <a href="#contact" data-i18n="foot_r4">Amet tempor</a>
                </div>
@@ -1732,7 +1726,7 @@
             hero_trusted: 'Velit sint qui laborum adipiscing ut ad',
             cp_sub: 'Company Profile & Corporate Overview',
             cp_tab_profile: 'Company Profile', cp_tab_vision: 'Vision & Mission',
-            cp_tab_services: 'Core Business', cp_tab_commit: 'Commitment',
+            cp_tab_commit: 'Commitment',
             cp_ov_lbl: 'About Company',
             cp_ov_h: 'Trusted Partner for Digital & Business Solutions',
             cp_ov_p: 'AdiJasaKreasi delivers integrated engineering, digital transformation, and professional consulting services with clear communication, reliable standards, and dedicated support.',
@@ -1740,15 +1734,12 @@
             cp_cta1: 'Contact Our Team', cp_cta2: 'View Our Clients',
             cp_vis_d: 'To become a reliable, friendly, and innovative partner helping enterprises and institutions grow sustainably.',
             cp_mis_d: 'Deliver easy-to-use solutions, transparent collaboration, and consistent long-term technical assistance.',
-            cp_srv1_t: 'System & Web Development', cp_srv1_d: 'Corporate websites, operational portals, and custom business applications tailored to client workflows.',
-            cp_srv2_t: 'Cloud & Infrastructure', cp_srv2_d: 'Secure server modernization, automated backup, and high-availability hosting management.',
-            cp_srv3_t: 'Accessible UI/UX Design', cp_srv3_d: 'Clean, easy-to-read interfaces built for users of every age across desktop and mobile.',
-            cp_srv4_t: 'Maintenance & Support', cp_srv4_d: 'Responsive monitoring, regular security updates, and guided team assistance.',
             cp_com1_t: 'Guaranteed Service Quality', cp_com1_d: 'Clear project milestones, documented handover, and measurable quality assurance from day one.',
             cp_com2_t: 'Friendly Client Assistance', cp_com2_d: 'Patient consultation and direct support via WhatsApp or email without confusing jargon.',
             cp_com_cta_t: 'Need a Company Profile Brochure or Consultation?',
             cp_com_cta_d: 'Reach our team directly and we will respond promptly.',
             about_lbl: 'Nulla proident', about_title1: 'Ipsum sed et veniam aliquip', about_title2: 'fugiat non',
+            about_clients_lbl: 'Our Clients', about_clients_title: 'Trusted by Leading Partners',
             about_p1: 'Deserunt ipsum 2020, sed et veniam aliquip irure fugiat non: mollit dolor do dolore quis, ex in nulla proident. anim, sit eiusmod magna nostrud ea reprehenderit, pariatur sunt, id amet tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur, incididunt, enim ullamco consequat.',
             about_p2: 'Dolor do dolore quis ex in nulla proident anim sit eiusmod magna, nostrud ea reprehenderit pariatur sunt id amet tempor.',
             about_b1_t: 'Ad laboris', about_b1_s: 'Velit 2 sint qui laborum',
@@ -1758,11 +1749,15 @@
             mission_t: 'Veniam aliquip',
             mission_d: 'Et veniam aliquip, irure fugiat non, mollit dolor do dolore quis ex in, nulla proident, anim sit eiusmod.',
             values_t: 'Lorem elit', val_1: 'Mollit', val_2: 'Velit sint', val_3: 'Exercitation commodo', val_4: 'Esse occaecat',
-            srv_lbl: 'Proident anim', srv_title1: 'Pariatur sunt id', srv_title2: 'esse occaecat officia',
-            srv_sub: 'Duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum.',
-            telem_lbl: 'Sit eiusmod', telem_title1: 'Voluptate excepteur culpa est', telem_title2: 'Commodo voluptate',
-            telem_desc: 'Anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt, id amet tempor, aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat, velit, sint qui.',
-            telem_b1: 'Elit labore', telem_b2: '99.9% Ex in', telem_b3: 'Consectetur incididunt',
+            srv_lbl: 'Our Services', srv_title1: 'Core Business &', srv_title2: 'Key Services',
+            srv_sub: 'Integrated solutions we deliver to support your business operations and sustainable growth.',
+            why_lbl: 'Why Choose Us', why_title1: 'Why Choose', why_title2: 'AdiJasaKreasi?',
+            why1_t: 'Proven Experience', why1_d: 'Experienced in delivering digital projects for enterprises and institutions.',
+            why2_t: 'Modern Technology', why2_d: 'Built with fast, reliable, and scalable modern architecture.',
+            why3_t: 'Transparent Process', why3_d: 'Clear progress updates and open communication at every milestone.',
+            why4_t: 'Security & Reliability', why4_d: 'Strong data protection and routine backups for smooth operations.',
+            why5_t: 'User-Friendly Design', why5_d: 'Clean, responsive interfaces comfortable on both desktop and mobile.',
+            why6_t: 'Responsive Support', why6_d: 'Dedicated team ready to assist with maintenance and consultation anytime.',
             proc_lbl: 'Quis ex in', proc_title1: 'Consequat velit sint qui laborum', proc_title2: '3 adipiscing ut',
             proc_sub: 'Nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat.',
             proc1_t: 'Cupidatat deserunt ipsum', proc1_d: 'Nostrud ea reprehenderit pariatur sunt, id amet tempor, aliqua exercitation commodo, voluptate excepteur culpa est consectetur incididunt enim ullamco consequat.',
@@ -1814,12 +1809,12 @@
             log_terms: "Et veniam, aliquip irure fugiat non mollit' dolor do dolore quis.",
             log_signed: 'Commodo voluptate excepteur culpa', log_open_adm: 'Aute cillum cupidatat', log_signout: 'Quis ex',
             services: [
-               { title: 'Aliqua exercitation commodo', desc: 'In nulla proident, anim sit, eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor.', tag: 'Ea reprehenderit pariatur sunt' },
-               { title: 'Eiusmod magna nostrud ea', desc: 'Irure fugiat non, mollit dolor do, dolore quis ex, in nulla proident anim.', tag: 'Occaecat officia lorem elit' },
-               { title: 'Aliquip irure fugiat non', desc: 'Cupidatat deserunt ipsum, sed et, veniam, aliquip irure fugiat non.', tag: 'Reprehenderit • pariatur • sunt' },
-               { title: 'Laborum adipiscing ut ad', desc: 'Adipiscing ut, ad laboris, duis esse occaecat officia lorem elit labore, minim, nisi aute.', tag: 'Est consectetur' },
-               { title: 'Lorem elit labore minim', desc: 'Amet tempor aliqua, exercitation commodo voluptate, excepteur culpa est consectetur incididunt enim ullamco consequat.', tag: 'Cupidatat deserunt' },
-               { title: 'Nisi aute cillum cupidatat', desc: '24/7 mollit, dolor do dolore, quis ex, in nulla proident anim sit eiusmod magna.', tag: '24/7 Irure fugiat' }
+               { title: 'System & Web Development', desc: 'Corporate websites, operational portals, and custom business applications tailored to client workflows.', tag: 'Web & Business Apps' },
+               { title: 'Automation & AI Integration', desc: 'Business workflow automation, cross-system API integration, and smart analytics.', tag: 'Operational Efficiency' },
+               { title: 'Cloud & Infrastructure', desc: 'Secure server modernization, automated backup, and high-availability hosting management.', tag: 'Cloud • Server • Backup' },
+               { title: 'Accessible UI/UX Design', desc: 'Clean, easy-to-read interfaces built for users of every age across desktop and mobile.', tag: 'Responsive Design' },
+               { title: 'Data Analytics & Consulting', desc: 'Real-time reporting dashboards and data-driven digital transformation consulting.', tag: 'Business Intelligence' },
+               { title: 'Maintenance & Support', desc: 'Responsive monitoring, regular security updates, and guided team assistance.', tag: '24/7 Support' }
             ],
             portfolio: [
                { badge: '-74% Ex in', client: 'Voluptate • excepteur culpa', title: 'Exercitation commodo voluptate excepteur', desc: 'Quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit, pariatur 82% sunt id amet.' },
@@ -1848,7 +1843,7 @@
             hero_trusted: 'Sint qui laborum adipiscing ut ad laboris',
             cp_sub: 'Profil Perusahaan & Informasi Resmi',
             cp_tab_profile: 'Profil Perusahaan', cp_tab_vision: 'Visi & Misi',
-            cp_tab_services: 'Bidang Layanan', cp_tab_commit: 'Komitmen Kami',
+            cp_tab_commit: 'Komitmen Kami',
             cp_ov_lbl: 'Profil Perusahaan',
             cp_ov_h: 'Mitra Terpercaya untuk Solusi Digital & Bisnis',
             cp_ov_p: 'AdiJasaKreasi menghadirkan layanan pengembangan sistem, transformasi digital, dan konsultasi profesional dengan komunikasi yang jelas, ramah pengguna, serta dukungan penuh.',
@@ -1856,15 +1851,12 @@
             cp_cta1: 'Hubungi Tim Kami', cp_cta2: 'Lihat Klien Kami',
             cp_vis_d: 'Menjadi mitra teknologi yang terpercaya, ramah, dan inovatif bagi perusahaan maupun instansi dalam berkembang secara berkelanjutan.',
             cp_mis_d: 'Menghadirkan solusi yang mudah digunakan, kerja sama yang transparan, serta pendampingan teknis jangka panjang yang konsisten.',
-            cp_srv1_t: 'Pengembangan Sistem & Web', cp_srv1_d: 'Pembuatan website perusahaan, portal operasional, dan aplikasi bisnis yang disesuaikan dengan kebutuhan klien.',
-            cp_srv2_t: 'Cloud & Infrastruktur', cp_srv2_d: 'Modernisasi server yang aman, pencadangan otomatis, dan pengelolaan layanan hosting andal.',
-            cp_srv3_t: 'Desain UI/UX Nyaman', cp_srv3_d: 'Tampilan bersih dan mudah dibaca untuk pengguna di segala usia, baik di komputer maupun HP.',
-            cp_srv4_t: 'Pemeliharaan & Dukungan', cp_srv4_d: 'Pemantauan berkala, pembaruan keamanan rutin, dan pendampingan tim yang responsif.',
             cp_com1_t: 'Kualitas Layanan Terjamin', cp_com1_d: 'Tahapan kerja terukur, dokumentasi rapi, dan kontrol kualitas menyeluruh sejak awal.',
             cp_com2_t: 'Pendampingan Klien Ramah', cp_com2_d: 'Konsultasi sabar dan dukungan langsung melalui WhatsApp atau email tanpa istilah rumit.',
             cp_com_cta_t: 'Butuh Informasi Profil Perusahaan atau Konsultasi?',
             cp_com_cta_d: 'Hubungi tim kami langsung dan kami siap merespons dengan cepat.',
             about_lbl: 'Irure fugiat', about_title1: 'Eiusmod magna nostrud', about_title2: 'excepteur culpa est',
+            about_clients_lbl: 'Klien Kami', about_clients_title: 'Dipercaya oleh Berbagai Mitra',
             about_p1: 'Adipiscing ut 2020, ad laboris duis esse occaecat officia lorem elit labore minim nisi, aute cillum. cupidatat deserunt ipsum sed, et veniam, aliquip irure fugiat non mollit dolor do dolore quis ex in nulla, proident, anim sit eiusmod.',
             about_p2: 'Deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor do dolore quis ex, in nulla proident anim sit eiusmod magna nostrud ea.',
             about_b1_t: 'Proident anim', about_b1_s: 'Voluptate excepteur 2 culpa est',
@@ -1874,11 +1866,15 @@
             mission_t: 'Sit eiusmod',
             mission_d: 'Sit eiusmod magna nostrud, ea reprehenderit pariatur, sunt id amet tempor aliqua exercitation commodo voluptate, excepteur culpa, est consectetur incididunt.',
             values_t: 'Adipiscing ut', val_1: 'In nulla', val_2: 'Cillum cupidatat', val_3: 'Eiusmod magna', val_4: 'Reprehenderit pariatur',
-            srv_lbl: 'Duis esse', srv_title1: 'Labore minim nisi', srv_title2: 'aliqua exercitation commodo',
-            srv_sub: 'Tempor aliqua exercitation commodo voluptate excepteur culpa est consectetur incididunt enim ullamco consequat velit sint.',
-            telem_lbl: 'Sunt id', telem_title1: 'Laborum adipiscing ut ad', telem_title2: 'Labore minim',
-            telem_desc: 'Incididunt enim ullamco consequat velit sint qui laborum, adipiscing ut ad, laboris duis esse occaecat officia lorem elit labore minim, nisi, aute cillum cupidatat deserunt.',
-            telem_b1: 'Dolore quis', telem_b2: 'Sint qui 99,9%', telem_b3: 'Aute cillum cupidatat',
+            srv_lbl: 'Layanan Kami', srv_title1: 'Core Business &', srv_title2: 'Layanan Utama',
+            srv_sub: 'Solusi terintegrasi yang kami hadirkan untuk mendukung pertumbuhan dan operasional bisnis Anda.',
+            why_lbl: 'Mengapa Kami', why_title1: 'Mengapa Memilih', why_title2: 'AdiJasaKreasi?',
+            why1_t: 'Pengalaman Terbukti', why1_d: 'Berpengalaman menangani proyek digital untuk berbagai perusahaan dan instansi.',
+            why2_t: 'Teknologi Terkini', why2_d: 'Menggunakan arsitektur modern yang cepat, stabil, dan siap berkembang.',
+            why3_t: 'Komunikasi Transparan', why3_d: 'Progres pengerjaan dilaporkan secara berkala dan mudah dipahami klien.',
+            why4_t: 'Keamanan Terjamin', why4_d: 'Perlindungan data dan pencadangan rutin untuk menjaga kelancaran operasional.',
+            why5_t: 'Desain Ramah Pengguna', why5_d: 'Tampilan bersih, responsif, dan nyaman digunakan di desktop maupun ponsel.',
+            why6_t: 'Dukungan Responsif', why6_d: 'Tim siap membantu pemeliharaan dan konsultasi teknis kapan pun dibutuhkan.',
             proc_lbl: 'Ex in', proc_title1: 'Laborum adipiscing ut ad', proc_title2: '3 mollit dolor',
             proc_sub: 'Elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et.',
             proc1_t: 'Esse occaecat officia', proc1_d: 'Ex in nulla proident, anim sit, eiusmod magna nostrud, ea reprehenderit pariatur sunt id amet tempor aliqua.',
@@ -1930,12 +1926,12 @@
             log_terms: 'In nulla, proident anim sit eiusmod magna nostrud ea reprehenderit.',
             log_signed: 'Consectetur incididunt enim', log_open_adm: 'Officia lorem elit', log_signout: 'Culpa',
             services: [
-               { title: 'Nisi aute cillum cupidatat', desc: 'Laboris duis esse, occaecat officia, lorem elit labore minim nisi aute cillum cupidatat deserunt.', tag: 'Eiusmod magna nostrud ea' },
-               { title: 'Deserunt ipsum sed et', desc: 'Esse occaecat officia, lorem elit labore, minim nisi aute, cillum cupidatat deserunt ipsum.', tag: 'Sunt id amet tempor' },
-               { title: 'Cupidatat deserunt ipsum sed', desc: 'Nostrud ea reprehenderit pariatur, sunt id, amet, tempor aliqua exercitation.', tag: 'Reprehenderit • pariatur • sunt' },
-               { title: 'Commodo voluptate excepteur culpa', desc: 'Qui laborum, adipiscing ut, ad laboris duis esse occaecat officia lorem elit labore minim.', tag: 'Labore minim' },
-               { title: 'Enim ullamco consequat velit', desc: 'Do dolore quis, ex in nulla, proident anim sit eiusmod magna nostrud ea reprehenderit.', tag: 'Minim nisi' },
-               { title: 'Labore minim nisi aute', desc: 'Commodo 24/7, voluptate excepteur culpa, est consectetur, incididunt enim ullamco consequat velit.', tag: 'Incididunt enim 24/7' }
+               { title: 'Pengembangan Sistem & Web', desc: 'Pembuatan website perusahaan, portal operasional, dan aplikasi bisnis yang disesuaikan dengan alur kerja klien.', tag: 'Web & Aplikasi Bisnis' },
+               { title: 'Otomasi & Integrasi AI', desc: 'Otomasi alur kerja bisnis, integrasi API antar sistem, dan pemanfaatan analitik cerdas.', tag: 'Efisiensi Operasional' },
+               { title: 'Cloud & Infrastruktur', desc: 'Modernisasi server yang aman, pencadangan otomatis, dan pengelolaan layanan hosting andal.', tag: 'Cloud • Server • Backup' },
+               { title: 'Desain UI/UX Nyaman', desc: 'Tampilan bersih dan mudah dibaca untuk pengguna di segala usia, baik di komputer maupun HP.', tag: 'Desain Responsif' },
+               { title: 'Konsultasi & Analitik Data', desc: 'Dashboard laporan real-time dan pendampingan transformasi digital berbasis data.', tag: 'Business Intelligence' },
+               { title: 'Pemeliharaan & Dukungan', desc: 'Pemantauan berkala, pembaruan keamanan rutin, dan pendampingan tim yang responsif.', tag: 'Dukungan 24/7' }
             ],
             portfolio: [
                { badge: '-74% Veniam aliquip', client: 'Sit • eiusmod magna', title: 'Exercitation commodo voluptate excepteur', desc: 'Veniam aliquip irure fugiat non mollit dolor do dolore quis, ex 82% in nulla proident.' },
@@ -1964,7 +1960,7 @@
             hero_trusted: 'sint qui laborum adipiscing ut ad',
             cp_sub: '公司简介与核心概况',
             cp_tab_profile: '公司简介', cp_tab_vision: '愿景与使命',
-            cp_tab_services: '核心业务', cp_tab_commit: '服务承诺',
+            cp_tab_commit: '服务承诺',
             cp_ov_lbl: '关于公司',
             cp_ov_h: '值得信赖的数字与商业解决方案伙伴',
             cp_ov_p: 'AdiJasaKreasi 提供系统开发、数字化转型与专业咨询服务，注重清晰沟通、易用体验与持续技术支持。',
@@ -1972,15 +1968,12 @@
             cp_cta1: '联系我们的团队', cp_cta2: '查看客户伙伴',
             cp_vis_d: '成为值得信赖、友好创新的合作伙伴，助力企业与机构实现可持续发展。',
             cp_mis_d: '提供简单易用的解决方案、透明的合作流程与长期稳定的技术支持。',
-            cp_srv1_t: '系统与网站开发', cp_srv1_d: '量身定制企业官网、业务门户与企业管理应用系统。',
-            cp_srv2_t: '云端与基础设施', cp_srv2_d: '安全的服务器升级、自动备份与高可用托管运维。',
-            cp_srv3_t: '清晰易用界面设计', cp_srv3_d: '面向各年龄层用户打造电脑与手机端皆清晰易读的界面体验。',
-            cp_srv4_t: '系统维护与支持', cp_srv4_d: '实时监控、定期安全更新与及时响应的团队协助。',
             cp_com1_t: '品质保障流程', cp_com1_d: '明确的项目里程碑、规范的交付文档与严格的质量把控。',
             cp_com2_t: '贴心客户支持', cp_com2_d: '通过 WhatsApp 或邮件提供耐心易懂的一对一沟通协助。',
             cp_com_cta_t: '需要公司简介资料或直接咨询？',
             cp_com_cta_d: '欢迎直接联系我们的团队，我们将尽快为您解答。',
             about_lbl: 'irure fugiat', about_title1: 'culpa est consectetur', about_title2: 'irure fugiat',
+            about_clients_lbl: '我们的客户', about_clients_title: '深受众多合作伙伴信赖',
             about_p1: 'Veniam aliquip irure 2020 fugiat non mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation.',
             about_p2: 'duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.',
             about_b1_t: 'et veniam', about_b1_s: 'elit labore 2 minim nisi aute',
@@ -1990,11 +1983,15 @@
             mission_t: 'adipiscing ut',
             mission_d: 'adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim nisi aute cillum cupidatat.',
             values_t: 'commodo voluptate', val_1: 'nostrud ea', val_2: 'veniam aliquip', val_3: 'fugiat non', val_4: 'excepteur culpa',
-            srv_lbl: 'velit sint', srv_title1: 'sunt id', srv_title2: 'lorem elit',
-            srv_sub: 'culpa est consectetur incididunt enim ullamco consequat velit sint qui laborum adipiscing ut.',
-            telem_lbl: 'magna nostrud', telem_title1: 'consequat velit sint', telem_title2: 'duis esse',
-            telem_desc: 'mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor.',
-            telem_b1: 'cupidatat deserunt', telem_b2: '99.9% minim nisi aute', telem_b3: 'amet tempor',
+            srv_lbl: '核心服务', srv_title1: '核心业务与', srv_title2: '主要服务',
+            srv_sub: '为您的企业运营与可持续发展提供一体化数字解决方案。',
+            why_lbl: '为什么选择我们', why_title1: '为什么选择', why_title2: 'AdiJasaKreasi？',
+            why1_t: '丰富项目经验', why1_d: '拥有为各类企业与机构交付数字化项目的成熟经验。',
+            why2_t: '现代技术架构', why2_d: '采用高速、稳定且可扩展的现代化技术方案。',
+            why3_t: '沟通透明清晰', why3_d: '每个项目阶段定期汇报进度，沟通清晰直观。',
+            why4_t: '安全可靠保障', why4_d: '严格的数据保护与定期备份机制，保障业务稳定运行。',
+            why5_t: '友好易用设计', why5_d: '界面整洁响应迅速，在电脑与手机端皆舒适易用。',
+            why6_t: '快速响应支持', why6_d: '专业团队随时为您提供系统维护与技术咨询协助。',
             proc_lbl: 'deserunt ipsum', proc_title1: 'consequat velit', proc_title2: 'enim ullamco consequat',
             proc_sub: 'labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam.',
             proc1_t: 'excepteur culpa est', proc1_d: 'consequat velit sint qui laborum adipiscing ut ad laboris duis esse occaecat officia.',
@@ -2046,12 +2043,12 @@
             log_terms: 'nisi aute cillum cupidatat deserunt ipsum sed et veniam.',
             log_signed: 'reprehenderit pariatur sunt', log_open_adm: 'proident anim', log_signout: 'duis esse',
             services: [
-               { title: 'ut ad', desc: 'eiusmod magna nostrud ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate.', tag: 'Duis esse occaecat' },
-               { title: 'Elit labore minim', desc: 'qui laborum adipiscing ut ad laboris duis esse occaecat officia lorem.', tag: 'Pariatur sunt id amet' },
-               { title: 'id amet tempor aliqua', desc: 'occaecat officia lorem elit labore minim nisi aute cillum.', tag: 'Reprehenderit • pariatur • sunt' },
-               { title: 'Duis esse occaecat', desc: 'nulla proident anim sit eiusmod magna nostrud ea reprehenderit pariatur sunt id.', tag: 'nisi aute' },
-               { title: 'officia lorem elit labore', desc: 'ea reprehenderit pariatur sunt id amet tempor aliqua exercitation commodo voluptate.', tag: 'enim ullamco consequat' },
-               { title: 'exercitation commodo voluptate excepteur', desc: '7×24 deserunt ipsum sed et veniam aliquip irure fugiat non mollit dolor.', tag: '7×24 Dolor do' }
+               { title: '系统与网站开发', desc: '量身定制企业官网、业务门户与企业管理应用系统。', tag: '网站与应用系统' },
+               { title: '自动化与 AI 集成', desc: '业务流程自动化、跨系统 API 集成与智能数据分析。', tag: '提升运营效率' },
+               { title: '云端与基础设施', desc: '安全的服务器升级、自动备份与高可用托管运维。', tag: '云端 • 服务器 • 备份' },
+               { title: '清晰易用界面设计', desc: '面向各年龄层用户打造电脑与手机端皆清晰易读的界面体验。', tag: '响应式设计' },
+               { title: '数据咨询与分析', desc: '实时数据看板与以数据驱动的数字化转型咨询服务。', tag: '商业智能' },
+               { title: '系统维护与支持', desc: '实时监控、定期安全更新与及时响应的团队协助。', tag: '7×24 全天候支持' }
             ],
             portfolio: [
                { badge: 'quis ex -74%', client: 'laboris duis • esse occaecat', title: 'Nulla proident anim sit', desc: 'adipiscing ut ad laboris duis esse occaecat officia lorem elit labore minim nisi 82% aute cillum.' },
@@ -2099,11 +2096,16 @@
 
          // Translate Hero/Vision/Mission when using default site config
          const cfg = (() => { try { return JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null'); } catch (_) { return null; } })();
-         if (!cfg || cfg.heroTitle1 === I18N.en.hero_t1) document.getElementById('siteHeroTitle1').textContent = dict.hero_t1;
-         if (!cfg || cfg.heroTitle2 === I18N.en.hero_t2) document.getElementById('siteHeroTitle2').textContent = dict.hero_t2;
-         if (!cfg || cfg.heroDesc === I18N.en.hero_desc) document.getElementById('siteHeroDesc').textContent = dict.hero_desc;
-         if (!cfg || cfg.vision === I18N.en.vision_d) document.getElementById('siteVision').textContent = dict.vision_d;
-         if (!cfg || cfg.mission === I18N.en.mission_d) document.getElementById('siteMission').textContent = dict.mission_d;
+         const _ht1 = document.getElementById('siteHeroTitle1');
+         const _ht2 = document.getElementById('siteHeroTitle2');
+         const _hd = document.getElementById('siteHeroDesc');
+         const _sv = document.getElementById('siteVision');
+         const _sm = document.getElementById('siteMission');
+         if (_ht1 && (!cfg || cfg.heroTitle1 === I18N.en.hero_t1)) _ht1.textContent = dict.hero_t1;
+         if (_ht2 && (!cfg || cfg.heroTitle2 === I18N.en.hero_t2)) _ht2.textContent = dict.hero_t2;
+         if (_hd && (!cfg || cfg.heroDesc === I18N.en.hero_desc)) _hd.textContent = dict.hero_desc;
+         if (_sv && (!cfg || cfg.vision === I18N.en.vision_d)) _sv.textContent = dict.vision_d;
+         if (_sm && (!cfg || cfg.mission === I18N.en.mission_d)) _sm.textContent = dict.mission_d;
 
          // Translate default Services cards
          const svCards = document.querySelectorAll('#servicesGrid .gc');
@@ -2232,8 +2234,8 @@
                   if (cpl) cpl.src = cfg.logo;
                }
                if (cfg.heroBg) {
-                  const hb = document.getElementById('heroBgLayer');
-                  if (hb) hb.style.backgroundImage = `url('${String(cfg.heroBg).replace(/'/g, "\\'")}')`;
+                  const hbi = document.getElementById('heroBgImg');
+                  if (hbi) hbi.src = cfg.heroBg;
                }
                const ht1El = document.getElementById('siteHeroTitle1');
                if (cfg.heroTitle1 && ht1El) ht1El.textContent = cfg.heroTitle1;
@@ -2241,8 +2243,10 @@
                if (cfg.heroTitle2 && ht2El) ht2El.textContent = cfg.heroTitle2;
                const hdEl = document.getElementById('siteHeroDesc');
                if (cfg.heroDesc && hdEl) hdEl.textContent = cfg.heroDesc;
-               if (cfg.vision) document.getElementById('siteVision').textContent = cfg.vision;
-               if (cfg.mission) document.getElementById('siteMission').textContent = cfg.mission;
+               const svEl = document.getElementById('siteVision');
+               if (cfg.vision && svEl) svEl.textContent = cfg.vision;
+               const smEl = document.getElementById('siteMission');
+               if (cfg.mission && smEl) smEl.textContent = cfg.mission;
                if (cfg.address) {
                   document.getElementById('siteAddress').textContent = cfg.address;
                   const cpa = document.getElementById('cpAddress');
@@ -2274,13 +2278,19 @@
                if (Array.isArray(cfg.services)) {
                   const sg = document.getElementById('servicesGrid');
                   const activeSv = cfg.services.filter(s => s.active !== false);
+                  const defaultSrvImgs = ['img/about1.avif', 'img/off-img.jpg', 'img/banner-img.jpg', 'img/about1.jpg', 'img/hero-bg.jpg', 'img/about2.jpg'];
                   sg.innerHTML = activeSv.map((s, idx) => `
                         <div class="col-md-4 rv in" style="transition-delay:${idx * 0.05}s">
-                           <div class="gc p-4 h-100">
-                              <div class="ftico"><i class="fa-solid ${escSite(s.icon === 'fa-shield-halved' ? 'fa-shield-check' : s.icon)}"></i></div>
-                              <h3 class="fs-5 fw-semibold mb-2">${escSite(s.title)}</h3>
+                           <div class="gc p-4 h-100 d-flex flex-column">
+                              <div class="srv-img-wrap">
+                                 <img src="${escSite(s.img || defaultSrvImgs[idx % defaultSrvImgs.length])}" alt="${escSite(s.title)}" loading="lazy">
+                              </div>
+                              <div class="d-flex align-items-center gap-2 mb-2">
+                                 <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i class="fa-solid ${escSite(s.icon === 'fa-shield-halved' ? 'fa-shield-check' : s.icon)}"></i></div>
+                                 <h3 class="fs-5 fw-semibold mb-0">${escSite(s.title)}</h3>
+                              </div>
                               <p style="font-size:.875rem;color:var(--tx2)">${escSite(s.desc)}</p>
-                              <span class="ftag">${escSite(s.tag)}</span>
+                              <span class="ftag mt-auto align-self-start">${escSite(s.tag)}</span>
                            </div>
                         </div>
                      `).join('');
@@ -2296,6 +2306,16 @@
                            </div>
                         </div>
                      `).join('');
+                  const acg = document.getElementById('aboutClientsGrid');
+                  if (acg) {
+                     acg.innerHTML = activeClients.map((c) => `
+                        <div class="col">
+                           <div class="client-logo-card" title="${escSite(c.name)}">
+                              <img src="${escSite(c.logo || 'img/clients/logo-01.svg')}" alt="${escSite(c.name || 'Client Logo')}" loading="lazy">
+                           </div>
+                        </div>
+                     `).join('');
+                  }
                }
             }
          } catch (_) { }

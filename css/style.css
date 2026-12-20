@@ -281,26 +281,28 @@ a {
 }
 /* HERO */
 #hero {
-  min-height: 100vh;
-  padding-top: calc(var(--nav) + 32px);
+  padding-top: 0;
   overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
 }
 .hero-bg-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 560px;
-  background-image: url("../img/hero-bg.jpg");
-  background-size: cover;
-  background-position: center 35%;
-  background-repeat: no-repeat;
-  z-index: 0;
-  pointer-events: none;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+  background: var(--bg2);
+}
+.hero-bg-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+  max-height: 580px;
+  object-fit: cover;
+  object-position: center 62%;
 }
 #hero .boc {
   background: rgba(12, 16, 13, 0.66);
@@ -308,9 +310,6 @@ a {
 }
 .lm #hero .boc {
   background: rgba(255, 255, 255, 0.92);
-}
-.hero-photo-spacer {
-  height: 270px;
 }
 .cp-showcase {
   width: 100%;
@@ -320,7 +319,7 @@ a {
   padding: 34px clamp(16px, 4vw, 56px);
   position: relative;
   z-index: 2;
-  margin-top: 28px;
+  margin-top: 0;
   box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
 }
 .cp-head {
@@ -383,12 +382,6 @@ a {
   display: block;
 }
 @media (max-width: 767px) {
-  .hero-bg-layer {
-    height: 440px;
-  }
-  .hero-photo-spacer {
-    height: 185px;
-  }
   .cp-showcase {
     padding: 24px 16px;
   }
@@ -1917,9 +1910,8 @@ a {
     padding: 60px 0;
   }
   #hero {
-    padding-top: calc(var(--nav) + 28px);
-    padding-bottom: 48px;
-    min-height: auto;
+    padding-top: 0;
+    padding-bottom: 0;
   }
   #cta {
     padding: 70px 0;
