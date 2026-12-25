@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id" id="htmlRoot">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="Layanan Implementasi dan Pelaporan RKL-RPL / UKL-UPL Semesteran oleh AdiJasaKreasi.">
+   <title>Jasa Implementasi RKL-RPL — AdiJasaKreasi</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <link href="css/bootstrap.min.css" rel="stylesheet" />
+   <link rel="stylesheet" href="css/all.min.css" />
+   <link rel="stylesheet" href="css/style.css" />
+   <style>
+      .jasa-menu { min-width: 240px; padding: 8px; border-radius: 16px; background: rgba(24,34,24,0.97); backdrop-filter: blur(18px); border: 1px solid rgba(220,237,38,0.25); box-shadow: 0 18px 44px rgba(0,0,0,0.42); margin-top: 8px !important; }
+      .lm .jasa-menu { background: #ffffff; border-color: rgba(63,84,50,0.16); box-shadow: 0 14px 36px rgba(15,24,12,0.14); }
+      .jasa-opt { display: block; width: 100%; padding: 9px 14px; border-radius: 10px; color: var(--tx2); font-size: 0.9rem; font-weight: 600; transition: background 0.18s, color 0.18s; }
+      .jasa-opt:hover, .jasa-opt:focus, .jasa-opt.active { background: rgba(220,237,38,0.14); color: var(--pur); }
+      .lm .jasa-opt:hover, .lm .jasa-opt:focus, .lm .jasa-opt.active { background: rgba(63,84,50,0.08); color: var(--tx); }
+      @media (min-width: 992px) { .nav-jasa-dd:hover .jasa-menu { display: block; } }
+      .jasa-hero { padding-top: calc(var(--nav) + 56px); padding-bottom: 64px; position: relative; overflow: hidden; }
+      .step-num { width: 38px; height: 38px; border-radius: 12px; background: var(--grad); color: var(--on-grad); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+   </style>
+</head>
+
+<body>
+   <nav id="nbar">
+      <div class="d-flex align-items-center justify-content-between w-100">
+         <a href="index.html" class="d-flex align-items-center gap-2 flex-shrink-0" style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx);white-space:nowrap">
+            <img id="siteLogoImg" src="img/logo.avif" alt="AdiJasaKreasi Logo" style="width:36px;height:36px;object-fit:contain;border-radius:999px;flex-shrink:0">
+            <span id="siteBrandNav">AdiJasaKreasi</span>
+         </a>
+         <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+            <a href="index.html#about" class="nav-link">Tentang</a>
+            <a href="index.html#services" class="nav-link">Layanan</a>
+            <div class="dropdown nav-jasa-dd">
+               <button type="button" class="nav-link dropdown-toggle border-0 bg-transparent" id="jasaNavBtn" data-bs-toggle="dropdown" aria-expanded="false" style="color:var(--pur)!important">Jasa</button>
+               <div class="dropdown-menu jasa-menu" aria-labelledby="jasaNavBtn">
+                  <a class="dropdown-item jasa-opt" href="jasa-amdal.html">AMDAL/UKL-UPL/DELH</a>
+                  <a class="dropdown-item jasa-opt" href="jasa-slo.html">SLO</a>
+                  <a class="dropdown-item jasa-opt" href="jasa-pertek-bmal.html">PERTEK BMAL/IPAL</a>
+                  <a class="dropdown-item jasa-opt" href="jasa-rintek.html">RINTEK</a>
+                  <a class="dropdown-item jasa-opt" href="jasa-sipa.html">SIPA</a>
+                  <a class="dropdown-item jasa-opt" href="jasa-io-listrik.html">IO Listrik</a>
+                  <a class="dropdown-item jasa-opt active" href="jasa-implementasi-rkl-rpl.html">Implementasi RKL-RPL</a>
+               </div>
+            </div>
+            <a href="index.html#about" class="nav-link">Klien</a>
+            <a href="index.html#contact" class="nav-link">Kontak</a>
+         </div>
+         <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <button class="boc d-flex align-items-center justify-content-center" id="sndbtn" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle click sound">
+               <i class="fa-solid fa-volume-high" id="sndOnI"></i>
+               <i class="fa-solid fa-volume-xmark" id="sndOffI" style="display:none"></i>
+            </button>
+            <button class="boc d-flex align-items-center justify-content-center" id="thbtn" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle theme">
+               <i class="fa-solid fa-sun" id="suni" style="display:none"></i>
+               <i class="fa-solid fa-moon" id="mooni"></i>
+            </button>
+            <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
+               <i class="fa-solid fa-bars" id="barIcon"></i>
+               <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
+            </button>
+         </div>
+      </div>
+   </nav>
+
+   <div id="mbmenu">
+      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Tentang</a>
+      <a href="index.html#services" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Layanan</a>
+      <div class="border-bottom" style="border-color:var(--bd)!important">
+         <div role="button" tabindex="0" class="nav-link w-100 d-flex align-items-center justify-content-between py-3" style="cursor:pointer" data-bs-toggle="collapse" data-bs-target="#mbJasaSub" aria-expanded="true">
+            <span>Jasa</span><i class="fa-solid fa-chevron-down fa-xs"></i>
+         </div>
+         <div class="collapse show ps-3 pb-2" id="mbJasaSub">
+            <a href="jasa-amdal.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">AMDAL/UKL-UPL/DELH</a>
+            <a href="jasa-slo.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">SLO</a>
+            <a href="jasa-pertek-bmal.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">PERTEK BMAL/IPAL</a>
+            <a href="jasa-rintek.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">RINTEK</a>
+            <a href="jasa-sipa.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">SIPA</a>
+            <a href="jasa-io-listrik.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">IO Listrik</a>
+            <a href="jasa-implementasi-rkl-rpl.html" class="d-block py-2 fw-bold" style="font-size:.9rem;color:var(--pur)">Implementasi RKL-RPL</a>
+         </div>
+      </div>
+      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Klien</a>
+      <a href="index.html#contact" class="nav-link d-block py-3">Kontak</a>
+   </div>
+
+   <section class="jasa-hero">
+      <div class="aur aur-a" style="top:-120px;left:-140px"></div>
+      <div class="container position-relative" style="z-index:1">
+         <div class="mb-3" style="font-size:.86rem;color:var(--tx3)">
+            <a href="index.html" class="text-decoration-none" style="color:var(--tx2)">Beranda</a>
+            <span class="mx-2">/</span>
+            <span>Jasa</span>
+            <span class="mx-2">/</span>
+            <span style="color:var(--pur);font-weight:600">Implementasi RKL-RPL</span>
+         </div>
+         <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+               <span class="slbl">Pemantauan &amp; Pelaporan Berkala</span>
+               <h1 class="h1 mb-3">Jasa <span class="gt">Implementasi RKL-RPL</span></h1>
+               <p style="font-size:1.05rem;color:var(--tx2);line-height:1.72;max-width:680px;margin-bottom:28px">
+                  Pendampingan pelaksanaan kewajiban pengelolaan dan pemantauan lingkungan hidup secara berkala (per semester / 6 bulan sekali) beserta pelaporan resmi melalui sistem SIMPEL / dinas lingkungan hidup terkait.
+               </p>
+               <div class="d-flex flex-wrap gap-3">
+                  <a href="index.html#contact" class="bgrd btn px-4 py-3"><i class="fa-solid fa-comments me-2"></i>Konsultasi Sekarang</a>
+                  <a href="#ruang-lingkup" class="boc btn px-4 py-3"><i class="fa-solid fa-list-check me-2"></i>Lihat Ruang Lingkup</a>
+               </div>
+            </div>
+            <div class="col-lg-4">
+               <div class="gc p-4">
+                  <div class="ftico"><i class="fa-solid fa-chart-line"></i></div>
+                  <h2 class="fs-5 fw-bold mb-2">Kepatuhan PROPER &amp; SIMPEL</h2>
+                  <p style="font-size:.9rem;color:var(--tx2);margin-bottom:14px">Membantu perusahaan menjaga kepatuhan lingkungan semesteran serta kesiapan audit PROPER dan pengawasan DLH.</p>
+                  <span class="ftag mt-0">Laporan Semesteran</span>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section id="ruang-lingkup" class="sp" style="background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
+      <div class="container">
+         <div class="text-center mb-5 rv">
+            <span class="slbl">Ruang Lingkup</span>
+            <h2 class="stitle">Cakupan Layanan <span class="gt">Implementasi RKL-RPL</span></h2>
+         </div>
+         <div class="row g-3">
+            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-microscope"></i></div><h3 class="fs-5 fw-semibold mb-2">Pengujian Kualitas Lingkungan</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Sampling dan uji lab kualitas udara ambien, emisi cerobong, air limbah, air bersih, dan tingkat kebisingan secara periodik.</p></div></div>
+            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-book-open"></i></div><h3 class="fs-5 fw-semibold mb-2">Penyusunan Laporan Semester</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Analisis kecenderungan (trend analysis), evaluasi efektivitas pengelolaan lingkungan, serta rekap neraca limbah B3.</p></div></div>
+            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-cloud-arrow-up"></i></div><h3 class="fs-5 fw-semibold mb-2">Pelaporan SIMPEL &amp; Tanda Terima</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Unggah laporan elektronik ke aplikasi SIMPEL KLHK atau portal DLH daerah hingga terbit tanda terima pelaporan resmi.</p></div></div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sp">
+      <div class="container">
+         <div class="text-center mb-5 rv">
+            <span class="slbl">Alur Kerja</span>
+            <h2 class="stitle">Tahapan <span class="gt">Pelaksanaan &amp; Pelaporan</span></h2>
+         </div>
+         <div class="row g-3">
+            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">1</div><h3 class="fs-6 fw-bold mb-2">Matriks Kewajiban</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Pemetaan seluruh titik pantau dan parameter wajib sesuai SKKL/PKPLH.</p></div></div>
+            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">2</div><h3 class="fs-6 fw-bold mb-2">Sampling Laboratorium</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Pengambilan sampel lapangan terjadwal oleh petugas lab terakreditasi KAN.</p></div></div>
+            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">3</div><h3 class="fs-6 fw-bold mb-2">Evaluasi &amp; Penyusunan</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Evaluasi hasil uji lab terhadap baku mutu serta penyusunan laporan semester.</p></div></div>
+            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">4</div><h3 class="fs-6 fw-bold mb-2">Submit &amp; Arsip Resmi</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Pelaporan ke SIMPEL/DLH dan penyerahan tanda terima resmi ke perusahaan.</p></div></div>
+         </div>
+      </div>
+   </section>
+
+   <section class="sp" style="background:var(--bg2);border-top:1px solid var(--bd)">
+      <div class="container">
+         <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+            <h2 class="fs-4 fw-bold mb-0">Layanan Jasa Lainnya</h2>
+            <a href="index.html#contact" class="bgrd btn px-4 py-2">Hubungi Tim Kami</a>
+         </div>
+         <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-amdal.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">AMDAL/UKL-UPL/DELH</a></div>
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-slo.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">SLO</a></div>
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-pertek-bmal.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">PERTEK BMAL/IPAL</a></div>
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-rintek.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">RINTEK</a></div>
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-sipa.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">SIPA</a></div>
+            <div class="col-6 col-md-4 col-lg-2"><a href="jasa-io-listrik.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">IO Listrik</a></div>
+         </div>
+      </div>
+   </section>
+
+   <footer id="foot">
+      <div class="container">
+         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <p style="font-size:.82rem;color:var(--tx3);margin:0">&copy; 2026 <span id="siteBrandFoot">AdiJasaKreasi</span>. All rights reserved.</p>
+            <a href="index.html" style="font-size:.82rem;color:var(--pur);font-weight:600">Kembali ke Beranda</a>
+         </div>
+      </div>
+   </footer>
+
+   <a href="https://wa.me/14158904321?text=Halo%20AdiJasaKreasi%2C%20saya%20ingin%20konsultasi%20jasa%20Implementasi%20RKL-RPL." target="_blank" rel="noopener noreferrer" class="wa-float-btn" id="waFloatBtn" aria-label="Chat via WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i><span class="wa-label">WhatsApp</span>
+   </a>
+
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script>
+      let isDark = true;
+      document.getElementById('thbtn')?.addEventListener('click', () => {
+         isDark = !isDark;
+         document.getElementById('htmlRoot').classList.toggle('lm', !isDark);
+         document.getElementById('suni').style.display = isDark ? 'none' : 'inline';
+         document.getElementById('mooni').style.display = isDark ? 'inline' : 'none';
+      });
+      window.addEventListener('scroll', () => document.getElementById('nbar')?.classList.toggle('scr', scrollY > 40));
+      let mbOpen = false;
+      document.getElementById('mbtog')?.addEventListener('click', () => {
+         mbOpen = !mbOpen;
+         document.getElementById('mbmenu').classList.toggle('open', mbOpen);
+         document.getElementById('barIcon').style.display = mbOpen ? 'none' : 'inline';
+         document.getElementById('xIcon').style.display = mbOpen ? 'inline' : 'none';
+      });
+      const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
+      document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+      try {
+         const cfg = JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null');
+         if (cfg) {
+            if (cfg.brand) {
+               document.getElementById('siteBrandNav').textContent = cfg.brand;
+               document.getElementById('siteBrandFoot').textContent = cfg.brand;
+            }
+            if (cfg.logo) document.getElementById('siteLogoImg').src = cfg.logo;
+         }
+      } catch (_) {}
+   </script>
+</body>
+</html>

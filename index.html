@@ -439,7 +439,7 @@
       #company-profile>section,
       #company-profile>footer {
          max-width: 100%;
-         overflow-x: hidden;
+         overflow-x: clip;
       }
 
       .dgrid>div,
@@ -540,6 +540,164 @@
          object-fit: contain;
          display: block;
       }
+
+      .brochure-mockup {
+         position: relative;
+         background: var(--sf);
+         border: 1.5px solid var(--bd2);
+         border-radius: 22px;
+         padding: 24px;
+         box-shadow: 0 24px 56px rgba(0, 0, 0, 0.25);
+         transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .brochure-mockup:hover {
+         transform: translateY(-4px);
+         box-shadow: 0 30px 64px rgba(0, 0, 0, 0.32);
+      }
+
+      .brochure-cover {
+         position: relative;
+         border-radius: 14px;
+         overflow: hidden;
+         aspect-ratio: 16/9;
+         border: 1px solid var(--bd);
+         margin-bottom: 18px;
+      }
+
+      .brochure-cover img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+         display: block;
+      }
+
+      .brochure-pdf-pill {
+         position: absolute;
+         top: 12px;
+         right: 12px;
+         padding: 5px 12px;
+         border-radius: 999px;
+         font-size: 0.74rem;
+         font-weight: 700;
+         background: rgba(12, 16, 13, 0.82);
+         color: #f7faf3;
+         border: 1px solid rgba(220, 237, 38, 0.45);
+         backdrop-filter: blur(6px);
+      }
+
+      .contact-map-box {
+         width: 100%;
+         height: 185px;
+         border-radius: 14px;
+         overflow: hidden;
+         border: 1px solid var(--bd);
+         background: var(--bg3);
+         margin-bottom: 18px;
+      }
+
+      .contact-map-box iframe {
+         width: 100%;
+         height: 100%;
+         border: 0;
+         display: block;
+      }
+
+      .jasa-menu {
+         min-width: 240px;
+         padding: 8px;
+         border-radius: 16px;
+         background: rgba(24, 34, 24, 0.97);
+         backdrop-filter: blur(18px);
+         border: 1px solid rgba(220, 237, 38, 0.25);
+         box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+         margin-top: 8px !important;
+      }
+
+      .lm .jasa-menu {
+         background: #ffffff;
+         border-color: rgba(63, 84, 50, 0.16);
+         box-shadow: 0 14px 36px rgba(15, 24, 12, 0.14);
+      }
+
+      .jasa-opt {
+         display: block;
+         width: 100%;
+         padding: 9px 14px;
+         border-radius: 10px;
+         color: var(--tx2);
+         font-size: 0.9rem;
+         font-weight: 600;
+         transition: background 0.18s, color 0.18s;
+      }
+
+      .jasa-opt:hover,
+      .jasa-opt:focus {
+         background: rgba(220, 237, 38, 0.14);
+         color: var(--pur);
+      }
+
+      .lm .jasa-opt:hover,
+      .lm .jasa-opt:focus {
+         background: rgba(63, 84, 50, 0.08);
+         color: var(--tx);
+      }
+
+      @media (min-width: 992px) {
+         .nav-jasa-dd:hover .jasa-menu {
+            display: block;
+         }
+      }
+
+      .foot-cert-bar {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+         align-items: center;
+         gap: 20px 40px;
+         padding: 20px 24px;
+         margin-bottom: 24px;
+         border-radius: 16px;
+         background: var(--sf);
+         border: 1px solid var(--bd);
+      }
+
+      .foot-cert-item {
+         display: grid;
+         grid-template-columns: 132px minmax(0, 1fr);
+         align-items: center;
+         gap: 14px;
+      }
+
+      .foot-cert-logo {
+         background: #ffffff;
+         border-radius: 12px;
+         width: 132px;
+         height: 68px;
+         padding: 8px 12px;
+         border: 1px solid var(--bd);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         flex-shrink: 0;
+      }
+
+      .foot-cert-logo img {
+         max-height: 52px;
+         max-width: 100%;
+         width: auto;
+         display: block;
+         object-fit: contain;
+      }
+
+      .foot-cert-num {
+         font-size: clamp(0.76rem, 2.3vw, 0.88rem);
+         font-weight: 600;
+         color: var(--tx2);
+         line-height: 1.5;
+         letter-spacing: 0.01em;
+         text-align: left;
+         overflow-wrap: anywhere;
+      }
    </style>
 </head>
 
@@ -558,7 +716,20 @@
             <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
                <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
                <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
-               <a href="#portfolio" class="nav-link" data-i18n="nav_portfolio">Clients</a>
+               <div class="dropdown nav-jasa-dd">
+                  <button type="button" class="nav-link dropdown-toggle border-0 bg-transparent" id="jasaNavBtn"
+                     data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav_jasa">Jasa</button>
+                  <div class="dropdown-menu jasa-menu" aria-labelledby="jasaNavBtn">
+                     <a class="dropdown-item jasa-opt" href="jasa-amdal.html">AMDAL/UKL-UPL/DELH</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-slo.html">SLO</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-pertek-bmal.html">PERTEK BMAL/IPAL</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-rintek.html">RINTEK</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-sipa.html">SIPA</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-io-listrik.html">IO Listrik</a>
+                     <a class="dropdown-item jasa-opt" href="jasa-implementasi-rkl-rpl.html">Implementasi RKL-RPL</a>
+                  </div>
+               </div>
+               <a href="#about" class="nav-link" data-i18n="nav_portfolio">Clients</a>
                <!-- <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Testimonials</a> -->
                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
             </div>
@@ -611,7 +782,28 @@
             data-i18n="nav_about">About</a>
          <a href="#services" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
             data-i18n="nav_services">Services</a>
-         <a href="#portfolio" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
+         <div class="border-bottom" style="border-color:var(--bd)!important">
+            <div role="button" tabindex="0"
+               class="nav-link w-100 d-flex align-items-center justify-content-between py-3" style="cursor:pointer"
+               data-bs-toggle="collapse" data-bs-target="#mbJasaSub" aria-expanded="false">
+               <span data-i18n="nav_jasa">Jasa</span>
+               <i class="fa-solid fa-chevron-down fa-xs"></i>
+            </div>
+            <div class="collapse ps-3 pb-2" id="mbJasaSub">
+               <a href="jasa-amdal.html" class="d-block py-2"
+                  style="font-size:.9rem;color:var(--tx2)">AMDAL/UKL-UPL/DELH</a>
+               <a href="jasa-slo.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">SLO</a>
+               <a href="jasa-pertek-bmal.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">PERTEK
+                  BMAL/IPAL</a>
+               <a href="jasa-rintek.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">RINTEK</a>
+               <a href="jasa-sipa.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">SIPA</a>
+               <a href="jasa-io-listrik.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">IO
+                  Listrik</a>
+               <a href="jasa-implementasi-rkl-rpl.html" class="d-block py-2"
+                  style="font-size:.9rem;color:var(--tx2)">Implementasi RKL-RPL</a>
+            </div>
+         </div>
+         <a href="#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
             data-i18n="nav_portfolio">Clients</a>
          <!-- <a href="#testimonials" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important"
             data-i18n="nav_testimonials">Testimonials</a> -->
@@ -625,7 +817,7 @@
                style="font-size:.78rem">中文</button>
          </div>
          <div class="d-flex gap-2 mt-3">
-            <a href="#portfolio" class="bgrd flex-fill py-2 btn text-center" data-i18n="nav_work">Our Clients</a>
+            <a href="#about" class="bgrd flex-fill py-2 btn text-center" data-i18n="nav_work">Our Clients</a>
          </div>
       </div>
 
@@ -705,7 +897,7 @@
                         <a href="#contact" class="bgrd btn px-4 py-2 d-inline-flex align-items-center gap-2">
                            <span data-i18n="cp_cta1">Contact Our Team</span> <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <a href="#portfolio" class="boc btn px-4 py-2 d-inline-flex align-items-center gap-2">
+                        <a href="#about" class="boc btn px-4 py-2 d-inline-flex align-items-center gap-2">
                            <i class="fa-solid fa-building"></i> <span data-i18n="cp_cta2">View Our Clients</span>
                         </a>
                      </div>
@@ -1376,6 +1568,12 @@
                               </div>
                            </div>
                         </div>
+                        <!-- Ganti src iframe di bawah dengan link Embed Google Maps lokasi perusahaan Anda -->
+                        <div class="contact-map-box">
+                           <iframe title="Lokasi Perusahaan"
+                              src="https://www.google.com/maps?q=Jakarta,Indonesia&output=embed" loading="lazy"
+                              referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                        </div>
                      </div>
                      <div class="pt-3" style="border-top:1px solid var(--bd)">
                         <div
@@ -1462,128 +1660,55 @@
          <div class="container position-relative" style="z-index:2">
             <div class="row g-5 align-items-center rv">
                <div class="col-lg-7 text-center text-lg-start">
-                  <span class="hbadge mb-4 d-inline-flex"><span class="bdot"></span><span data-i18n="cta_badge">Ut
-                        45-ad laboris duis esse</span></span>
+                  <span class="hbadge mb-4 d-inline-flex"><span class="bdot"></span><span data-i18n="cta_badge">Company
+                        Profile &amp; Brosur PDF</span></span>
                   <h2
                      style="font-size:clamp(2rem,4.6vw,3.3rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px">
-                     <span data-i18n="cta_t1">In nulla proident anim</span><br><span class="gt" data-i18n="cta_t2">ut
-                        ad?</span>
+                     <span data-i18n="cta_t1">Unduh Company Profile</span><br><span class="gt"
+                        data-i18n="cta_t2">AdiJasaKreasi</span>
                   </h2>
                   <p style="font-size:1.05rem;color:var(--tx2);max-width:540px;margin:0 0 32px" class="mx-auto mx-lg-0"
                      data-i18n="cta_sub">
-                     Nulla proident anim sit eiusmod magna nostrud ea, reprehenderit pariatur, sunt id
-                     amet tempor aliqua.
+                     Pelajari profil perusahaan, daftar layanan utama, serta portofolio mitra kami dalam satu dokumen
+                     PDF resmi yang siap dibagikan kepada tim Anda.
                   </p>
                   <div
                      class="d-flex align-items-center justify-content-center justify-content-lg-start gap-3 flex-wrap">
-                     <a href="#contact" class="bgrd btn px-4 py-3 fs-6"><span data-i18n="cta_b1">Dolore
-                           quis</span> <i class="fa-solid fa-arrow-right ms-1"></i></a>
-                     <a href="#portfolio" class="boc btn px-4 py-3 fs-6"><i
-                           class="fa-regular fa-folder-open me-2"></i><span data-i18n="cta_b2">Et veniam
-                           aliquip</span></a>
+                     <!-- Letakkan file PDF Anda di docs/Company-Profile-AdiJasaKreasi.pdf atau sesuaikan href berikut -->
+                     <a href="docs/Company-Profile-AdiJasaKreasi.pdf" download="Company-Profile-AdiJasaKreasi.pdf"
+                        class="bgrd btn px-4 py-3 fs-6">
+                        <i class="fa-solid fa-file-arrow-down me-2"></i><span data-i18n="cta_b1">Download Brosur
+                           PDF</span>
+                     </a>
+                     <a href="#contact" class="boc btn px-4 py-3 fs-6">
+                        <i class="fa-regular fa-comments me-2"></i><span data-i18n="cta_b2">Konsultasi Langsung</span>
+                     </a>
                   </div>
                </div>
                <div class="col-lg-5">
-                  <div class="lottie-stage">
-                     <svg viewBox="0 0 500 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-                        aria-label="Animated Data Analytics Team Illustration">
-                        <defs>
-                           <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="1">
-                              <stop offset="0%" stop-color="#3f5432" />
-                              <stop offset="100%" stop-color="#65a30d" />
-                           </linearGradient>
-                           <linearGradient id="ctaPanel" x1="0" y1="0" x2="1" y2="1">
-                              <stop offset="0%" stop-color="#ffffff" />
-                              <stop offset="100%" stop-color="#f4f7ef" />
-                           </linearGradient>
-                        </defs>
-
-                        <circle cx="250" cy="170" r="128" stroke="#dced26" stroke-width="2" stroke-opacity="0.35"
-                           class="lt-dash" />
-                        <circle cx="250" cy="170" r="95" fill="#8bc324" fill-opacity="0.14" />
-
-                        <g class="lt-float">
-                           <rect x="172" y="42" width="156" height="248" rx="24" fill="url(#ctaPanel)" stroke="#c7d2fe"
-                              stroke-width="2.5" />
-                           <rect x="224" y="54" width="52" height="6" rx="3" fill="#cbd5e1" />
-
-                           <rect x="188" y="74" width="124" height="72" rx="14" fill="url(#ctaGrad)" />
-                           <text x="204" y="98" font-size="11" font-weight="700" fill="#e0e7ff">AI GROWTH</text>
-                           <text x="204" y="128" font-size="22" font-weight="700" fill="#ffffff">+184%</text>
-                           <circle cx="288" cy="110" r="16" fill="#34d399" fill-opacity="0.25" />
-                           <path d="M280 114 L286 106 L292 110 L298 101" stroke="#34d399" stroke-width="3"
-                              stroke-linecap="round" stroke-linejoin="round" />
-
-                           <rect x="188" y="162" width="124" height="10" rx="5" fill="#e2e8f0" />
-                           <rect x="188" y="162" width="94" height="10" rx="5" fill="#84cc16" class="lt-bar" />
-                           <rect x="188" y="182" width="124" height="10" rx="5" fill="#e2e8f0" />
-                           <rect x="188" y="182" width="76" height="10" rx="5" fill="#3f5432" class="lt-bar lt-bar-2" />
-                           <rect x="188" y="202" width="124" height="10" rx="5" fill="#e2e8f0" />
-                           <rect x="188" y="202" width="108" height="10" rx="5" fill="#34d399"
-                              class="lt-bar lt-bar-3" />
-
-                           <rect x="188" y="228" width="58" height="44" rx="10" fill="#eef2ff" />
-                           <text x="217" y="248" text-anchor="middle" font-size="12" font-weight="700"
-                              fill="#4f46e5">99.9%</text>
-                           <text x="217" y="262" text-anchor="middle" font-size="8" font-weight="600"
-                              fill="#64748b">UPTIME</text>
-
-                           <rect x="254" y="228" width="58" height="44" rx="10" fill="#ecfdf5" />
-                           <text x="283" y="248" text-anchor="middle" font-size="12" font-weight="700"
-                              fill="#059669">24/7</text>
-                           <text x="283" y="262" text-anchor="middle" font-size="8" font-weight="600"
-                              fill="#64748b">SLA</text>
-                        </g>
-
-                        <g class="lt-bob">
-                           <circle cx="96" cy="146" r="18" fill="#f5c6a5" />
-                           <path d="M78 144 C78 126 92 122 106 126 C114 128 116 138 114 146 C108 136 90 134 78 144 Z"
-                              fill="#1e1b4b" />
-                           <path d="M68 232 C68 188 80 170 98 170 C116 170 128 188 128 232 Z" fill="#3f5432" />
-                           <path d="M118 186 L156 164" stroke="#f5c6a5" stroke-width="11" stroke-linecap="round" />
-                           <rect x="78" y="232" width="14" height="58" rx="6" fill="#1e293b" />
-                           <rect x="102" y="232" width="14" height="58" rx="6" fill="#0f172a" />
-                        </g>
-
-                        <g class="lt-bob" style="animation-delay:0.6s">
-                           <circle cx="404" cy="150" r="18" fill="#eab38f" />
-                           <path
-                              d="M386 146 C388 128 402 124 418 130 C422 136 422 146 418 152 C412 138 396 138 386 146 Z"
-                              fill="#312e81" />
-                           <path d="M374 234 C374 190 386 172 404 172 C422 172 434 190 434 234 Z" fill="#65a30d" />
-                           <path d="M382 188 L342 168" stroke="#eab38f" stroke-width="11" stroke-linecap="round" />
-                           <rect x="386" y="234" width="14" height="56" rx="6" fill="#1e293b" />
-                           <rect x="410" y="234" width="14" height="56" rx="6" fill="#0f172a" />
-                        </g>
-
-                        <g class="lt-float-alt">
-                           <rect x="44" y="64" width="84" height="44" rx="12" fill="url(#ctaPanel)" stroke="#c7d2fe"
-                              stroke-width="2" />
-                           <circle cx="66" cy="86" r="11" fill="#38bdf8" fill-opacity="0.25" />
-                           <path d="M61 89 L66 82 L71 86 L76 79" stroke="#0284c7" stroke-width="2.5"
-                              stroke-linecap="round" />
-                           <rect x="84" y="80" width="32" height="5" rx="2.5" fill="#64748b" />
-                           <rect x="84" y="89" width="22" height="4" rx="2" fill="#34d399" />
-                        </g>
-
-                        <g class="lt-float">
-                           <rect x="366" y="62" width="90" height="46" rx="12" fill="url(#ctaPanel)" stroke="#c7d2fe"
-                              stroke-width="2" />
-                           <circle cx="388" cy="85" r="11" fill="#84cc16" fill-opacity="0.24" />
-                           <text x="388" y="89" text-anchor="middle" font-size="10" font-weight="700"
-                              fill="#3f5432">AI</text>
-                           <rect x="406" y="79" width="36" height="5" rx="2.5" fill="#475569" />
-                           <rect x="406" y="88" width="26" height="4" rx="2" fill="#65a30d" />
-                        </g>
-
-                        <g transform="translate(426 266)">
-                           <g class="lt-spin">
-                              <circle r="18" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-width="3.5"
-                                 stroke-dasharray="8 5" />
-                              <circle r="7" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
-                           </g>
-                        </g>
-                     </svg>
+                  <div class="brochure-mockup">
+                     <div class="brochure-cover">
+                        <img src="img/about1.avif" alt="Preview Company Profile AdiJasaKreasi" loading="lazy">
+                        <span class="brochure-pdf-pill"><i class="fa-solid fa-file-pdf me-1"
+                              style="color:var(--pur)"></i> PDF Official</span>
+                     </div>
+                     <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="img/logo.avif" alt="AdiJasaKreasi"
+                           style="width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;border:1px solid var(--bd)">
+                        <div>
+                           <div class="fw-bold" style="font-size:1.02rem">Company Profile &amp; Brochure</div>
+                           <div style="font-size:.82rem;color:var(--tx3)" data-i18n="cta_doc_sub">PT Adi Jasa Kreasi
+                              &bull; Edisi Terbaru 2026</div>
+                        </div>
+                     </div>
+                     <div class="d-flex flex-wrap gap-2">
+                        <span class="ftag mt-0"><i class="fa-solid fa-check me-1"></i><span
+                              data-i18n="cta_doc_tag1">Profil Perusahaan</span></span>
+                        <span class="ftag mt-0"><i class="fa-solid fa-check me-1"></i><span
+                              data-i18n="cta_doc_tag2">Layanan Utama</span></span>
+                        <span class="ftag mt-0"><i class="fa-solid fa-check me-1"></i><span
+                              data-i18n="cta_doc_tag3">Daftar Klien</span></span>
+                     </div>
                   </div>
                </div>
             </div>
@@ -1616,7 +1741,7 @@
                <div class="col-6 col-md-2 fcol">
                   <h5 data-i18n="foot_c1">Fugiat</h5>
                   <a href="#about" data-i18n="foot_about">Nulla proident</a>
-                  <a href="#portfolio" data-i18n="foot_cases">Eiusmod magna</a>
+                  <a href="#about" data-i18n="foot_cases">Eiusmod magna</a>
                   <a href="#contact" data-i18n="nav_contact">Contact</a>
                </div>
                <div class="col-6 col-md-3 fcol">
@@ -1634,11 +1759,36 @@
                   <a href="#contact" data-i18n="foot_r4">Amet tempor</a>
                </div>
             </div>
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4"
-               style="border-top:1px solid var(--bd)">
-               <p style="font-size:.8rem;color:var(--tx3);margin:0" data-i18n="foot_copy">&copy; 2026 nisi aute.
-                  cillum cupidatat deserunt.</p>
-               <div class="d-flex gap-2">
+            <!-- BNSP & KEMENTERIAN LHK -->
+            <div class="foot-cert-bar">
+               <div class="foot-cert-item">
+                  <div class="foot-cert-logo">
+                     <!-- Ganti src dengan file logo BNSP Anda jika ada -->
+                     <img src="img/logo-bnsp.avif" alt="BNSP - Badan Nasional Sertifikasi Profesi">
+                  </div>
+                  <div class="foot-cert-num">
+                     <div>37000 1321.01 00026295 2025</div>
+                     <div>74321 2133 0 0005913 2025</div>
+                  </div>
+               </div>
+               <div class="foot-cert-item">
+                  <div class="foot-cert-logo">
+                     <!-- Ganti src dengan file logo Kementerian LHK Anda jika ada -->
+                     <img src="img/logo-kementrian-LH.avif" alt="Kementerian Lingkungan Hidup dan Kehutanan">
+                  </div>
+                  <div class="foot-cert-num">
+                     <div>ST.13.466/T/NA/Pusdiklat SDM LHK -X/2024</div>
+                  </div>
+               </div>
+            </div>
+
+            <div class="row align-items-center g-3 pt-4" style="border-top:1px solid var(--bd)">
+               <div class="col-md-4 d-none d-md-block"></div>
+               <div class="col-md-4 text-center">
+                  <p style="font-size:.8rem;color:var(--tx3);margin:0" data-i18n="foot_copy">&copy; 2026 AdiJasaKreasi.
+                     All rights reserved.</p>
+               </div>
+               <div class="col-md-4 d-flex justify-content-center justify-content-md-end gap-2">
                   <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
                   <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                   <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -1667,7 +1817,7 @@
       const I18N = {
          en: {
             htmlLang: 'en', code: 'EN',
-            nav_about: 'About', nav_services: 'Services', nav_portfolio: 'Clients',
+            nav_about: 'About', nav_services: 'Services', nav_jasa: 'Permits & Jasa', nav_portfolio: 'Clients',
             nav_gallery: 'Gallery', nav_testimonials: 'Testimonials', nav_contact: 'Contact',
             nav_work: 'Our Clients', nav_login: 'Login', nav_admin: 'Admin',
             gal_tap: 'Tap to view photo', gal_close: 'Close Photo', wa_cta: 'WhatsApp',
@@ -1745,9 +1895,11 @@
             cnt_ph_name: 'Exercitation commodo', cnt_ph_company: 'Irure fugiat', cnt_ph_msg: 'Duis esse occaecat officia lorem elit, labore, minim nisi...',
             opt_s1: 'Aliqua exercitation commodo', opt_s2: 'Eiusmod magna nostrud ea', opt_s3: 'Aliquip irure fugiat non',
             opt_s4: 'Laborum adipiscing ut ad', opt_s5: 'Nisi aute cillum cupidatat', opt_s6: 'Nisi aute cillum cupidatat',
-            cta_badge: 'Minim 45-nisi aute cillum cupidatat', cta_t1: 'In nulla proident anim', cta_t2: 'ut ad?',
-            cta_sub: 'Commodo voluptate excepteur culpa est consectetur incididunt enim, ullamco consequat, velit sint qui laborum adipiscing.',
-            cta_b1: 'Do dolore', cta_b2: 'Dolor do dolore',
+            cta_badge: 'Company Profile & Brochure PDF', cta_t1: 'Download Company Profile', cta_t2: 'AdiJasaKreasi',
+            cta_sub: 'Explore our company overview, core services, and client portfolio in one official PDF document ready to share with your team.',
+            cta_b1: 'Download PDF Brochure', cta_b2: 'Consult With Us',
+            cta_doc_sub: 'PT Adi Jasa Kreasi • Latest 2026 Edition',
+            cta_doc_tag1: 'Company Profile', cta_doc_tag2: 'Core Services', cta_doc_tag3: 'Client List',
             foot_desc: 'Exercitation commodo voluptate excepteur culpa est consectetur incididunt enim, ullamco consequat, velit sint qui.',
             foot_sub_btn: 'Sint', foot_sub_ok: 'Dolor! do dolore quis ex in nulla.',
             foot_c1: 'Fugiat', foot_about: 'Nulla proident', foot_gal: 'Lorem', foot_cases: 'Eiusmod magna',
@@ -1784,7 +1936,7 @@
          },
          id: {
             htmlLang: 'id', code: 'ID',
-            nav_about: 'Tentang', nav_services: 'Layanan', nav_portfolio: 'Klien',
+            nav_about: 'Tentang', nav_services: 'Layanan', nav_jasa: 'Jasa', nav_portfolio: 'Klien',
             nav_gallery: 'Galeri', nav_testimonials: 'Testimoni', nav_contact: 'Kontak',
             nav_work: 'Klien Kami', nav_login: 'Masuk', nav_admin: 'Admin',
             gal_tap: 'Ketuk untuk lihat foto', gal_close: 'Tutup Foto', wa_cta: 'Chat WhatsApp',
@@ -1862,9 +2014,11 @@
             cnt_ph_name: 'Et veniam', cnt_ph_company: 'Irure fugiat non', cnt_ph_msg: 'Sint qui laborum, adipiscing, ut ad laboris duis...',
             opt_s1: 'Nisi aute cillum cupidatat', opt_s2: 'Deserunt ipsum sed et', opt_s3: 'Cupidatat deserunt ipsum sed',
             opt_s4: 'Commodo voluptate excepteur culpa', opt_s5: 'Consequat velit sint qui laborum', opt_s6: 'Labore minim nisi aute',
-            cta_badge: 'Sit eiusmod magna 45 nostrud', cta_t1: 'Cupidatat deserunt', cta_t2: 'esse occaecat officia?',
-            cta_sub: 'Occaecat officia lorem elit labore minim nisi aute cillum, cupidatat deserunt, ipsum sed et veniam.',
-            cta_b1: 'Duis esse', cta_b2: 'Qui laborum adipiscing',
+            cta_badge: 'Company Profile & Brosur PDF', cta_t1: 'Unduh Company Profile', cta_t2: 'AdiJasaKreasi',
+            cta_sub: 'Pelajari profil perusahaan, daftar layanan utama, serta portofolio mitra kami dalam satu dokumen PDF resmi yang siap dibagikan kepada tim Anda.',
+            cta_b1: 'Download Brosur PDF', cta_b2: 'Konsultasi Langsung',
+            cta_doc_sub: 'PT Adi Jasa Kreasi • Edisi Terbaru 2026',
+            cta_doc_tag1: 'Profil Perusahaan', cta_doc_tag2: 'Layanan Utama', cta_doc_tag3: 'Daftar Klien',
             foot_desc: 'Labore minim nisi aute cillum cupidatat deserunt ipsum sed et veniam, aliquip irure, fugiat non mollit.',
             foot_sub_btn: 'Nulla', foot_sub_ok: 'Laboris duis! esse occaecat officia lorem elit labore.',
             foot_c1: 'Occaecat', foot_about: 'Irure fugiat', foot_gal: 'Commodo', foot_cases: 'Ad laboris',
@@ -1901,7 +2055,7 @@
          },
          zh: {
             htmlLang: 'zh-CN', code: 'ZH',
-            nav_about: '关于我们', nav_services: '核心服务', nav_portfolio: '合作伙伴',
+            nav_about: '关于我们', nav_services: '核心服务', nav_jasa: '专项服务', nav_portfolio: '合作伙伴',
             nav_gallery: '活动画廊', nav_testimonials: '客户评价', nav_contact: '联系我们',
             nav_work: '合作伙伴', nav_login: '登录', nav_admin: '管理后台',
             gal_tap: '点击查看大图', gal_close: '关闭照片', wa_cta: 'WhatsApp 联系',
@@ -1979,9 +2133,11 @@
             cnt_ph_name: '张伟', cnt_ph_company: 'nisi aute cillum', cnt_ph_msg: 'laboris duis esse occaecat officia lorem...',
             opt_s1: 'ut ad', opt_s2: 'Elit labore minim', opt_s3: 'id amet tempor aliqua',
             opt_s4: 'Duis esse occaecat', opt_s5: 'officia lorem elit labore', opt_s6: 'non mollit dolor do',
-            cta_badge: 'elit 45 labore minim nisi', cta_t1: 'aliqua exercitation commodo', cta_t2: 'adipiscing ut ad?',
-            cta_sub: 'et veniam aliquip irure fugiat non mollit dolor do dolore quis ex in.',
-            cta_b1: 'irure fugiat', cta_b2: 'occaecat officia',
+            cta_badge: '公司简介与宣传册 PDF', cta_t1: '下载公司简介', cta_t2: 'AdiJasaKreasi',
+            cta_sub: '在一份官方 PDF 文档中全面了解我们的公司概况、核心业务与合作客户案例，方便与您的团队分享。',
+            cta_b1: '下载 PDF 宣传册', cta_b2: '直接咨询团队',
+            cta_doc_sub: 'PT Adi Jasa Kreasi • 2026 最新版',
+            cta_doc_tag1: '公司简介', cta_doc_tag2: '核心服务', cta_doc_tag3: '客户名录',
             foot_desc: 'fugiat non mollit dolor do dolore quis ex in nulla proident anim sit eiusmod magna.',
             foot_sub_btn: 'in nulla', foot_sub_ok: 'proident anim sit eiusmod magna nostrud.',
             foot_c1: 'est consectetur', foot_about: 'irure fugiat', foot_gal: 'sed et', foot_cases: 'excepteur culpa',
@@ -2248,15 +2404,7 @@
                }
 
                if (Array.isArray(cfg.clients)) {
-                  const pg = document.getElementById('portfolioGrid');
                   const activeClients = cfg.clients.filter(c => c.active !== false);
-                  pg.innerHTML = activeClients.map((c, idx) => `
-                        <div class="col rv in" style="transition-delay:${Math.min(idx, 10) * 0.03}s">
-                           <div class="client-logo-card" title="${escSite(c.name)}">
-                              <img src="${escSite(c.logo || 'img/clients/logo-01.svg')}" alt="${escSite(c.name || 'Client Logo')}" loading="lazy">
-                           </div>
-                        </div>
-                     `).join('');
                   const acg = document.getElementById('aboutClientsGrid');
                   if (acg) {
                      acg.innerHTML = activeClients.map((c) => `
