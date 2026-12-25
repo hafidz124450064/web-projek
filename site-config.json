@@ -22,7 +22,7 @@
   "services": [
     {
       "id": "s1",
-      "icon": "fa-laptop-code",
+      "icon": "fa-seedling",
       "img": "img/jasa-amdal.avif",
       "title": "AMDAL/UKL-UPL/DELH",
       "desc": "Membangun pondasi awal perizinan lingkungan bagi infrastruktur yang sedang dibangun/selesai dibangun",
@@ -31,7 +31,7 @@
     },
     {
       "id": "s2",
-      "icon": "fa-robot",
+      "icon": "fa-biohazard",
       "img": "img/jasa-rintek.avif",
       "title": "RINTEK",
       "desc": "Menganalisis dan merancang Teknis TPS Limbah B3 untuk memastikan Penyimpanan Limbah B3 terkendali.",
@@ -40,7 +40,7 @@
     },
     {
       "id": "s3",
-      "icon": "fa-cloud",
+      "icon": "fa-droplet",
       "img": "img/jasa-pertek.avif",
       "title": "PERTEK BMAL/IPAL",
       "desc": "SLO\nMemastikan sistem dalam infrastruktur perusahaan layak untuk dioperasikan.\nMenganalisis IPAL secara teknis untuk memastikan Baku Mutu Air Limbah terkendali.",
@@ -49,7 +49,7 @@
     },
     {
       "id": "s4",
-      "icon": "fa-pen-ruler",
+      "icon": "fa-chart-line",
       "img": "img/jasa-rkl.avif",
       "title": "IMPLEMENTASI RKL-RPL",
       "desc": "Memastikan kondisi lingkungan di dalam dan sekitar infrastruktur perusahaan tiap semester.",
@@ -58,7 +58,7 @@
     },
     {
       "id": "s5",
-      "icon": "fa-chart-line",
+      "icon": "fa-faucet-drip",
       "img": "img/jasa-sipa.avif",
       "title": "SIPA",
       "desc": "Memastikan Penggunaan Air Tanah pada infrastruktur perusahaan memberikan dampak baik bagi lingkungan. ",
@@ -67,7 +67,7 @@
     },
     {
       "id": "s6",
-      "icon": "fa-shield-check",
+      "icon": "fa-solar-panel",
       "img": "img/jasa-io-listrik.avif",
       "title": "IO LISTRIK",
       "desc": "Melakukan pengecekan kelistrikan mandiri (Genset) pada infrastruktur perusahaan untuk memberikan rasa aman dalam mengoperasikannya.",
@@ -76,7 +76,7 @@
     },
     {
       "id": "s1798168423325",
-      "icon": "fa-sparkles",
+      "icon": "fa-certificate",
       "img": "img/jasa-slo.avif",
       "title": "SLO",
       "desc": "Memastikan sistem dalam infrastruktur perusahaan layak untuk dioperasikan.\n",
@@ -242,5 +242,5 @@
       "active": true
     }
   ],
-  "_updatedAt": 1798168730605
+  "_updatedAt": 1798169823077
 }
