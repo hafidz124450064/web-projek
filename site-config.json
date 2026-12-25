@@ -1,5 +1,4 @@
 {
-  "_updatedAt": 1700000000000,
   "brand": "AdiJasaKreasi",
   "logo": "img/logo.avif",
   "heroBg": "img/hero-bg.jpg",
@@ -24,70 +23,224 @@
     {
       "id": "s1",
       "icon": "fa-laptop-code",
-      "img": "img/about1.avif",
-      "title": "Pengembangan Sistem & Web",
-      "desc": "Pembuatan website perusahaan, portal operasional, dan aplikasi bisnis yang disesuaikan dengan alur kerja klien.",
-      "tag": "Web & Aplikasi Bisnis",
+      "img": "img/jasa-amdal.avif",
+      "title": "AMDAL/UKL-UPL/DELH",
+      "desc": "Membangun pondasi awal perizinan lingkungan bagi infrastruktur yang sedang dibangun/selesai dibangun",
+      "tag": "Jasa",
       "active": true
     },
     {
       "id": "s2",
       "icon": "fa-robot",
-      "img": "img/off-img.jpg",
-      "title": "Otomasi & Integrasi AI",
-      "desc": "Otomasi alur kerja bisnis, integrasi API antar sistem, dan pemanfaatan analitik cerdas.",
-      "tag": "Efisiensi Operasional",
+      "img": "img/jasa-rintek.avif",
+      "title": "RINTEK",
+      "desc": "Menganalisis dan merancang Teknis TPS Limbah B3 untuk memastikan Penyimpanan Limbah B3 terkendali.",
+      "tag": "Jasa",
       "active": true
     },
     {
       "id": "s3",
       "icon": "fa-cloud",
-      "img": "img/banner-img.jpg",
-      "title": "Cloud & Infrastruktur",
-      "desc": "Modernisasi server yang aman, pencadangan otomatis, dan pengelolaan layanan hosting andal.",
-      "tag": "Cloud • Server • Backup",
+      "img": "img/jasa-pertek.avif",
+      "title": "PERTEK BMAL/IPAL",
+      "desc": "SLO\nMemastikan sistem dalam infrastruktur perusahaan layak untuk dioperasikan.\nMenganalisis IPAL secara teknis untuk memastikan Baku Mutu Air Limbah terkendali.",
+      "tag": "Jasa",
       "active": true
     },
     {
       "id": "s4",
       "icon": "fa-pen-ruler",
-      "img": "img/about1.jpg",
-      "title": "Desain UI/UX Nyaman",
-      "desc": "Tampilan bersih dan mudah dibaca untuk pengguna di segala usia, baik di komputer maupun HP.",
-      "tag": "Desain Responsif",
+      "img": "img/jasa-rkl.avif",
+      "title": "IMPLEMENTASI RKL-RPL",
+      "desc": "Memastikan kondisi lingkungan di dalam dan sekitar infrastruktur perusahaan tiap semester.",
+      "tag": "Jasa",
       "active": true
     },
     {
       "id": "s5",
       "icon": "fa-chart-line",
-      "img": "img/hero-bg.jpg",
-      "title": "Konsultasi & Analitik Data",
-      "desc": "Dashboard laporan real-time dan pendampingan transformasi digital berbasis data.",
-      "tag": "Business Intelligence",
+      "img": "img/jasa-sipa.avif",
+      "title": "SIPA",
+      "desc": "Memastikan Penggunaan Air Tanah pada infrastruktur perusahaan memberikan dampak baik bagi lingkungan. ",
+      "tag": "Jasa",
       "active": true
     },
     {
       "id": "s6",
       "icon": "fa-shield-check",
-      "img": "img/about2.jpg",
-      "title": "Pemeliharaan & Dukungan",
-      "desc": "Pemantauan berkala, pembaruan keamanan rutin, dan pendampingan tim yang responsif.",
-      "tag": "Dukungan 24/7",
+      "img": "img/jasa-io-listrik.avif",
+      "title": "IO LISTRIK",
+      "desc": "Melakukan pengecekan kelistrikan mandiri (Genset) pada infrastruktur perusahaan untuk memberikan rasa aman dalam mengoperasikannya.",
+      "tag": "Jasa",
+      "active": true
+    },
+    {
+      "id": "s1798168423325",
+      "icon": "fa-sparkles",
+      "img": "img/jasa-slo.avif",
+      "title": "SLO",
+      "desc": "Memastikan sistem dalam infrastruktur perusahaan layak untuk dioperasikan.\n",
+      "tag": "Jasa",
       "active": true
     }
   ],
   "clients": [
-    { "id": "cl1", "name": "Kejaksaan Agung", "logo": "img/clients/logo-kejagung.avif", "active": true },
-    { "id": "cl2", "name": "Bank BRI", "logo": "img/clients/logo-bri.avif", "active": true },
-    { "id": "cl3", "name": "Univ Harapan", "logo": "img/clients/logo-03.svg", "active": true },
-    { "id": "cl4", "name": "Grandia Hotels", "logo": "img/clients/logo-04.svg", "active": true },
-    { "id": "cl5", "name": "Kensington Suites", "logo": "img/clients/logo-05.svg", "active": true },
-    { "id": "cl6", "name": "Summarei Estate", "logo": "img/clients/logo-06.svg", "active": true },
-    { "id": "cl7", "name": "Sherwood Residence", "logo": "img/clients/logo-07.svg", "active": true },
-    { "id": "cl8", "name": "Menara Digital", "logo": "img/clients/logo-08.svg", "active": true },
-    { "id": "cl9", "name": "Alamanda Park", "logo": "img/clients/logo-09.svg", "active": true },
-    { "id": "cl10", "name": "Vectra Retail", "logo": "img/clients/logo-10.svg", "active": true },
-    { "id": "cl11", "name": "Karya Logistik", "logo": "img/clients/logo-11.svg", "active": true },
-    { "id": "cl12", "name": "Optima Data", "logo": "img/clients/logo-12.svg", "active": true }
-  ]
+    {
+      "id": "cl1",
+      "name": "Kejaksaan Agung",
+      "logo": "img/clients/logo-kejagung.avif",
+      "active": true
+    },
+    {
+      "id": "cl2",
+      "name": "Bank BRI",
+      "logo": "img/clients/logo-bri.avif",
+      "active": true
+    },
+    {
+      "id": "cl3",
+      "name": "Universitas Lampung",
+      "logo": "img/clients/logo-unila.avif",
+      "active": true
+    },
+    {
+      "id": "cl4",
+      "name": "Renaissance",
+      "logo": "img/clients/logo-renaissance.svg",
+      "active": true
+    },
+    {
+      "id": "cl5",
+      "name": "The Kensington ",
+      "logo": "img/clients/logo-the-kensington.avif",
+      "active": true
+    },
+    {
+      "id": "cl6",
+      "name": "Cartenz Residence",
+      "logo": "img/clients/logo-carstenz-residence.avif",
+      "active": true
+    },
+    {
+      "id": "cl7",
+      "name": "Sherwood ",
+      "logo": "img/clients/logo-sherwood.avif",
+      "active": true
+    },
+    {
+      "id": "cl8",
+      "name": "Summarecon",
+      "logo": "img/clients/logo-summarecon.avif",
+      "active": true
+    },
+    {
+      "id": "cl9",
+      "name": "Marvell City",
+      "logo": "img/clients/logo-marvell-city.avif",
+      "active": true
+    },
+    {
+      "id": "cl10",
+      "name": "SHILA At Sawangan",
+      "logo": "img/clients/logo-shila.avif",
+      "active": true
+    },
+    {
+      "id": "cl11",
+      "name": "Ayodhya",
+      "logo": "img/clients/logo-ayodhya.avif",
+      "active": true
+    },
+    {
+      "id": "cl12",
+      "name": "Menara Syariah",
+      "logo": "img/clients/logo-menara-syariah.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167029325",
+      "name": "Rumah data",
+      "logo": "img/clients/logo-rumah-data.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167277045",
+      "name": "Kensington Office Tower",
+      "logo": "img/clients/logo-kensington-office-tower.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167277493",
+      "name": "Lautan Luas",
+      "logo": "img/clients/logo-lautan-luas.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167277766",
+      "name": "ALAMANDA",
+      "logo": "img/clients/logo-alamanda.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167277974",
+      "name": "Arkadia",
+      "logo": "img/clients/logo-de-entrance-arkadia.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167439925",
+      "name": "AEON",
+      "logo": "img/clients/logo-aeon.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167440869",
+      "name": "The Park Semarang",
+      "logo": "img/clients/logo-the-park-semarang.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167446741",
+      "name": "Orange Groves",
+      "logo": "img/clients/logo-orange-groves-primary.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167447237",
+      "name": "Grand Aterfront",
+      "logo": "img/clients/logo-grand-aterfront.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167447669",
+      "name": "IKEA",
+      "logo": "img/clients/logo-ikea.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167448157",
+      "name": "DFI Nusantara",
+      "logo": "img/clients/logo-dfi-nusantara.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167448669",
+      "name": "Naga Supermarket",
+      "logo": "img/clients/logo-naga-supermarket.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167449141",
+      "name": "Q Big",
+      "logo": "img/clients/logo-qbig.avif",
+      "active": true
+    },
+    {
+      "id": "cl1798167449541",
+      "name": "PT. Pro Alpine Utama",
+      "logo": "img/clients/logo-pro-alpine-utama.avif",
+      "active": true
+    }
+  ],
+  "_updatedAt": 1798168730605
 }
