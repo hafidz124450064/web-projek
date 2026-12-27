@@ -622,6 +622,8 @@
       .gsap-word {
          display: inline-block;
          will-change: transform, opacity;
+         backface-visibility: hidden;
+         -webkit-backface-visibility: hidden;
       }
 
       .gt .gsap-word {
@@ -2354,6 +2356,8 @@
          if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
          gsap.registerPlugin(ScrollTrigger);
+         ScrollTrigger.config({ ignoreMobileResize: true });
+         const isMobile = window.innerWidth < 768;
 
          document.querySelectorAll('.stitle, #cta h2').forEach(heading => {
             if (heading.dataset.gsapAnimated === '1') return;
@@ -2393,15 +2397,17 @@
             if (rvParent) rvParent.classList.add('in');
 
             gsap.from(words, {
-               yPercent: 105,
+               y: isMobile ? 24 : 0,
+               yPercent: isMobile ? 0 : 105,
                opacity: 0,
-               duration: 1.05,
-               stagger: 0.14,
-               ease: 'power4.out',
+               duration: isMobile ? 0.95 : 1.05,
+               stagger: isMobile ? 0.11 : 0.14,
+               ease: isMobile ? 'power3.out' : 'power4.out',
+               force3D: true,
                clearProps: 'transform,opacity',
                scrollTrigger: {
                   trigger: heading,
-                  start: 'top 82%',
+                  start: isMobile ? 'top 86%' : 'top 82%',
                   once: true
                }
             });
