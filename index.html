@@ -22,6 +22,7 @@
    <link rel="stylesheet" href="css/magnific-popup.css" />
    <!-- Style CSS -->
    <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
    <style>
       .port-card {
          overflow: hidden;
@@ -608,6 +609,34 @@
          letter-spacing: 0.08em;
          text-transform: uppercase;
          color: var(--tx3);
+      }
+
+      .gsap-word-wrap {
+         display: inline-block;
+         overflow: hidden;
+         vertical-align: bottom;
+         padding-bottom: 0.08em;
+         margin-bottom: -0.08em;
+      }
+
+      .gsap-word {
+         display: inline-block;
+         will-change: transform, opacity;
+      }
+
+      .gt .gsap-word {
+         background: var(--grad);
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+         background-clip: text;
+      }
+
+      .motion-card {
+         will-change: transform, opacity;
+      }
+
+      .motion-card:hover {
+         transform: none !important;
       }
 
       .brochure-pdf-pill {
@@ -1832,6 +1861,9 @@
    <script src="js/aos.js"></script>
    <script src="js/chart.umd.min.js"></script>
    <script src="js/jquery.magnific-popup.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
    <script src="js/main.js"></script>
    <script>
       const I18N = {
@@ -2093,6 +2125,8 @@
       function setLanguage(lang) {
          localStorage.setItem('nexusLang', lang);
          applyLanguage(lang);
+         document.querySelectorAll('.stitle, #cta h2').forEach(h => { delete h.dataset.gsapAnimated; });
+         initTitleWordAnimations();
          const mb = document.getElementById('mbmenu');
          if (mb && mb.classList.contains('open')) {
             mb.classList.remove('open');
@@ -2262,6 +2296,7 @@
 
                if (Array.isArray(cfg.services)) {
                   const sg = document.getElementById('servicesGrid');
+                  sg.removeAttribute('data-motion-grid');
                   const activeSv = cfg.services.filter(s => s.active !== false);
                   const defaultSrvImgs = ['img/about1.avif', 'img/off-img.jpg', 'img/banner-img.jpg', 'img/about1.jpg', 'img/hero-bg.jpg', 'img/about2.jpg'];
                   sg.innerHTML = activeSv.map((s, idx) => `
@@ -2285,6 +2320,7 @@
                   const activeClients = cfg.clients.filter(c => c.active !== false);
                   const acg = document.getElementById('aboutClientsGrid');
                   if (acg) {
+                     acg.removeAttribute('data-motion-grid');
                      acg.innerHTML = activeClients.map((c) => `
                         <div class="col">
                            <div class="client-logo-card" title="${escSite(c.name)}">
@@ -2294,6 +2330,7 @@
                      `).join('');
                   }
                }
+               if (typeof window.initMotionCards === 'function') window.initMotionCards();
             }
          } catch (_) { }
       }
@@ -2313,8 +2350,66 @@
          }
       } catch (_) { }
 
+      function initTitleWordAnimations() {
+         if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+         gsap.registerPlugin(ScrollTrigger);
+
+         document.querySelectorAll('.stitle, #cta h2').forEach(heading => {
+            if (heading.dataset.gsapAnimated === '1') return;
+            heading.dataset.gsapAnimated = '1';
+
+            const walkAndSplit = (node) => {
+               if (node.nodeType === Node.TEXT_NODE) {
+                  const text = node.textContent;
+                  if (!text || !text.trim()) return;
+                  const frag = document.createDocumentFragment();
+                  const parts = text.split(/(\s+)/);
+                  parts.forEach(part => {
+                     if (!part) return;
+                     if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                     } else {
+                        const wrap = document.createElement('span');
+                        wrap.className = 'gsap-word-wrap';
+                        const inner = document.createElement('span');
+                        inner.className = 'gsap-word';
+                        inner.textContent = part;
+                        wrap.appendChild(inner);
+                        frag.appendChild(wrap);
+                     }
+                  });
+                  node.parentNode.replaceChild(frag, node);
+               } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains('gsap-word-wrap')) {
+                  Array.from(node.childNodes).forEach(walkAndSplit);
+               }
+            };
+
+            Array.from(heading.childNodes).forEach(walkAndSplit);
+            const words = heading.querySelectorAll('.gsap-word');
+            if (!words.length) return;
+
+            gsap.from(words, {
+               yPercent: 115,
+               opacity: 0,
+               duration: 0.72,
+               stagger: 0.08,
+               ease: 'power3.out',
+               clearProps: 'transform,opacity',
+               scrollTrigger: {
+                  trigger: heading,
+                  start: 'top 88%',
+                  once: true
+               }
+            });
+         });
+
+         ScrollTrigger.refresh();
+      }
+
       applyLanguage(currentLang);
       applySiteConfig();
+      initTitleWordAnimations();
       fetch('site-config.json?v=' + Date.now(), { cache: 'no-store' })
          .then(r => r.ok ? r.json() : null)
          .then(remoteCfg => {
@@ -2324,6 +2419,8 @@
             if (!localCfg || (remoteCfg._updatedAt || 0) >= (localCfg._updatedAt || 0)) {
                try { localStorage.setItem('nexusSiteConfig', JSON.stringify(remoteCfg)); } catch (_) { }
                applySiteConfig(remoteCfg);
+               document.querySelectorAll('.stitle, #cta h2').forEach(h => { delete h.dataset.gsapAnimated; });
+               initTitleWordAnimations();
             }
          })
          .catch(() => { });
@@ -2334,6 +2431,111 @@
       document.getElementById('waFloatBtn')?.addEventListener('click', () => {
          if (typeof playClickSound === 'function') playClickSound('primary');
       });
+   </script>
+
+   <script type="module">
+      import { animate, inView, hover, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11/+esm';
+
+      window.initMotionCards = function initMotionCards() {
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+         const cardSelector = '.gc, .client-logo-card, .cp-stat-box, .cp-photo-card, .brochure-mockup, .acco .accordion-item';
+
+         // 1. Staggered entrance for card grids
+         const gridContainers = document.querySelectorAll('#servicesGrid, #aboutClientsGrid, .acco, #snap-overview .row, #snap-vision .row, #snap-commitment .row');
+         gridContainers.forEach(container => {
+            if (container.dataset.motionGrid === '1') return;
+            const cards = Array.from(container.querySelectorAll(cardSelector));
+            if (!cards.length) return;
+            container.dataset.motionGrid = '1';
+
+            cards.forEach(c => {
+               c.classList.add('motion-card');
+               c.dataset.motionInView = '1';
+               c.style.opacity = '0';
+               c.style.transform = 'translateY(22px) scale(0.97)';
+            });
+
+            inView(container, () => {
+               animate(
+                  cards,
+                  { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+                  { duration: 0.55, delay: stagger(0.06), easing: [0.22, 1, 0.36, 1] }
+               );
+            }, { amount: 0.12 });
+         });
+
+         // 2. Individual entrance for standalone cards & spring hover for all cards
+         document.querySelectorAll(cardSelector).forEach(card => {
+            card.classList.add('motion-card');
+
+            if (!card.dataset.motionInView) {
+               card.dataset.motionInView = '1';
+               card.style.opacity = '0';
+               card.style.transform = 'translateY(22px) scale(0.97)';
+               inView(card, () => {
+                  animate(
+                     card,
+                     { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+                     { duration: 0.55, easing: [0.22, 1, 0.36, 1] }
+                  );
+               }, { amount: 0.15 });
+            }
+
+            if (!card.dataset.motionHover) {
+               card.dataset.motionHover = '1';
+               hover(card, (el) => {
+                  animate(el, { y: -6, scale: 1.015 }, { type: 'spring', stiffness: 340, damping: 24 });
+                  return () => animate(el, { y: 0, scale: 1 }, { type: 'spring', stiffness: 300, damping: 26 });
+               });
+            }
+         });
+      };
+
+      window.initMotionCards();
+   </script>
+
+   <script>
+      (function initLenisSmoothScroll() {
+         if (typeof Lenis === 'undefined') return;
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+         const lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1
+         });
+         window.lenis = lenis;
+
+         if (typeof ScrollTrigger !== 'undefined') {
+            lenis.on('scroll', ScrollTrigger.update);
+         }
+
+         if (typeof gsap !== 'undefined') {
+            gsap.ticker.add((time) => {
+               lenis.raf(time * 1000);
+            });
+            gsap.ticker.lagSmoothing(0);
+         } else {
+            function raf(time) {
+               lenis.raf(time);
+               requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+         }
+
+         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+               const href = anchor.getAttribute('href');
+               if (!href || href === '#' || anchor.hasAttribute('data-bs-toggle')) return;
+               const target = document.querySelector(href);
+               if (!target) return;
+               e.preventDefault();
+               lenis.scrollTo(target, { offset: -86 });
+            });
+         });
+      })();
    </script>
 </body>
 
