@@ -11,30 +11,371 @@
    <link href="css/bootstrap.min.css" rel="stylesheet" />
    <link rel="stylesheet" href="css/all.min.css" />
    <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css" />
    <style>
-      .jasa-menu { min-width: 240px; padding: 8px; border-radius: 16px; background: rgba(24,34,24,0.97); backdrop-filter: blur(18px); border: 1px solid rgba(220,237,38,0.25); box-shadow: 0 18px 44px rgba(0,0,0,0.42); margin-top: 8px !important; }
-      .lm .jasa-menu { background: #ffffff; border-color: rgba(63,84,50,0.16); box-shadow: 0 14px 36px rgba(15,24,12,0.14); }
-      .jasa-opt { display: block; width: 100%; padding: 9px 14px; border-radius: 10px; color: var(--tx2); font-size: 0.9rem; font-weight: 600; transition: background 0.18s, color 0.18s; }
-      .jasa-opt:hover, .jasa-opt:focus, .jasa-opt.active { background: rgba(220,237,38,0.14); color: var(--pur); }
-      .lm .jasa-opt:hover, .lm .jasa-opt:focus, .lm .jasa-opt.active { background: rgba(63,84,50,0.08); color: var(--tx); }
-      @media (min-width: 992px) { .nav-jasa-dd:hover .jasa-menu { display: block; } }
-      .jasa-hero { padding-top: calc(var(--nav) + 56px); padding-bottom: 64px; position: relative; overflow: hidden; }
-      .step-num { width: 38px; height: 38px; border-radius: 12px; background: var(--grad); color: var(--on-grad); font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+      .lang-menu {
+         min-width: 205px;
+         padding: 6px;
+         border-radius: 14px;
+         background: var(--sf);
+         border: 1px solid var(--bd2);
+         box-shadow: 0 18px 46px rgba(0, 0, 0, 0.35);
+      }
+
+      .lang-opt {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         width: 100%;
+         padding: 8px 12px;
+         border: 0;
+         border-radius: 10px;
+         background: transparent;
+         color: var(--tx2);
+         font-size: 0.84rem;
+         font-weight: 500;
+         text-align: left;
+         cursor: pointer;
+         transition: background 0.18s, color 0.18s;
+      }
+
+      .lang-opt:hover {
+         background: rgba(220, 237, 38, 0.12);
+         color: var(--tx);
+      }
+
+      .lang-opt.active {
+         background: rgba(220, 237, 38, 0.18);
+         color: var(--pur);
+         font-weight: 600;
+      }
+
+      .jasa-menu {
+         min-width: 240px;
+         padding: 8px;
+         border-radius: 16px;
+         background: rgba(24, 34, 24, 0.97);
+         backdrop-filter: blur(18px);
+         border: 1px solid rgba(220, 237, 38, 0.25);
+         box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+         margin-top: 8px !important;
+      }
+
+      .lm .jasa-menu {
+         background: #ffffff;
+         border-color: rgba(63, 84, 50, 0.16);
+         box-shadow: 0 14px 36px rgba(15, 24, 12, 0.14);
+      }
+
+      .jasa-opt {
+         display: block;
+         width: 100%;
+         padding: 9px 14px;
+         border-radius: 10px;
+         color: var(--tx2);
+         font-size: 0.9rem;
+         font-weight: 600;
+         transition: background 0.18s, color 0.18s;
+      }
+
+      .jasa-opt:hover,
+      .jasa-opt:focus,
+      .jasa-opt.active {
+         background: rgba(220, 237, 38, 0.14);
+         color: var(--pur);
+      }
+
+      .lm .jasa-opt:hover,
+      .lm .jasa-opt:focus,
+      .lm .jasa-opt.active {
+         background: rgba(63, 84, 50, 0.08);
+         color: var(--tx);
+      }
+
+      @media (min-width: 992px) {
+         .nav-jasa-dd:hover .jasa-menu {
+            display: block;
+         }
+      }
+
+      .jasa-hero {
+         padding-top: calc(var(--nav) + 56px);
+         padding-bottom: 64px;
+         position: relative;
+         overflow: hidden;
+      }
+
+      .jasa-photo-card {
+         border-radius: 18px;
+         overflow: hidden;
+         padding: 10px;
+      }
+
+      .jasa-photo-card img {
+         width: 100%;
+         aspect-ratio: 16/10;
+         object-fit: cover;
+         border-radius: 12px;
+         display: block;
+         transition: transform 0.35s ease;
+      }
+
+      .jasa-photo-card:hover img {
+         transform: scale(1.03);
+      }
+
+      .step-num {
+         width: 44px;
+         height: 44px;
+         border-radius: 50%;
+         background: var(--grad);
+         color: var(--on-grad);
+         font-weight: 700;
+         font-size: 1rem;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         flex-shrink: 0;
+         position: relative;
+         z-index: 2;
+         box-shadow: 0 8px 22px rgba(34, 197, 94, 0.28), 0 0 0 5px var(--bg);
+      }
+
+      .roadmap-grid {
+         display: grid;
+         grid-template-columns: repeat(4, minmax(0, 1fr));
+         gap: 20px;
+         position: relative;
+      }
+
+      .roadmap-grid::before {
+         content: "";
+         position: absolute;
+         top: 22px;
+         left: calc(12.5% + 22px);
+         right: calc(12.5% + 22px);
+         height: 0;
+         border-top: 2.5px dashed rgba(250, 204, 21, 0.55);
+         z-index: 1;
+         pointer-events: none;
+      }
+
+      .lm .roadmap-grid::before {
+         border-top-color: rgba(21, 128, 61, 0.45);
+      }
+
+      .roadmap-step {
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         text-align: center;
+         position: relative;
+         z-index: 2;
+      }
+
+      .roadmap-node {
+         margin-bottom: 16px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+      }
+
+      .roadmap-card {
+         width: 100%;
+         height: 100%;
+         text-align: left;
+      }
+
+      @media (max-width: 991px) {
+         .roadmap-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+            padding-left: 56px;
+         }
+
+         .roadmap-grid::before {
+            top: 22px;
+            bottom: 22px;
+            left: 21px;
+            right: auto;
+            width: 0;
+            height: auto;
+            border-top: none;
+            border-left: 2.5px dashed rgba(250, 204, 21, 0.55);
+         }
+
+         .lm .roadmap-grid::before {
+            border-left-color: rgba(21, 128, 61, 0.45);
+         }
+
+         .roadmap-step {
+            flex-direction: row;
+            align-items: stretch;
+            text-align: left;
+         }
+
+         .roadmap-node {
+            position: absolute;
+            left: -56px;
+            top: 14px;
+            margin-bottom: 0;
+         }
+      }
+
+      .foot-cert-bar {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+         align-items: center;
+         gap: 14px 28px;
+         padding: 12px 18px;
+         margin-bottom: 16px;
+         border-radius: 14px;
+         background: var(--sf);
+         backdrop-filter: blur(12px);
+         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .lm .foot-cert-bar {
+         background: var(--sf);
+         border: 1px solid var(--bd);
+         box-shadow: none;
+      }
+
+      .foot-cert-item {
+         display: grid;
+         grid-template-columns: 108px minmax(0, 1fr);
+         align-items: center;
+         gap: 12px;
+      }
+
+      .foot-cert-logo {
+         background: #ffffff;
+         border-radius: 10px;
+         width: 108px;
+         height: 52px;
+         padding: 6px 10px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         flex-shrink: 0;
+         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      }
+
+      .lm .foot-cert-logo {
+         border: 1px solid var(--bd);
+         box-shadow: none;
+      }
+
+      .foot-cert-logo img {
+         max-height: 40px;
+         max-width: 100%;
+         width: auto;
+         display: block;
+         object-fit: contain;
+      }
+
+      .foot-cert-num {
+         font-size: clamp(0.76rem, 2.3vw, 0.88rem);
+         font-weight: 600;
+         color: var(--tx2);
+         line-height: 1.5;
+         letter-spacing: 0.01em;
+         text-align: left;
+         overflow-wrap: anywhere;
+      }
+
+      .gsap-word-wrap {
+         display: inline-block;
+         overflow: hidden;
+         vertical-align: bottom;
+         padding-bottom: 0.08em;
+         margin-bottom: -0.08em;
+      }
+
+      @media (max-width: 767px) {
+         .gsap-word-wrap {
+            overflow: visible;
+         }
+      }
+
+      .gsap-word {
+         display: inline-block;
+         will-change: transform, opacity;
+         backface-visibility: hidden;
+         -webkit-backface-visibility: hidden;
+      }
+
+      .gt .gsap-word {
+         background: var(--grad);
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+         background-clip: text;
+      }
+
+      .motion-card {
+         will-change: transform, opacity;
+      }
+
+      .motion-card:hover {
+         transform: none !important;
+      }
+
+      #mbmenu {
+         max-height: calc(100vh - var(--nav) - 34px);
+         overflow-y: auto;
+      }
+
+      @media (max-width: 575px) {
+         #nbar {
+            top: 10px;
+            width: calc(100% - 16px);
+            height: 60px;
+            padding: 0 10px 0 12px;
+            border-radius: 999px;
+         }
+
+         #mbmenu {
+            top: 78px;
+            left: 8px;
+            right: 8px;
+            border-radius: 22px;
+            max-height: calc(100vh - 90px);
+         }
+
+         #siteLogoImg {
+            width: 28px !important;
+            height: 28px !important;
+         }
+
+         #siteBrandNav {
+            max-width: 122px;
+            font-size: 0.88rem;
+            letter-spacing: -0.025em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: inline-block;
+         }
+      }
    </style>
 </head>
 
 <body>
+   <!-- NAVBAR -->
    <nav id="nbar">
       <div class="d-flex align-items-center justify-content-between w-100">
-         <a href="index.html" class="d-flex align-items-center gap-2 flex-shrink-0" style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx);white-space:nowrap">
-            <img id="siteLogoImg" src="img/logo.avif" alt="AdiJasaKreasi Logo" style="width:36px;height:36px;object-fit:contain;border-radius:999px;flex-shrink:0">
+         <a href="index.html" class="d-flex align-items-center gap-2 flex-shrink-0"
+            style="font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;color:var(--tx);white-space:nowrap">
+            <img id="siteLogoImg" src="img/logo.avif" alt="AdiJasaKreasi Logo"
+               style="width:36px;height:36px;object-fit:contain;border-radius:999px;flex-shrink:0">
             <span id="siteBrandNav">AdiJasaKreasi</span>
          </a>
          <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
-            <a href="index.html#about" class="nav-link">Tentang</a>
-            <a href="index.html#services" class="nav-link">Layanan</a>
+            <a href="index.html#about" class="nav-link" data-i18n="nav_about">Tentang</a>
+            <a href="index.html#services" class="nav-link" data-i18n="nav_services">Layanan</a>
             <div class="dropdown nav-jasa-dd">
-               <button type="button" class="nav-link dropdown-toggle border-0 bg-transparent" id="jasaNavBtn" data-bs-toggle="dropdown" aria-expanded="false" style="color:var(--pur)!important">Jasa</button>
+               <button type="button" class="nav-link dropdown-toggle border-0 bg-transparent" id="jasaNavBtn"
+                  data-bs-toggle="dropdown" aria-expanded="false" style="color:var(--pur)!important" data-i18n="nav_jasa">Jasa</button>
                <div class="dropdown-menu jasa-menu" aria-labelledby="jasaNavBtn">
                   <a class="dropdown-item jasa-opt active" href="jasa-amdal.html">AMDAL/UKL-UPL/DELH</a>
                   <a class="dropdown-item jasa-opt" href="jasa-slo.html">SLO</a>
@@ -45,19 +386,44 @@
                   <a class="dropdown-item jasa-opt" href="jasa-implementasi-rkl-rpl.html">Implementasi RKL-RPL</a>
                </div>
             </div>
-            <a href="index.html#about" class="nav-link">Klien</a>
-            <a href="index.html#contact" class="nav-link">Kontak</a>
+            <a href="index.html#about" class="nav-link" data-i18n="nav_portfolio">Klien</a>
+            <a href="index.html#contact" class="nav-link" data-i18n="nav_contact">Kontak</a>
          </div>
          <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button class="boc d-flex align-items-center justify-content-center" id="sndbtn" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle click sound">
+            <div class="dropdown">
+               <button class="boc d-flex align-items-center gap-2 px-2 px-sm-3" id="langBtn" type="button"
+                  data-bs-toggle="dropdown" aria-expanded="false"
+                  style="height:40px;min-height:40px;border-radius:999px;font-size:.82rem;font-weight:600"
+                  aria-label="Select language" title="Translate Language">
+                  <i class="fa-solid fa-globe" style="color:var(--pur)"></i>
+                  <span id="langCode">ID</span>
+                  <i class="fa-solid fa-chevron-down fa-xs" style="opacity:.7"></i>
+               </button>
+               <div class="dropdown-menu dropdown-menu-end lang-menu" aria-labelledby="langBtn">
+                  <button type="button" class="lang-opt" data-lang="en" onclick="setLanguage('en')">
+                     <span>English</span><span style="font-size:.72rem;opacity:.7">EN</span>
+                  </button>
+                  <button type="button" class="lang-opt active" data-lang="id" onclick="setLanguage('id')">
+                     <span>Bahasa Indonesia</span><span style="font-size:.72rem;opacity:.7">ID</span>
+                  </button>
+                  <button type="button" class="lang-opt" data-lang="zh" onclick="setLanguage('zh')">
+                     <span>&#20013;&#25991; (Mandarin)</span><span style="font-size:.72rem;opacity:.7">ZH</span>
+                  </button>
+               </div>
+            </div>
+            <button class="boc d-flex align-items-center justify-content-center" id="sndbtn"
+               style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px"
+               aria-label="Toggle click sound" title="Toggle click sound">
                <i class="fa-solid fa-volume-high" id="sndOnI"></i>
                <i class="fa-solid fa-volume-xmark" id="sndOffI" style="display:none"></i>
             </button>
-            <button class="boc d-flex align-items-center justify-content-center" id="thbtn" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle theme">
+            <button class="boc d-flex align-items-center justify-content-center" id="thbtn"
+               style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle theme">
                <i class="fa-solid fa-sun" id="suni" style="display:none"></i>
                <i class="fa-solid fa-moon" id="mooni"></i>
             </button>
-            <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog" style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
+            <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog"
+               style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
                <i class="fa-solid fa-bars" id="barIcon"></i>
                <i class="fa-solid fa-xmark" id="xIcon" style="display:none"></i>
             </button>
@@ -65,12 +431,14 @@
       </div>
    </nav>
 
+   <!-- MOBILE MENU -->
    <div id="mbmenu">
-      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Tentang</a>
-      <a href="index.html#services" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Layanan</a>
+      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important" data-i18n="nav_about">Tentang</a>
+      <a href="index.html#services" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important" data-i18n="nav_services">Layanan</a>
       <div class="border-bottom" style="border-color:var(--bd)!important">
-         <div role="button" tabindex="0" class="nav-link w-100 d-flex align-items-center justify-content-between py-3" style="cursor:pointer" data-bs-toggle="collapse" data-bs-target="#mbJasaSub" aria-expanded="true">
-            <span>Jasa</span><i class="fa-solid fa-chevron-down fa-xs"></i>
+         <div role="button" tabindex="0" class="nav-link w-100 d-flex align-items-center justify-content-between py-3"
+            style="cursor:pointer" data-bs-toggle="collapse" data-bs-target="#mbJasaSub" aria-expanded="true">
+            <span data-i18n="nav_jasa">Jasa</span><i class="fa-solid fa-chevron-down fa-xs"></i>
          </div>
          <div class="collapse show ps-3 pb-2" id="mbJasaSub">
             <a href="jasa-amdal.html" class="d-block py-2 fw-bold" style="font-size:.9rem;color:var(--pur)">AMDAL/UKL-UPL/DELH</a>
@@ -82,78 +450,129 @@
             <a href="jasa-implementasi-rkl-rpl.html" class="d-block py-2" style="font-size:.9rem;color:var(--tx2)">Implementasi RKL-RPL</a>
          </div>
       </div>
-      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important">Klien</a>
-      <a href="index.html#contact" class="nav-link d-block py-3">Kontak</a>
+      <a href="index.html#about" class="nav-link d-block py-3 border-bottom" style="border-color:var(--bd)!important" data-i18n="nav_portfolio">Klien</a>
+      <a href="index.html#contact" class="nav-link d-block py-3" data-i18n="nav_contact">Kontak</a>
+      <div class="d-flex gap-2 mt-2">
+         <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="en" onclick="setLanguage('en')"
+            style="font-size:.78rem">EN</button>
+         <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="id" onclick="setLanguage('id')"
+            style="font-size:.78rem">ID</button>
+         <button type="button" class="boc flex-fill py-1 btn lang-mb-btn" data-lang="zh" onclick="setLanguage('zh')"
+            style="font-size:.78rem">中文</button>
+      </div>
    </div>
 
    <section class="jasa-hero">
       <div class="aur aur-a" style="top:-120px;left:-140px"></div>
       <div class="container position-relative" style="z-index:1">
          <div class="mb-3" style="font-size:.86rem;color:var(--tx3)">
-            <a href="index.html" class="text-decoration-none" style="color:var(--tx2)">Beranda</a>
+            <a href="index.html" class="text-decoration-none" style="color:var(--tx2)" data-i18n="home">Beranda</a>
             <span class="mx-2">/</span>
-            <span>Jasa</span>
+            <span data-i18n="nav_jasa">Jasa</span>
             <span class="mx-2">/</span>
             <span style="color:var(--pur);font-weight:600">AMDAL/UKL-UPL/DELH</span>
          </div>
          <div class="row g-4 align-items-center">
             <div class="col-lg-8">
-               <span class="slbl">Dokumen &amp; Kajian Lingkungan</span>
-               <h1 class="h1 mb-3">Jasa Penyusunan <span class="gt">AMDAL / UKL-UPL / DELH</span></h1>
-               <p style="font-size:1.05rem;color:var(--tx2);line-height:1.72;max-width:680px;margin-bottom:28px">
+               <span class="slbl" data-i18n="badge">Dokumen &amp; Kajian Lingkungan</span>
+               <h1 class="h1 mb-3"><span data-i18n="h1_pre">Jasa Penyusunan </span> <span class="gt" data-i18n="h1_gt">AMDAL / UKL-UPL / DELH</span></h1>
+               <p style="font-size:1.05rem;color:var(--tx2);line-height:1.72;max-width:680px;margin-bottom:28px"><span data-i18n="hero_desc">
                   Pendampingan lengkap penyusunan dokumen Analisis Mengenai Dampak Lingkungan (AMDAL), Upaya Pengelolaan &amp; Pemantauan Lingkungan (UKL-UPL), serta Dokumen Evaluasi Lingkungan Hidup (DELH) untuk pemenuhan Persetujuan Lingkungan sesuai regulasi terbaru.
-               </p>
+               </span></p>
                <div class="d-flex flex-wrap gap-3">
-                  <a href="index.html#contact" class="bgrd btn px-4 py-3"><i class="fa-solid fa-comments me-2"></i>Konsultasi Sekarang</a>
-                  <a href="#ruang-lingkup" class="boc btn px-4 py-3"><i class="fa-solid fa-list-check me-2"></i>Lihat Ruang Lingkup</a>
+                  <a href="index.html#contact" class="bgrd btn px-4 py-3"><i class="fa-solid fa-comments me-2"></i><span data-i18n="consult_now">Konsultasi Sekarang</span></a>
+                  <a href="#ruang-lingkup" class="boc btn px-4 py-3"><i class="fa-solid fa-list-check me-2"></i><span data-i18n="view_scope">Lihat Ruang Lingkup</span></a>
                </div>
             </div>
             <div class="col-lg-4">
                <div class="gc p-4">
                   <div class="ftico"><i class="fa-solid fa-leaf"></i></div>
-                  <h2 class="fs-5 fw-bold mb-2">Kesesuaian Regulasi</h2>
-                  <p style="font-size:.9rem;color:var(--tx2);margin-bottom:14px">Disusun oleh tenaga ahli bersertifikat sesuai PP No. 22 Tahun 2021 dan terintegrasi sistem OSS-RBA / Amdalnet.</p>
-                  <span class="ftag mt-0">Persetujuan Lingkungan</span>
+                  <h2 class="fs-5 fw-bold mb-2"><span data-i18n="side_t">Kesesuaian Regulasi</span></h2>
+                  <p style="font-size:.9rem;color:var(--tx2);margin-bottom:14px"><span data-i18n="side_d">Disusun oleh tenaga ahli bersertifikat sesuai PP No. 22 Tahun 2021 dan terintegrasi sistem OSS-RBA / Amdalnet.</span></p>
+                  <span class="ftag mt-0"><span data-i18n="side_tag">Persetujuan Lingkungan</span></span>
                </div>
             </div>
          </div>
       </div>
    </section>
 
-   <section id="ruang-lingkup" class="sp" style="background:var(--bg2);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)">
+   <!-- DOKUMENTASI FOTO LAYANAN (2 FOTO) -->
+   <section class="py-4">
       <div class="container">
-         <div class="text-center mb-5 rv">
-            <span class="slbl">Ruang Lingkup</span>
-            <h2 class="stitle">Cakupan Layanan <span class="gt">AMDAL / UKL-UPL / DELH</span></h2>
+         <!-- Ganti src foto 1 dan foto 2 di bawah sesuai dokumentasi layanan Anda -->
+         <div class="row g-3">
+            <div class="col-md-6">
+               <div class="gc jasa-photo-card h-100">
+                  <img src="img/about1.avif" alt="Dokumentasi Layanan 1" loading="lazy">
+               </div>
+            </div>
+            <div class="col-md-6">
+               <div class="gc jasa-photo-card h-100">
+                  <img src="img/hero-bg.jpg" alt="Dokumentasi Layanan 2" loading="lazy">
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <section id="ruang-lingkup" class="sp">
+      <div class="container">
+         <div class="text-center mb-5">
+            <span class="slbl" data-i18n="scope_lbl">Ruang Lingkup</span>
+            <h2 class="stitle"><span data-i18n="scope_h_pre">Cakupan Layanan </span> <span class="gt" data-i18n="scope_h_gt">AMDAL / UKL-UPL / DELH</span></h2>
          </div>
          <div class="row g-3">
-            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3 class="fs-5 fw-semibold mb-2">Penapisan &amp; Uji Kelayakan</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Identifikasi jenis dokumen wajib (AMDAL, UKL-UPL, atau SPPL) berdasarkan KBLI dan skala besaran rencana usaha/kegiatan.</p></div></div>
-            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-vial"></i></div><h3 class="fs-5 fw-semibold mb-2">Survei &amp; Pengujian Lab</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Pengambilan sampel rona lingkungan awal (udara, air, kebisingan, sosial-ekonomi) bekerja sama dengan laboratorium terakreditasi KAN.</p></div></div>
-            <div class="col-md-4 rv"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-file-contract"></i></div><h3 class="fs-5 fw-semibold mb-2">Penyusunan &amp; Sidang Teknis</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Penyusunan dokumen KA-ANDAL, ANDAL, RKL-RPL, UKL-UPL, hingga DELH/DPLH beserta pendampingan sidang komisi/tim uji kelayakan.</p></div></div>
+            <div class="col-md-4"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3 class="fs-5 fw-semibold mb-2"><span data-i18n="s3_t"><span data-i18n="s2_t"><span data-i18n="s1_t">Penapisan &amp; Uji Kelayakan</span></span></span></h3><p style="font-size:.88rem;color:var(--tx2);margin:0"><span data-i18n="s3_d"><span data-i18n="s2_d"><span data-i18n="s1_d">Identifikasi jenis dokumen wajib (AMDAL, UKL-UPL, atau SPPL) berdasarkan KBLI dan skala besaran rencana usaha/kegiatan.</span></span></span></p></div></div>
+            <div class="col-md-4"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-vial"></i></div><h3 class="fs-5 fw-semibold mb-2">Survei &amp; Pengujian Lab</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Pengambilan sampel rona lingkungan awal (udara, air, kebisingan, sosial-ekonomi) bekerja sama dengan laboratorium terakreditasi KAN.</p></div></div>
+            <div class="col-md-4"><div class="gc p-4 h-100"><div class="ftico"><i class="fa-solid fa-file-contract"></i></div><h3 class="fs-5 fw-semibold mb-2">Penyusunan &amp; Sidang Teknis</h3><p style="font-size:.88rem;color:var(--tx2);margin:0">Penyusunan dokumen KA-ANDAL, ANDAL, RKL-RPL, UKL-UPL, hingga DELH/DPLH beserta pendampingan sidang komisi/tim uji kelayakan.</p></div></div>
          </div>
       </div>
    </section>
 
    <section class="sp">
       <div class="container">
-         <div class="text-center mb-5 rv">
-            <span class="slbl">Alur Kerja</span>
-            <h2 class="stitle">Tahapan <span class="gt">Pendampingan</span></h2>
+         <div class="text-center mb-5">
+            <span class="slbl" data-i18n="workflow_lbl">Alur Kerja</span>
+            <h2 class="stitle"><span data-i18n="roadmap_pre">Tahapan</span> <span class="gt" data-i18n="roadmap_gt">Pendampingan</span></h2>
          </div>
-         <div class="row g-3">
-            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">1</div><h3 class="fs-6 fw-bold mb-2">Konsultasi &amp; Data Awal</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Review dokumen legalitas, PKKPR, serta profil teknis kegiatan perusahaan.</p></div></div>
-            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">2</div><h3 class="fs-6 fw-bold mb-2">Survei Lapangan</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Observasi tapak proyek, konsultasi publik, dan pengambilan sampel laboratorium.</p></div></div>
-            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">3</div><h3 class="fs-6 fw-bold mb-2">Penyusunan &amp; Submit</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Finalisasi dokumen kajian dan pengajuan melalui sistem Amdalnet / dinas terkait.</p></div></div>
-            <div class="col-md-3 rv"><div class="gc p-4 h-100"><div class="step-num mb-3">4</div><h3 class="fs-6 fw-bold mb-2">Sidang &amp; Terbit SKKL/PKPLH</h3><p style="font-size:.86rem;color:var(--tx2);margin:0">Pendampingan perbaikan hingga terbit Persetujuan Lingkungan resmi.</p></div></div>
+         <div class="roadmap-grid">
+            <div class="roadmap-step">
+               <div class="roadmap-node"><div class="step-num">1</div></div>
+               <div class="gc p-4 roadmap-card">
+                  <h3 class="fs-6 fw-bold mb-2"><span data-i18n="st4_t"><span data-i18n="st3_t"><span data-i18n="st2_t"><span data-i18n="st1_t">Konsultasi &amp; Data Awal</span></span></span></span></h3>
+                  <p style="font-size:.86rem;color:var(--tx2);margin:0"><span data-i18n="st4_d"><span data-i18n="st3_d"><span data-i18n="st2_d"><span data-i18n="st1_d">Review dokumen legalitas, PKKPR, serta profil teknis kegiatan perusahaan.</span></span></span></span></p>
+               </div>
+            </div>
+            <div class="roadmap-step">
+               <div class="roadmap-node"><div class="step-num">2</div></div>
+               <div class="gc p-4 roadmap-card">
+                  <h3 class="fs-6 fw-bold mb-2">Survei Lapangan</h3>
+                  <p style="font-size:.86rem;color:var(--tx2);margin:0">Observasi tapak proyek, konsultasi publik, dan pengambilan sampel laboratorium.</p>
+               </div>
+            </div>
+            <div class="roadmap-step">
+               <div class="roadmap-node"><div class="step-num">3</div></div>
+               <div class="gc p-4 roadmap-card">
+                  <h3 class="fs-6 fw-bold mb-2">Penyusunan &amp; Submit</h3>
+                  <p style="font-size:.86rem;color:var(--tx2);margin:0">Finalisasi dokumen kajian dan pengajuan melalui sistem Amdalnet / dinas terkait.</p>
+               </div>
+            </div>
+            <div class="roadmap-step">
+               <div class="roadmap-node"><div class="step-num">4</div></div>
+               <div class="gc p-4 roadmap-card">
+                  <h3 class="fs-6 fw-bold mb-2">Sidang &amp; Terbit SKKL/PKPLH</h3>
+                  <p style="font-size:.86rem;color:var(--tx2);margin:0">Pendampingan perbaikan hingga terbit Persetujuan Lingkungan resmi.</p>
+               </div>
+            </div>
          </div>
       </div>
    </section>
 
-   <section class="sp" style="background:var(--bg2);border-top:1px solid var(--bd)">
+   <section class="sp">
       <div class="container">
          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
-            <h2 class="fs-4 fw-bold mb-0">Layanan Jasa Lainnya</h2>
-            <a href="index.html#contact" class="bgrd btn px-4 py-2">Hubungi Tim Kami</a>
+            <h2 class="fs-4 fw-bold mb-0" data-i18n="other_jasa">Layanan Jasa Lainnya</h2>
+            <a href="index.html#contact" class="bgrd btn px-4 py-2" data-i18n="contact_team">Hubungi Tim Kami</a>
          </div>
          <div class="row g-3">
             <div class="col-6 col-md-4 col-lg-2"><a href="jasa-slo.html" class="gc p-3 d-block text-center h-100 fw-semibold" style="font-size:.9rem">SLO</a></div>
@@ -166,20 +585,96 @@
       </div>
    </section>
 
+   <!-- FOOTER -->
    <footer id="foot">
       <div class="container">
-         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
-            <p style="font-size:.82rem;color:var(--tx3);margin:0">&copy; 2026 <span id="siteBrandFoot">AdiJasaKreasi</span>. All rights reserved.</p>
-            <a href="index.html" style="font-size:.82rem;color:var(--pur);font-weight:600">Kembali ke Beranda</a>
+         <div class="row g-4 mb-4">
+            <div class="col-lg-4">
+               <a class="d-flex align-items-center gap-2 mb-3" href="index.html#hero"
+                  style="font-size:1.15rem;font-weight:700;color:var(--tx)">
+                  <img id="siteLogoFoot" src="img/logo.avif" alt="AdiJasaKreasi"
+                     style="width:34px;height:34px;object-fit:contain;border-radius:999px">
+                  <span id="siteBrandFoot">AdiJasaKreasi</span>
+               </a>
+               <p style="font-size:.875rem;color:var(--tx3);line-height:1.65;max-width:300px">
+                  <span data-i18n="foot_desc">Konsultan lingkungan hidup dan perizinan teknis berizin resmi untuk mendukung kepatuhan dan keberlanjutan bisnis Anda.</span>
+               </p>
+               <form class="d-flex flex-wrap gap-2 mt-3" onsubmit="subscribeNewsletter(event)">
+                  <input class="nli" id="nlEmail" type="email" placeholder="email@perusahaan.co.id"
+                     style="min-width:0;flex:1 1 160px;max-width:230px" required>
+                  <button type="submit" class="bgrd btn px-3 py-2" style="font-size:.85rem;white-space:nowrap">
+                     <span data-i18n="foot_sub_btn">Langganan</span></button>
+               </form>
+               <div id="nlMsg" style="font-size:.76rem;color:#0b3b1e;font-weight:600;margin-top:6px;display:none">
+                  <span data-i18n="foot_sub_ok">Terima kasih! Anda terdaftar untuk info regulasi terbaru.</span>
+               </div>
+            </div>
+            <div class="col-6 col-md-2 fcol">
+               <h5 data-i18n="foot_c1">Perusahaan</h5>
+               <a href="index.html#hero" data-i18n="foot_about">Profil Kami</a>
+               <a href="index.html#about" data-i18n="foot_cases">Klien Kami</a>
+               <a href="index.html#contact" data-i18n="nav_contact">Kontak</a>
+            </div>
+            <div class="col-6 col-md-3 fcol">
+               <h5 data-i18n="nav_jasa">Jasa</h5>
+               <a href="jasa-amdal.html" data-i18n="foot_s1">AMDAL / UKL-UPL / DELH</a>
+               <a href="jasa-slo.html" data-i18n="foot_s2">SLO &amp; IO Listrik</a>
+               <a href="jasa-pertek-bmal.html" data-i18n="foot_s3">PERTEK BMAL / IPAL</a>
+               <a href="jasa-rintek.html" data-i18n="foot_s4">RINTEK &amp; SIPA</a>
+            </div>
+            <div class="col-6 col-md-3 fcol">
+               <h5 data-i18n="foot_c3">Informasi</h5>
+               <a href="jasa-implementasi-rkl-rpl.html" data-i18n="foot_r1">Implementasi RKL-RPL</a>
+               <a href="index.html#faq">FAQ</a>
+               <a href="index.html#contact" data-i18n="foot_r4">Konsultasi Gratis</a>
+            </div>
+         </div>
+         <!-- BNSP & KEMENTERIAN LHK -->
+         <div class="foot-cert-bar">
+            <div class="foot-cert-item">
+               <div class="foot-cert-logo">
+                  <img src="img/logo-bnsp.avif" alt="BNSP - Badan Nasional Sertifikasi Profesi">
+               </div>
+               <div class="foot-cert-num">
+                  <div id="siteBnsp1">37000 1321.01 00026295 2025</div>
+                  <div id="siteBnsp2">74321 2133 0 0005913 2025</div>
+               </div>
+            </div>
+            <div class="foot-cert-item">
+               <div class="foot-cert-logo">
+                  <img src="img/logo-kementrian-LH.avif" alt="Kementerian Lingkungan Hidup dan Kehutanan">
+               </div>
+               <div class="foot-cert-num">
+                  <div id="siteKlhkNum">ST.13.466/T/NA/Pusdiklat SDM LHK -X/2024</div>
+               </div>
+            </div>
+         </div>
+
+         <div class="row align-items-center g-2 pt-3" style="border-top:1px solid var(--bd)">
+            <div class="col-md-4 d-none d-md-block"></div>
+            <div class="col-md-4 text-center">
+               <p id="siteCopyright" style="font-size:.8rem;color:var(--tx3);margin:0">&copy; 2026 AdiJasaKreasi. All rights reserved.</p>
+            </div>
+            <div class="col-md-4 d-flex justify-content-center justify-content-md-end gap-2">
+               <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
+               <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+               <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+               <a href="#" class="sico" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
          </div>
       </div>
    </footer>
 
-   <a href="https://wa.me/14158904321?text=Halo%20AdiJasaKreasi%2C%20saya%20ingin%20konsultasi%20jasa%20AMDAL%2FUKL-UPL%2FDELH." target="_blank" rel="noopener noreferrer" class="wa-float-btn" id="waFloatBtn" aria-label="Chat via WhatsApp">
-      <i class="fa-brands fa-whatsapp"></i><span class="wa-label">WhatsApp</span>
+   <a id="waFloatBtn" class="wa-float-btn"
+      href="https://wa.me/14158904321?text=Halo%20AdiJasaKreasi%2C%20saya%20ingin%20konsultasi%20jasa%20AMDAL%2FUKL-UPL%2FDELH." target="_blank"
+      rel="noopener noreferrer" aria-label="Chat WhatsApp AdiJasaKreasi" title="Chat WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
    </a>
 
    <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
    <script>
       let isDark = true;
       document.getElementById('thbtn')?.addEventListener('click', () => {
@@ -188,7 +683,37 @@
          document.getElementById('suni').style.display = isDark ? 'none' : 'inline';
          document.getElementById('mooni').style.display = isDark ? 'inline' : 'none';
       });
+
+      let soundEnabled = true;
+      let uiAudioCtx = null;
+      function playClickSound() {
+         if (!soundEnabled) return;
+         try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!uiAudioCtx) uiAudioCtx = new Ctx();
+            if (uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+            const o = uiAudioCtx.createOscillator();
+            const g = uiAudioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(520, uiAudioCtx.currentTime);
+            g.gain.setValueAtTime(0.04, uiAudioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, uiAudioCtx.currentTime + 0.06);
+            o.connect(g);
+            g.connect(uiAudioCtx.destination);
+            o.start();
+            o.stop(uiAudioCtx.currentTime + 0.07);
+         } catch (_) {}
+      }
+      document.getElementById('sndbtn')?.addEventListener('click', () => {
+         soundEnabled = !soundEnabled;
+         document.getElementById('sndOnI').style.display = soundEnabled ? 'inline' : 'none';
+         document.getElementById('sndOffI').style.display = soundEnabled ? 'none' : 'inline';
+         if (soundEnabled) playClickSound();
+      });
+
       window.addEventListener('scroll', () => document.getElementById('nbar')?.classList.toggle('scr', scrollY > 40));
+
       let mbOpen = false;
       document.getElementById('mbtog')?.addEventListener('click', () => {
          mbOpen = !mbOpen;
@@ -196,18 +721,275 @@
          document.getElementById('barIcon').style.display = mbOpen ? 'none' : 'inline';
          document.getElementById('xIcon').style.display = mbOpen ? 'inline' : 'none';
       });
-      const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.1 });
-      document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
-      try {
-         const cfg = JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null');
-         if (cfg) {
-            if (cfg.brand) {
-               document.getElementById('siteBrandNav').textContent = cfg.brand;
-               document.getElementById('siteBrandFoot').textContent = cfg.brand;
-            }
-            if (cfg.logo) document.getElementById('siteLogoImg').src = cfg.logo;
+
+      function subscribeNewsletter(e) {
+         e.preventDefault();
+         const inp = document.getElementById('nlEmail');
+         const msg = document.getElementById('nlMsg');
+         if (inp && msg && inp.value.trim()) {
+            msg.style.display = 'block';
+            inp.value = '';
          }
-      } catch (_) {}
+      }
+
+      function applySiteConfig(cfgOverride) {
+         try {
+            const cfg = cfgOverride || JSON.parse(localStorage.getItem('nexusSiteConfig') || 'null');
+            if (!cfg) return;
+            if (cfg.brand) {
+               const nb = document.getElementById('siteBrandNav');
+               const fb = document.getElementById('siteBrandFoot');
+               if (nb) nb.textContent = cfg.brand;
+               if (fb) fb.textContent = cfg.brand;
+            }
+            if (cfg.logo) {
+               const sl = document.getElementById('siteLogoImg');
+               const fl = document.getElementById('siteLogoFoot');
+               if (sl) sl.src = cfg.logo;
+               if (fl) fl.src = cfg.logo;
+            }
+            const b1 = document.getElementById('siteBnsp1');
+            const b2 = document.getElementById('siteBnsp2');
+            const kl = document.getElementById('siteKlhkNum');
+            const cr = document.getElementById('siteCopyright');
+            if (cfg.bnsp1 && b1) b1.textContent = cfg.bnsp1;
+            if (cfg.bnsp2 && b2) b2.textContent = cfg.bnsp2;
+            if (cfg.klhkNum && kl) kl.textContent = cfg.klhkNum;
+            if (cfg.copyright && cr) cr.textContent = cfg.copyright;
+            const waEl = document.getElementById('waFloatBtn');
+            const rawWa = cfg.whatsapp || cfg.phone;
+            if (waEl && rawWa) {
+               let digits = String(rawWa).replace(/\D+/g, '');
+               if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+               if (digits) {
+                  waEl.href = `https://wa.me/${digits}?text=${encodeURIComponent('Halo ' + (cfg.brand || 'AdiJasaKreasi') + ', saya ingin konsultasi.')}`;
+               }
+            }
+         } catch (_) {}
+      }
+
+      applySiteConfig();
+      fetch('site-config.json?v=' + Date.now(), { cache: 'no-store' })
+         .then(r => r.ok ? r.json() : null)
+         .then(remoteCfg => {
+            if (!remoteCfg || typeof remoteCfg !== 'object') return;
+            applySiteConfig(remoteCfg);
+         })
+         .catch(() => {});
+
+      const PAGE_I18N = {"en": {"nav_about": "About", "nav_services": "Services", "nav_jasa": "Permits & Jasa", "nav_portfolio": "Clients", "nav_contact": "Contact", "home": "Home", "consult_now": "Consult Now", "view_scope": "View Scope", "scope_lbl": "Service Scope", "workflow_lbl": "Workflow", "roadmap_pre": "Assistance", "roadmap_gt": "Roadmap", "other_jasa": "Other Permit Services", "contact_team": "Contact Our Team", "back_home": "Back to Home", "foot_desc": "Certified environmental and technical permitting consultant supporting your regulatory compliance and sustainable operations.", "foot_sub_btn": "Subscribe", "foot_sub_ok": "Thank you! You are subscribed to regulatory updates.", "foot_c1": "Company", "foot_about": "Our Profile", "foot_cases": "Our Clients", "foot_s1": "AMDAL / UKL-UPL / DELH", "foot_s2": "SLO & Electricity IO", "foot_s3": "PERTEK BMAL / IPAL", "foot_s4": "RINTEK & SIPA", "foot_c3": "Information", "foot_r1": "RKL-RPL Implementation", "foot_r4": "Free Consultation", "badge": "Environmental Studies & Documents", "h1_pre": "Consulting Services for", "h1_gt": "AMDAL / UKL-UPL / DELH", "hero_desc": "Comprehensive assistance in preparing Environmental Impact Assessments (AMDAL), Environmental Management & Monitoring Efforts (UKL-UPL), and Environmental Evaluation Documents (DELH) to obtain official Environmental Approval.", "side_t": "Regulatory Compliance", "side_d": "Prepared by certified experts in accordance with Government Regulation No. 22/2021 and integrated with OSS-RBA / Amdalnet.", "side_tag": "Environmental Approval", "scope_h_pre": "Service Scope of", "scope_h_gt": "AMDAL / UKL-UPL / DELH", "s1_t": "Screening & Feasibility Review", "s1_d": "Identification of required documents (AMDAL, UKL-UPL, or SPPL) based on KBLI code and business activity scale.", "s2_t": "Field Survey & Lab Testing", "s2_d": "Baseline environmental sampling (air, water, noise, socio-economic) in collaboration with KAN-accredited laboratories.", "s3_t": "Drafting & Technical Hearings", "s3_d": "Preparation of KA-ANDAL, ANDAL, RKL-RPL, UKL-UPL, and DELH/DPLH documents plus assistance during technical review hearings.", "st1_t": "Consultation & Initial Data", "st1_d": "Review of legal documents, spatial conformity (PKKPR), and technical activity profile.", "st2_t": "Field Survey", "st2_d": "Project site observation, public consultation, and laboratory baseline sampling.", "st3_t": "Drafting & Submission", "st3_d": "Finalizing assessment documents and submitting via Amdalnet / relevant environmental agency.", "st4_t": "Hearing & SKKL/PKPLH Issuance", "st4_d": "Revision assistance until official Environmental Approval is issued.", "htmlLang": "en", "code": "EN"}, "id": {"nav_about": "Tentang", "nav_services": "Layanan", "nav_jasa": "Jasa", "nav_portfolio": "Klien", "nav_contact": "Kontak", "home": "Beranda", "consult_now": "Konsultasi Sekarang", "view_scope": "Lihat Ruang Lingkup", "scope_lbl": "Ruang Lingkup", "workflow_lbl": "Alur Kerja", "roadmap_pre": "Tahapan", "roadmap_gt": "Pendampingan", "other_jasa": "Layanan Jasa Lainnya", "contact_team": "Hubungi Tim Kami", "back_home": "Kembali ke Beranda", "foot_desc": "Konsultan lingkungan hidup dan perizinan teknis berizin resmi untuk mendukung kepatuhan dan keberlanjutan bisnis Anda.", "foot_sub_btn": "Langganan", "foot_sub_ok": "Terima kasih! Anda terdaftar untuk info regulasi terbaru.", "foot_c1": "Perusahaan", "foot_about": "Profil Kami", "foot_cases": "Klien Kami", "foot_s1": "AMDAL / UKL-UPL / DELH", "foot_s2": "SLO & IO Listrik", "foot_s3": "PERTEK BMAL / IPAL", "foot_s4": "RINTEK & SIPA", "foot_c3": "Informasi", "foot_r1": "Implementasi RKL-RPL", "foot_r4": "Konsultasi Gratis", "badge": "Dokumen &amp; Kajian Lingkungan", "h1_pre": "Jasa Penyusunan", "h1_gt": "AMDAL / UKL-UPL / DELH", "hero_desc": "Pendampingan lengkap penyusunan dokumen Analisis Mengenai Dampak Lingkungan (AMDAL), Upaya Pengelolaan &amp; Pemantauan Lingkungan (UKL-UPL), serta Dokumen Evaluasi Lingkungan Hidup (DELH) untuk pemenuhan Persetujuan Lingkungan sesuai regulasi terbaru.", "side_t": "Kesesuaian Regulasi", "side_d": "Disusun oleh tenaga ahli bersertifikat sesuai PP No. 22 Tahun 2021 dan terintegrasi sistem OSS-RBA / Amdalnet.", "side_tag": "Persetujuan Lingkungan", "scope_h_pre": "Cakupan Layanan", "scope_h_gt": "AMDAL / UKL-UPL / DELH", "s1_t": "Penapisan &amp; Uji Kelayakan", "s1_d": "Identifikasi jenis dokumen wajib (AMDAL, UKL-UPL, atau SPPL) berdasarkan KBLI dan skala besaran rencana usaha/kegiatan.", "s2_t": "Survei &amp; Pengujian Lab", "s2_d": "Pengambilan sampel rona lingkungan awal (udara, air, kebisingan, sosial-ekonomi) bekerja sama dengan laboratorium terakreditasi KAN.", "s3_t": "Penyusunan &amp; Sidang Teknis", "s3_d": "Penyusunan dokumen KA-ANDAL, ANDAL, RKL-RPL, UKL-UPL, hingga DELH/DPLH beserta pendampingan sidang komisi/tim uji kelayakan.", "st1_t": "Konsultasi &amp; Data Awal", "st1_d": "Review dokumen legalitas, PKKPR, serta profil teknis kegiatan perusahaan.", "st2_t": "Survei Lapangan", "st2_d": "Observasi tapak proyek, konsultasi publik, dan pengambilan sampel laboratorium.", "st3_t": "Penyusunan &amp; Submit", "st3_d": "Finalisasi dokumen kajian dan pengajuan melalui sistem Amdalnet / dinas terkait.", "st4_t": "Sidang &amp; Terbit SKKL/PKPLH", "st4_d": "Pendampingan perbaikan hingga terbit Persetujuan Lingkungan resmi.", "htmlLang": "id", "code": "ID"}, "zh": {"nav_about": "关于我们", "nav_services": "核心服务", "nav_jasa": "专项服务", "nav_portfolio": "合作伙伴", "nav_contact": "联系我们", "home": "首页", "consult_now": "立即咨询", "view_scope": "查看服务范围", "scope_lbl": "服务范围", "workflow_lbl": "服务流程", "roadmap_pre": "服务", "roadmap_gt": "办理路线图", "other_jasa": "其他专项许可服务", "contact_team": "联系我们的团队", "back_home": "返回首页", "foot_desc": "持证环境影响评估与技术许可咨询机构，助力您的企业合规运营与可持续发展。", "foot_sub_btn": "订阅", "foot_sub_ok": "感谢订阅！您将收到最新环保法规资讯。", "foot_c1": "关于我们", "foot_about": "公司简介", "foot_cases": "客户伙伴", "foot_s1": "AMDAL / UKL-UPL / DELH", "foot_s2": "SLO 与电力 IO 许可", "foot_s3": "PERTEK BMAL / IPAL", "foot_s4": "RINTEK 与 SIPA 许可", "foot_c3": "相关资讯", "foot_r1": "RKL-RPL 监测申报", "foot_r4": "免费咨询", "badge": "环境评估与许可文件", "h1_pre": "专业代办", "h1_gt": "AMDAL / UKL-UPL / DELH", "hero_desc": "全程协助编制环境影响评价 (AMDAL)、环境管理与监测措施 (UKL-UPL) 及环境评估报告 (DELH)，助力企业顺利取得官方环境许可批文。", "side_t": "严格符合法规", "side_d": "由持证专家依据第 22/2021 号政府条例编制，并与 OSS-RBA / Amdalnet 系统无缝对接。", "side_tag": "环境许可审批", "scope_h_pre": "服务范围：", "scope_h_gt": "AMDAL / UKL-UPL / DELH", "s1_t": "合规筛查与可行性评估", "s1_d": "依据 KBLI 行业代码及项目规模，准确界定所需编制的文件类型（AMDAL、UKL-UPL 或 SPPL）。", "s2_t": "现场勘察与实验室检测", "s2_d": "联合 KAN 认证实验室开展空气、水质、噪声及社会经济现状等环境基线采样检测。", "s3_t": "报告编制与技术答辩", "s3_d": "编制 KA-ANDAL、ANDAL、RKL-RPL、UKL-UPL 及 DELH/DPLH 报告，并全程陪同专家技术评审会议。", "st1_t": "初步咨询与资料核查", "st1_d": "审核企业合法性文件、空间规划许可 (PKKPR) 及项目技术概况。", "st2_t": "现场勘察与采样", "st2_d": "开展项目现场踏勘、公众咨询及实验室环境现状采样。", "st3_t": "报告定稿与系统申报", "st3_d": "完成环评报告定稿并通过 Amdalnet 或相关环保部门系统提交申报。", "st4_t": "评审答辩与下发批文", "st4_d": "协助修改完善报告，直至正式下发环境许可批文 (SKKL/PKPLH)。", "htmlLang": "zh-CN", "code": "ZH"}};
+      let currentLang = localStorage.getItem('nexusLang') || 'id';
+      if (!PAGE_I18N[currentLang]) currentLang = 'id';
+
+      function applyLanguage(lang) {
+         currentLang = PAGE_I18N[lang] ? lang : 'id';
+         const dict = PAGE_I18N[currentLang];
+         document.documentElement.lang = dict.htmlLang;
+         const codeEl = document.getElementById('langCode');
+         if (codeEl) codeEl.textContent = dict.code;
+         document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
+         document.querySelectorAll('.lang-mb-btn').forEach(b => {
+            const on = b.dataset.lang === currentLang;
+            b.style.borderColor = on ? 'var(--pur)' : '';
+            b.style.color = on ? 'var(--pur)' : '';
+         });
+         document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (dict[k] !== undefined) el.textContent = dict[k];
+         });
+      }
+
+      function setLanguage(lang) {
+         localStorage.setItem('nexusLang', lang);
+         applyLanguage(lang);
+         document.querySelectorAll('.h1, .stitle').forEach(h => { delete h.dataset.gsapAnimated; });
+         initTitleWordAnimations();
+         const mb = document.getElementById('mbmenu');
+         if (mb && mb.classList.contains('open')) {
+            mbOpen = false;
+            mb.classList.remove('open');
+            const bi = document.getElementById('barIcon'), xi = document.getElementById('xIcon');
+            if (bi) bi.style.display = 'inline';
+            if (xi) xi.style.display = 'none';
+         }
+      }
+
+      applyLanguage(currentLang);
+
+      function initTitleWordAnimations() {
+         if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+         gsap.registerPlugin(ScrollTrigger);
+         ScrollTrigger.config({ ignoreMobileResize: true });
+
+         document.querySelectorAll('.h1, .stitle').forEach(heading => {
+            if (heading.dataset.gsapAnimated === '1') return;
+            heading.dataset.gsapAnimated = '1';
+
+            const walkAndSplit = (node) => {
+               if (node.nodeType === Node.TEXT_NODE) {
+                  const text = node.textContent;
+                  if (!text || !text.trim()) return;
+                  const frag = document.createDocumentFragment();
+                  text.split(/(\s+)/).forEach(part => {
+                     if (!part) return;
+                     if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                     } else {
+                        const wrap = document.createElement('span');
+                        wrap.className = 'gsap-word-wrap';
+                        const inner = document.createElement('span');
+                        inner.className = 'gsap-word';
+                        inner.textContent = part;
+                        wrap.appendChild(inner);
+                        frag.appendChild(wrap);
+                     }
+                  });
+                  node.parentNode.replaceChild(frag, node);
+               } else if (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains('gsap-word-wrap')) {
+                  Array.from(node.childNodes).forEach(walkAndSplit);
+               }
+            };
+
+            Array.from(heading.childNodes).forEach(walkAndSplit);
+            const words = heading.querySelectorAll('.gsap-word');
+            if (!words.length) return;
+
+            const rvParent = heading.closest('.rv');
+            if (rvParent) rvParent.classList.add('in');
+
+            const mm = gsap.matchMedia();
+            mm.add({
+               isMobile: '(max-width: 767px)',
+               isDesktop: '(min-width: 768px)'
+            }, (context) => {
+               const { isMobile: mob } = context.conditions;
+               gsap.from(words, {
+                  y: mob ? 18 : 0,
+                  yPercent: mob ? 0 : 105,
+                  scale: mob ? 0.97 : 1,
+                  opacity: 0,
+                  duration: mob ? 1.25 : 1.1,
+                  stagger: mob ? 0.16 : 0.15,
+                  ease: mob ? 'power2.out' : 'power4.out',
+                  force3D: true,
+                  clearProps: 'transform,opacity',
+                  scrollTrigger: {
+                     trigger: heading,
+                     start: mob ? 'top 75%' : 'top 80%',
+                     once: true
+                  }
+               });
+            });
+         });
+
+         ScrollTrigger.refresh();
+      }
+      initTitleWordAnimations();
+      window.addEventListener('load', () => {
+         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      });
+
+      (function initLenisSmoothScroll() {
+         if (typeof Lenis === 'undefined') return;
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+         const lenis = new Lenis({
+            duration: 1.15,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1
+         });
+         window.lenis = lenis;
+         if (typeof ScrollTrigger !== 'undefined') lenis.on('scroll', ScrollTrigger.update);
+         if (typeof gsap !== 'undefined') {
+            gsap.ticker.add((time) => lenis.raf(time * 1000));
+            gsap.ticker.lagSmoothing(0);
+         } else {
+            function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+            requestAnimationFrame(raf);
+         }
+         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+               const href = anchor.getAttribute('href');
+               if (!href || href === '#' || anchor.hasAttribute('data-bs-toggle')) return;
+               const target = document.querySelector(href);
+               if (!target) return;
+               e.preventDefault();
+               lenis.scrollTo(target, { offset: -86 });
+            });
+         });
+      })();
+   </script>
+
+   <script type="module">
+      import { animate, hover, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11/+esm';
+
+      window.initMotionCards = function initMotionCards() {
+         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+         const revealGroup = (container, cards) => {
+            if (!cards.length || container.dataset.motionDone === '1') return;
+            container.dataset.motionDone = '1';
+            animate(
+               cards,
+               { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+               { duration: 0.6, delay: stagger(0.08), easing: [0.22, 1, 0.36, 1] }
+            );
+         };
+
+         document.querySelectorAll('section .row, .roadmap-grid').forEach(container => {
+            const cards = Array.from(container.querySelectorAll('.gc'));
+            if (!cards.length || container.dataset.motionGrid === '1') return;
+            container.dataset.motionGrid = '1';
+
+            cards.forEach(c => {
+               c.classList.add('motion-card');
+               c.dataset.motionInView = '1';
+               c.style.opacity = '0';
+               c.style.transform = 'translateY(22px) scale(0.97)';
+            });
+
+            const rect = container.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) {
+               revealGroup(container, cards);
+            } else {
+               const obs = new IntersectionObserver((entries) => {
+                  entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                        revealGroup(container, cards);
+                        obs.disconnect();
+                     }
+                  });
+               }, { threshold: 0.05 });
+               obs.observe(container);
+            }
+         });
+
+         document.querySelectorAll('.gc').forEach(card => {
+            card.classList.add('motion-card');
+            if (!card.dataset.motionInView) {
+               card.dataset.motionInView = '1';
+               const obs = new IntersectionObserver((entries) => {
+                  entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                        animate(card, { opacity: [0, 1], y: [20, 0], scale: [0.97, 1] }, { duration: 0.55, easing: [0.22, 1, 0.36, 1] });
+                        obs.disconnect();
+                     }
+                  });
+               }, { threshold: 0.05 });
+               obs.observe(card);
+            }
+            if (!card.dataset.motionHover) {
+               card.dataset.motionHover = '1';
+               hover(card, (el) => {
+                  animate(el, { y: -6, scale: 1.015 }, { type: 'spring', stiffness: 340, damping: 24 });
+                  return () => animate(el, { y: 0, scale: 1 }, { type: 'spring', stiffness: 300, damping: 26 });
+               });
+            }
+         });
+      };
+
+      window.initMotionCards();
    </script>
 </body>
 </html>
