@@ -2389,16 +2389,19 @@
             const words = heading.querySelectorAll('.gsap-word');
             if (!words.length) return;
 
+            const rvParent = heading.closest('.rv');
+            if (rvParent) rvParent.classList.add('in');
+
             gsap.from(words, {
-               yPercent: 115,
+               yPercent: 105,
                opacity: 0,
-               duration: 0.72,
-               stagger: 0.08,
-               ease: 'power3.out',
+               duration: 1.05,
+               stagger: 0.14,
+               ease: 'power4.out',
                clearProps: 'transform,opacity',
                scrollTrigger: {
                   trigger: heading,
-                  start: 'top 88%',
+                  start: 'top 82%',
                   once: true
                }
             });
@@ -2406,6 +2409,9 @@
 
          ScrollTrigger.refresh();
       }
+      window.addEventListener('load', () => {
+         if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      });
 
       applyLanguage(currentLang);
       applySiteConfig();
