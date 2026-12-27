@@ -229,7 +229,6 @@
          overflow: hidden;
          border-radius: 12px;
          margin-bottom: 16px;
-         border: 1px solid var(--bd);
          background: var(--bg3);
       }
 
@@ -516,20 +515,25 @@
 
       .client-logo-card {
          background: #ffffff;
-         border: 1.5px solid var(--bd);
+         border: none;
          border-radius: 16px;
          padding: 16px;
          height: 112px;
          display: flex;
          align-items: center;
          justify-content: center;
-         transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+         transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .lm .client-logo-card {
+         border: 1px solid var(--bd);
+         box-shadow: none;
       }
 
       .client-logo-card:hover {
          transform: translateY(-3px);
-         border-color: var(--pur);
-         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+         box-shadow: 0 14px 32px rgba(34, 197, 94, 0.22);
       }
 
       .client-logo-card img {
@@ -543,33 +547,67 @@
 
       .brochure-mockup {
          position: relative;
-         background: var(--sf);
-         border: 1.5px solid var(--bd2);
+         background: linear-gradient(155deg, rgba(34, 197, 94, 0.1) 0%, var(--sf) 55%, rgba(250, 204, 21, 0.06) 100%);
+         backdrop-filter: blur(18px);
+         border: 1px solid rgba(255, 255, 255, 0.07);
          border-radius: 22px;
          padding: 24px;
-         box-shadow: 0 24px 56px rgba(0, 0, 0, 0.25);
+         box-shadow: 0 24px 56px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
          transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .lm .brochure-mockup {
+         border: 1.5px solid var(--bd2);
       }
 
       .brochure-mockup:hover {
          transform: translateY(-4px);
-         box-shadow: 0 30px 64px rgba(0, 0, 0, 0.32);
+         box-shadow: 0 30px 64px rgba(0, 0, 0, 0.36), 0 0 28px rgba(34, 197, 94, 0.18);
       }
 
       .brochure-cover {
          position: relative;
-         border-radius: 14px;
+         border-radius: 16px;
          overflow: hidden;
          aspect-ratio: 16/9;
-         border: 1px solid var(--bd);
          margin-bottom: 18px;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         gap: 10px;
+         background:
+            radial-gradient(circle at 25% 25%, rgba(34, 197, 94, 0.22), transparent 58%),
+            radial-gradient(circle at 80% 75%, rgba(250, 204, 21, 0.24), transparent 58%),
+            rgba(255, 255, 255, 0.04);
       }
 
-      .brochure-cover img {
-         width: 100%;
-         height: 100%;
-         object-fit: cover;
-         display: block;
+      .lm .brochure-cover {
+         background:
+            radial-gradient(circle at 25% 25%, rgba(34, 197, 94, 0.16), transparent 58%),
+            radial-gradient(circle at 80% 75%, rgba(250, 204, 21, 0.22), transparent 58%),
+            rgba(240, 250, 236, 0.9);
+      }
+
+      .brochure-pdf-big {
+         width: 86px;
+         height: 86px;
+         border-radius: 22px;
+         background: var(--grad);
+         color: var(--on-grad);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 2.75rem;
+         box-shadow: 0 16px 36px rgba(34, 197, 94, 0.26);
+      }
+
+      .brochure-pdf-label {
+         font-size: 0.8rem;
+         font-weight: 700;
+         letter-spacing: 0.08em;
+         text-transform: uppercase;
+         color: var(--tx3);
       }
 
       .brochure-pdf-pill {
@@ -591,7 +629,6 @@
          height: 185px;
          border-radius: 14px;
          overflow: hidden;
-         border: 1px solid var(--bd);
          background: var(--bg3);
          margin-bottom: 18px;
       }
@@ -653,36 +690,48 @@
          display: grid;
          grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
          align-items: center;
-         gap: 20px 40px;
-         padding: 20px 24px;
-         margin-bottom: 24px;
-         border-radius: 16px;
+         gap: 14px 28px;
+         padding: 12px 18px;
+         margin-bottom: 16px;
+         border-radius: 14px;
+         background: var(--sf);
+         backdrop-filter: blur(12px);
+         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .lm .foot-cert-bar {
          background: var(--sf);
          border: 1px solid var(--bd);
+         box-shadow: none;
       }
 
       .foot-cert-item {
          display: grid;
-         grid-template-columns: 132px minmax(0, 1fr);
+         grid-template-columns: 108px minmax(0, 1fr);
          align-items: center;
-         gap: 14px;
+         gap: 12px;
       }
 
       .foot-cert-logo {
          background: #ffffff;
-         border-radius: 12px;
-         width: 132px;
-         height: 68px;
-         padding: 8px 12px;
-         border: 1px solid var(--bd);
+         border-radius: 10px;
+         width: 108px;
+         height: 52px;
+         padding: 6px 10px;
          display: flex;
          align-items: center;
          justify-content: center;
          flex-shrink: 0;
+         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      }
+
+      .lm .foot-cert-logo {
+         border: 1px solid var(--bd);
+         box-shadow: none;
       }
 
       .foot-cert-logo img {
-         max-height: 52px;
+         max-height: 40px;
          max-width: 100%;
          width: auto;
          display: block;
@@ -1063,7 +1112,7 @@
       </section>
 
       <!-- CORE BUSINESS / LAYANAN KAMI -->
-      <section id="services" class="sp" style="background:var(--bg2)">
+      <section id="services" class="sp">
          <div class="container">
             <div class="text-center mb-5 rv">
                <span class="slbl" data-i18n="srv_lbl">Layanan Kami</span>
@@ -1453,7 +1502,7 @@
       -->
 
       <!-- FAQ -->
-      <section id="faq" class="sp" style="background:var(--bg2)">
+      <section id="faq" class="sp">
          <div class="container">
             <div class="text-center mb-5 rv">
                <span class="slbl" data-i18n="faq_lbl">FAQ</span>
@@ -1656,7 +1705,10 @@
                <div class="col-lg-5">
                   <div class="brochure-mockup">
                      <div class="brochure-cover">
-                        <img id="siteBrochureCover" src="img/about1.avif" alt="Preview Company Profile AdiJasaKreasi" loading="lazy">
+                        <div class="brochure-pdf-big">
+                           <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <span class="brochure-pdf-label">Company Profile &bull; PDF</span>
                         <span class="brochure-pdf-pill"><i class="fa-solid fa-file-pdf me-1"
                               style="color:var(--pur)"></i> PDF Official</span>
                      </div>
@@ -1686,7 +1738,7 @@
       <!-- FOOTER -->
       <footer id="foot">
          <div class="container">
-            <div class="row g-5 mb-5">
+            <div class="row g-4 mb-4">
                <div class="col-lg-4">
                   <a class="d-flex align-items-center gap-2 mb-3" href="#hero"
                      style="font-size:1.15rem;font-weight:700;color:var(--tx)">
@@ -1750,7 +1802,7 @@
                </div>
             </div>
 
-            <div class="row align-items-center g-3 pt-4" style="border-top:1px solid var(--bd)">
+            <div class="row align-items-center g-2 pt-3" style="border-top:1px solid var(--bd)">
                <div class="col-md-4 d-none d-md-block"></div>
                <div class="col-md-4 text-center">
                   <p id="siteCopyright" style="font-size:.8rem;color:var(--tx3);margin:0" data-i18n="foot_copy">&copy; 2026 AdiJasaKreasi.
