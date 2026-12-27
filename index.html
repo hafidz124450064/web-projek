@@ -619,6 +619,12 @@
          margin-bottom: -0.08em;
       }
 
+      @media (max-width: 767px) {
+         .gsap-word-wrap {
+            overflow: visible;
+         }
+      }
+
       .gsap-word {
          display: inline-block;
          will-change: transform, opacity;
@@ -2396,20 +2402,28 @@
             const rvParent = heading.closest('.rv');
             if (rvParent) rvParent.classList.add('in');
 
-            gsap.from(words, {
-               y: isMobile ? 24 : 0,
-               yPercent: isMobile ? 0 : 105,
-               opacity: 0,
-               duration: isMobile ? 0.95 : 1.05,
-               stagger: isMobile ? 0.11 : 0.14,
-               ease: isMobile ? 'power3.out' : 'power4.out',
-               force3D: true,
-               clearProps: 'transform,opacity',
-               scrollTrigger: {
-                  trigger: heading,
-                  start: isMobile ? 'top 86%' : 'top 82%',
-                  once: true
-               }
+            const mm = gsap.matchMedia();
+            mm.add({
+               isMobile: '(max-width: 767px)',
+               isDesktop: '(min-width: 768px)'
+            }, (context) => {
+               const { isMobile: mob } = context.conditions;
+               gsap.from(words, {
+                  y: mob ? 18 : 0,
+                  yPercent: mob ? 0 : 105,
+                  scale: mob ? 0.97 : 1,
+                  opacity: 0,
+                  duration: mob ? 1.25 : 1.1,
+                  stagger: mob ? 0.16 : 0.15,
+                  ease: mob ? 'power2.out' : 'power4.out',
+                  force3D: true,
+                  clearProps: 'transform,opacity',
+                  scrollTrigger: {
+                     trigger: heading,
+                     start: mob ? 'top 75%' : 'top 80%',
+                     once: true
+                  }
+               });
             });
          });
 
