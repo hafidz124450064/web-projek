@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" id="htmlRoot">
+<html lang="id" id="htmlRoot" class="lm">
 
 <head>
    <meta charset="UTF-8">
@@ -419,8 +419,8 @@
             </button>
             <button class="boc d-flex align-items-center justify-content-center" id="thbtn"
                style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle theme">
-               <i class="fa-solid fa-sun" id="suni" style="display:none"></i>
-               <i class="fa-solid fa-moon" id="mooni"></i>
+               <i class="fa-solid fa-sun" id="suni"></i>
+               <i class="fa-solid fa-moon" id="mooni" style="display:none"></i>
             </button>
             <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog"
                style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
@@ -667,7 +667,7 @@
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
    <script>
-      let isDark = true;
+      let isDark = false;
       document.getElementById('thbtn')?.addEventListener('click', () => {
          isDark = !isDark;
          document.getElementById('htmlRoot').classList.toggle('lm', !isDark);

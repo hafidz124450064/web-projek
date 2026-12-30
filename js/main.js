@@ -1,5 +1,5 @@
 /*  STATE  */
-let isDark = true,
+let isDark = false,
     currentUser = null;
 let chatHistory = [];
 

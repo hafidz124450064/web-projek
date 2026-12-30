@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="htmlRoot">
+<html lang="en" id="htmlRoot" class="lm">
 
 <head>
    <meta charset="UTF-8">
@@ -1113,8 +1113,8 @@
                <button class="boc d-flex align-items-center justify-content-center" id="thbtn"
                   style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px"
                   aria-label="Toggle theme">
-                  <i class="fa-solid fa-sun" id="suni" style="display:none"></i>
-                  <i class="fa-solid fa-moon" id="mooni"></i>
+                  <i class="fa-solid fa-sun" id="suni"></i>
+                  <i class="fa-solid fa-moon" id="mooni" style="display:none"></i>
                </button>
                <button class="boc d-lg-none d-flex align-items-center justify-content-center" id="mbtog"
                   style="width:40px;height:40px;min-height:40px;padding:0;border-radius:999px" aria-label="Toggle menu">
@@ -1928,8 +1928,8 @@
                                  data-i18n-ph="cnt_ph_company">
                            </div>
                            <div class="col-sm-6">
-                              <label class="olbl" for="cEmail" data-i18n="cnt_f_email">Email *</label>
-                              <input class="oinp mb-0" type="email" id="cEmail" placeholder="nama@perusahaan.co.id" required>
+                              <label class="olbl" for="cEmail" data-i18n="cnt_f_email">Email Google / Gmail *</label>
+                              <input class="oinp mb-0" type="email" id="cEmail" name="email" placeholder="nama@gmail.com" required>
                            </div>
                            <div class="col-sm-6">
                               <label class="olbl" for="cService" data-i18n="cnt_f_service">Layanan yang Dibutuhkan</label>
@@ -1949,7 +1949,7 @@
                                  data-i18n-ph="cnt_ph_msg" required></textarea>
                            </div>
                            <div class="col-12 pt-1">
-                              <button type="submit" class="bgrd btn px-4 py-3 fw-semibold fs-6 w-100">
+                              <button type="submit" id="contactSubmitBtn" class="bgrd btn px-4 py-3 fw-semibold fs-6 w-100">
                                  <span data-i18n="cnt_submit">Kirim Konsultasi</span> <i
                                     class="fa-solid fa-paper-plane ms-2 fa-sm"></i>
                               </button>
@@ -2164,7 +2164,7 @@
             cnt_form_t: 'Request a Consultation',
             cnt_ok: 'Thank you! Your consultation request has been received and our team will respond within 24 hours.',
             cnt_err_req: 'Please fill in your name, email, and message.',
-            cnt_err_email: 'Please enter a valid email address.',
+            cnt_err_email: 'Please enter a valid Google / Gmail address (e.g., name@gmail.com).',
             cnt_f_name: 'Full Name *', cnt_f_company: 'Company / Institution', cnt_f_email: 'Email *',
             cnt_f_service: 'Required Service', cnt_f_msg: 'Project Details *', cnt_submit: 'Send Consultation',
             cnt_ph_name: 'Your Name', cnt_ph_company: 'Company / Institution', cnt_ph_msg: 'Describe your environmental document, project location, or permitting needs...',
@@ -2229,7 +2229,7 @@
             cnt_form_t: 'Kirim Permintaan Konsultasi',
             cnt_ok: 'Terima kasih! Permintaan konsultasi Anda telah diterima dan tim kami akan menghubungi dalam 1×24 jam.',
             cnt_err_req: 'Mohon lengkapi nama, email, dan pesan Anda.',
-            cnt_err_email: 'Mohon masukkan alamat email yang valid.',
+            cnt_err_email: 'Mohon masukkan alamat email Google / Gmail yang valid dan asli (contoh: nama@gmail.com).',
             cnt_f_name: 'Nama Lengkap *', cnt_f_company: 'Nama Perusahaan / Instansi', cnt_f_email: 'Email *',
             cnt_f_service: 'Layanan yang Dibutuhkan', cnt_f_msg: 'Detail Kebutuhan *', cnt_submit: 'Kirim Konsultasi',
             cnt_ph_name: 'Nama Anda', cnt_ph_company: 'PT / Instansi Anda', cnt_ph_msg: 'Ceritakan kebutuhan dokumen lingkungan, lokasi proyek, atau perizinan teknis Anda...',
@@ -2294,7 +2294,7 @@
             cnt_form_t: '发送咨询请求',
             cnt_ok: '感谢您！我们已收到您的咨询请求，团队将在 24 小时内与您联系。',
             cnt_err_req: '请完整填写您的姓名、邮箱和咨询内容。',
-            cnt_err_email: '请输入有效的电子邮箱地址。',
+            cnt_err_email: '请输入有效的 Google / Gmail 电子邮箱地址（例如：name@gmail.com）。',
             cnt_f_name: '您的姓名 *', cnt_f_company: '公司 / 机构名称', cnt_f_email: '电子邮箱 *',
             cnt_f_service: '所需服务', cnt_f_msg: '需求详情 *', cnt_submit: '提交咨询',
             cnt_ph_name: '您的姓名', cnt_ph_company: '公司或机构名称', cnt_ph_msg: '请简述您的环境文件需求、项目地点或技术许可事项...',
@@ -2411,14 +2411,35 @@
          });
       }
 
-      function submitContact(e) {
+      async function isValidGoogleEmail(email) {
+         if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) return false;
+         const parts = email.toLowerCase().split('@');
+         const local = parts[0];
+         const domain = parts[1];
+         if (!local || local.length < 3 || local.includes('..') || local.startsWith('.') || local.endsWith('.')) return false;
+         if (domain === 'gmail.com' || domain === 'googlemail.com') return true;
+         try {
+            const res = await fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=MX');
+            if (!res.ok) return false;
+            const data = await res.json();
+            if (!Array.isArray(data.Answer)) return false;
+            return data.Answer.some(ans => /google\.com|googlemail\.com/i.test(ans.data || ''));
+         } catch (_) {
+            return false;
+         }
+      }
+
+      async function submitContact(e) {
          e.preventDefault();
          const name = document.getElementById('cName').value.trim();
+         const company = document.getElementById('cCompany').value.trim();
          const email = document.getElementById('cEmail').value.trim();
+         const service = document.getElementById('cService').value;
          const msg = document.getElementById('cMsg').value.trim();
          const err = document.getElementById('contactErr');
          const errMsg = document.getElementById('contactErrMsg');
          const ok = document.getElementById('contactOk');
+         const btn = document.getElementById('contactSubmitBtn');
 
          err.style.display = 'none';
          ok.style.display = 'none';
@@ -2428,30 +2449,83 @@
             err.style.display = 'block';
             return;
          }
-         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            errMsg.textContent = I18N[currentLang].cnt_err_email;
-            err.style.display = 'block';
-            return;
-         }
-         try {
-            const consults = JSON.parse(localStorage.getItem('nexusConsultations') || '[]');
-            consults.unshift({
-               id: 'c' + Date.now(),
-               name,
-               company: document.getElementById('cCompany').value.trim(),
-               email,
-               service: document.getElementById('cService').value,
-               consultant: 'Unassigned',
-               status: 'new',
-               msg,
-               notes: '',
-               date: 'Just now'
-            });
-            localStorage.setItem('nexusConsultations', JSON.stringify(consults));
-         } catch (_) { }
 
-         ok.style.display = 'block';
-         document.getElementById('contactForm').reset();
+         const origBtnHtml = btn ? btn.innerHTML : '';
+         if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Memverifikasi &amp; Mengirim...';
+         }
+
+         try {
+            const googleOk = await isValidGoogleEmail(email);
+            if (!googleOk) {
+               errMsg.textContent = I18N[currentLang].cnt_err_email;
+               err.style.display = 'block';
+               return;
+            }
+
+            // 1. Simpan ke Admin Dashboard (localStorage nexusConsultations)
+            try {
+               const consults = JSON.parse(localStorage.getItem('nexusConsultations') || '[]');
+               consults.unshift({
+                  id: 'c' + Date.now(),
+                  name,
+                  company,
+                  email,
+                  service,
+                  consultant: 'Unassigned',
+                  status: 'new',
+                  msg,
+                  notes: '',
+                  date: new Date().toLocaleString('id-ID')
+               });
+               localStorage.setItem('nexusConsultations', JSON.stringify(consults));
+            } catch (_) { }
+
+            // 2. Kirim ke Gmail penerima (hafidzwahdiansyah12@gmail.com) via Vercel Serverless API
+            let mailSent = false;
+            try {
+               const resp = await fetch('/api/contact', {
+                  method: 'POST',
+                  headers: {
+                     'Content-Type': 'application/json',
+                     'Accept': 'application/json'
+                  },
+                  body: JSON.stringify({
+                     name,
+                     company,
+                     email,
+                     service,
+                     msg
+                  })
+               });
+               if (resp.ok) {
+                  const json = await resp.json();
+                  mailSent = Boolean(json && json.ok);
+               }
+            } catch (_) { }
+
+            if (!mailSent) {
+               // Fallback mailto jika dibuka lewat file:// lokal atau koneksi terputus
+               const subject = encodeURIComponent('Konsultasi ' + service + ' - ' + name);
+               const body = encodeURIComponent(
+                  'Nama: ' + name + '\n' +
+                  'Perusahaan: ' + (company || '-') + '\n' +
+                  'Email: ' + email + '\n' +
+                  'Layanan: ' + service + '\n\n' +
+                  'Detail Kebutuhan:\n' + msg
+               );
+               window.location.href = 'mailto:hafidzwahdiansyah12@gmail.com?subject=' + subject + '&body=' + body;
+            }
+
+            ok.style.display = 'block';
+            document.getElementById('contactForm').reset();
+         } finally {
+            if (btn) {
+               btn.disabled = false;
+               btn.innerHTML = origBtnHtml;
+            }
+         }
       }
 
       function escSite(str) {
