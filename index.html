@@ -611,6 +611,269 @@
          color: var(--tx3);
       }
 
+      .brochure-mockup[role="button"] {
+         cursor: pointer;
+         transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      }
+
+      .brochure-mockup[role="button"]:hover {
+         border-color: var(--pur);
+         box-shadow: 0 20px 50px rgba(34, 197, 94, 0.16);
+      }
+
+      /* PDF Book Flipbook Modal */
+      #pdfBookModal {
+         position: fixed;
+         inset: 0;
+         width: 100vw;
+         height: 100dvh;
+         z-index: 9999;
+         display: none;
+         flex-direction: column;
+         background: rgba(6, 12, 8, 0.94);
+         backdrop-filter: blur(12px);
+         -webkit-backdrop-filter: blur(12px);
+         opacity: 0;
+         overflow: hidden;
+         transition: opacity 0.25s ease;
+      }
+
+      #pdfBookModal.is-open {
+         display: flex;
+         opacity: 1;
+      }
+
+      .pdf-modal-toolbar {
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 12px;
+         padding: 12px 20px;
+         background: rgba(12, 22, 16, 0.85);
+         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+         color: #f8fafc;
+         flex-shrink: 0;
+      }
+
+      .pdf-modal-title {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         font-size: 0.95rem;
+         font-weight: 700;
+         min-width: 0;
+      }
+
+      .pdf-modal-title span {
+         white-space: nowrap;
+         overflow: hidden;
+         text-overflow: ellipsis;
+      }
+
+      .pdf-modal-controls {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         flex-shrink: 0;
+      }
+
+      .pdf-modal-btn {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         gap: 6px;
+         height: 36px;
+         padding: 0 12px;
+         border-radius: 10px;
+         border: 1px solid rgba(255, 255, 255, 0.16);
+         background: rgba(255, 255, 255, 0.08);
+         color: #f8fafc;
+         font-size: 0.85rem;
+         font-weight: 600;
+         cursor: pointer;
+         text-decoration: none;
+         transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .pdf-modal-btn:hover:not(:disabled) {
+         background: rgba(34, 197, 94, 0.22);
+         border-color: rgba(234, 179, 8, 0.6);
+         color: #fff;
+      }
+
+      .pdf-modal-btn:disabled {
+         opacity: 0.4;
+         cursor: not-allowed;
+      }
+
+      .pdf-modal-btn.is-close {
+         background: rgba(239, 68, 68, 0.18);
+         border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .pdf-modal-btn.is-close:hover {
+         background: rgba(239, 68, 68, 0.35);
+      }
+
+      .pdf-page-indicator {
+         font-size: 0.82rem;
+         font-weight: 700;
+         color: #eab308;
+         padding: 0 6px;
+         white-space: nowrap;
+      }
+
+      .pdf-modal-body {
+         position: relative;
+         flex: 1;
+         min-height: 0;
+         min-width: 0;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         padding: 12px 64px;
+         overflow: hidden;
+      }
+
+      .pdf-nav-float {
+         position: absolute;
+         top: 50%;
+         transform: translateY(-50%);
+         z-index: 20;
+         width: 44px;
+         height: 44px;
+         border-radius: 50%;
+         border: 1px solid rgba(255, 255, 255, 0.2);
+         background: rgba(12, 22, 16, 0.8);
+         color: #fff;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         cursor: pointer;
+         transition: background 0.2s ease, transform 0.2s ease;
+      }
+
+      .pdf-nav-float:hover {
+         background: linear-gradient(135deg, #22c55e, #eab308);
+         color: #052e16;
+         transform: translateY(-50%) scale(1.06);
+      }
+
+      .pdf-nav-float.prev { left: 12px; }
+      .pdf-nav-float.next { right: 12px; }
+
+      #pdfBookStage {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         width: 100%;
+         height: 100%;
+         max-width: 100%;
+         max-height: 100%;
+         touch-action: none;
+         user-select: none;
+         -webkit-user-select: none;
+      }
+
+      #pdfFlipBookRoot {
+         margin: 0 auto;
+         cursor: grab;
+      }
+
+      #pdfFlipBookRoot:active {
+         cursor: grabbing;
+      }
+
+      .pdf-book-page {
+         background: #fff;
+         box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.12);
+         overflow: hidden;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+      }
+
+      .pdf-book-page img,
+      .pdf-book-page canvas {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+         display: block;
+         user-select: none;
+         -webkit-user-drag: none;
+         pointer-events: none;
+      }
+
+      #pdfBookLoader {
+         position: absolute;
+         inset: 0;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         justify-content: center;
+         gap: 12px;
+         color: #f8fafc;
+         font-size: 0.92rem;
+         z-index: 15;
+         pointer-events: none;
+      }
+
+      #pdfBookLoader.is-hidden {
+         display: none;
+      }
+
+      .pdf-spinner {
+         width: 38px;
+         height: 38px;
+         border: 3px solid rgba(255, 255, 255, 0.2);
+         border-top-color: #eab308;
+         border-right-color: #22c55e;
+         border-radius: 50%;
+         animation: pdfSpin 0.8s linear infinite;
+      }
+
+      @keyframes pdfSpin {
+         to { transform: rotate(360deg); }
+      }
+
+      #pdfFallbackFrame {
+         display: none;
+         width: 100%;
+         height: 100%;
+         max-width: 1100px;
+         border: 1px solid rgba(255, 255, 255, 0.16);
+         border-radius: 12px;
+         background: #fff;
+      }
+
+      .pdf-modal-hint {
+         text-align: center;
+         padding: 8px 16px;
+         font-size: 0.78rem;
+         color: rgba(248, 250, 252, 0.65);
+         background: rgba(12, 22, 16, 0.85);
+         border-top: 1px solid rgba(255, 255, 255, 0.08);
+         flex-shrink: 0;
+      }
+
+      @media (max-width: 767.98px) {
+         .pdf-modal-toolbar { padding: 8px 10px; gap: 6px; }
+         .pdf-modal-title span { display: none; }
+         .pdf-modal-controls { gap: 5px; }
+         .pdf-modal-btn { height: 34px; padding: 0 9px; font-size: 0.8rem; }
+         .pdf-page-indicator { font-size: 0.78rem; padding: 0 3px; }
+         .pdf-modal-body { padding: 8px 10px; }
+         .pdf-nav-float {
+            width: 34px;
+            height: 34px;
+            background: rgba(12, 22, 16, 0.72);
+         }
+         .pdf-nav-float.prev { left: 4px; }
+         .pdf-nav-float.next { right: 4px; }
+         .pdf-modal-btn .btn-label { display: none; }
+         .pdf-modal-hint { font-size: 0.72rem; padding: 6px 10px; }
+      }
+
       .gsap-word-wrap {
          display: inline-block;
          overflow: hidden;
@@ -1160,94 +1423,88 @@
             </div>
             <div class="row g-3" id="servicesGrid">
                <div class="col-md-4 rv">
-                  <div class="gc p-4 h-100 d-flex flex-column">
+                  <a href="jasa-amdal.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
                      <div class="srv-img-wrap">
-                        <img src="img/about1.avif" alt="Pengembangan Sistem &amp; Web" loading="lazy">
+                        <img src="img/about1.avif" alt="AMDAL / UKL-UPL / DELH" loading="lazy">
                      </div>
                      <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
-                              class="fa-solid fa-laptop-code"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Pengembangan Sistem &amp; Web</h3>
+                              class="fa-solid fa-seedling"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">AMDAL / UKL-UPL / DELH</h3>
                      </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Pembuatan website perusahaan, portal operasional, dan
-                        aplikasi bisnis yang disesuaikan dengan alur kerja klien.</p>
-                     <span class="ftag mt-auto align-self-start">Web &amp; Aplikasi Bisnis</span>
-                  </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Penyusunan dokumen kajian dan pengelolaan dampak lingkungan hidup sesuai PP No. 22 Tahun 2021.</p>
+                     <span class="ftag mt-auto align-self-start">Persetujuan Lingkungan</span>
+                  </a>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.05s">
-                  <div class="gc p-4 h-100 d-flex flex-column">
+                  <a href="jasa-slo.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
                      <div class="srv-img-wrap">
-                        <img src="img/off-img.jpg" alt="Otomasi &amp; Integrasi AI" loading="lazy">
+                        <img src="img/off-img.jpg" alt="SLO (Sertifikat Laik Operasi)" loading="lazy">
                      </div>
                      <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
-                              class="fa-solid fa-robot"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Otomasi &amp; Integrasi AI</h3>
+                              class="fa-solid fa-certificate"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">SLO (Sertifikat Laik Operasi)</h3>
                      </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Otomasi alur kerja bisnis, integrasi API antar
-                        sistem, dan pemanfaatan analitik cerdas.</p>
-                     <span class="ftag mt-auto align-self-start">Efisiensi Operasional</span>
-                  </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Audit teknis, uji kinerja, dan pengurusan sertifikat laik operasi untuk IPAL, emisi, maupun instalasi listrik.</p>
+                     <span class="ftag mt-auto align-self-start">Kelaikan Operasi</span>
+                  </a>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.1s">
-                  <div class="gc p-4 h-100 d-flex flex-column">
+                  <a href="jasa-pertek-bmal.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
                      <div class="srv-img-wrap">
-                        <img src="img/banner-img.jpg" alt="Cloud &amp; Infrastruktur" loading="lazy">
+                        <img src="img/banner-img.jpg" alt="PERTEK BMAL / IPAL" loading="lazy">
                      </div>
                      <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
-                              class="fa-solid fa-cloud"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Cloud &amp; Infrastruktur</h3>
+                              class="fa-solid fa-droplet"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">PERTEK BMAL / IPAL</h3>
                      </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Modernisasi server yang aman, pencadangan otomatis,
-                        dan pengelolaan layanan hosting andal.</p>
-                     <span class="ftag mt-auto align-self-start">Cloud &bull; Server &bull; Backup</span>
-                  </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Kajian persetujuan teknis pemenuhan baku mutu air limbah serta perencanaan desain unit IPAL.</p>
+                     <span class="ftag mt-auto align-self-start">Air Limbah &amp; IPAL</span>
+                  </a>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.15s">
-                  <div class="gc p-4 h-100 d-flex flex-column">
+                  <a href="jasa-rintek.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
                      <div class="srv-img-wrap">
-                        <img src="img/about1.jpg" alt="Desain UI/UX Nyaman" loading="lazy">
+                        <img src="img/about1.jpg" alt="RINTEK TPS Limbah B3" loading="lazy">
                      </div>
                      <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
-                              class="fa-solid fa-pen-ruler"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Desain UI/UX Nyaman</h3>
+                              class="fa-solid fa-biohazard"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">RINTEK TPS Limbah B3</h3>
                      </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Tampilan bersih dan mudah dibaca untuk pengguna di
-                        segala usia, baik di komputer maupun HP.</p>
-                     <span class="ftag mt-auto align-self-start">Desain Responsif</span>
-                  </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Penyusunan rincian teknis dan perencanaan standar bangunan penyimpanan sementara limbah B3.</p>
+                     <span class="ftag mt-auto align-self-start">Pengelolaan LB3</span>
+                  </a>
                </div>
                <div class="col-md-4 rv" style="transition-delay:.2s">
-                  <div class="gc p-4 h-100 d-flex flex-column">
+                  <a href="jasa-sipa.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
                      <div class="srv-img-wrap">
-                        <img src="img/hero-bg.jpg" alt="Konsultasi &amp; Analitik Data" loading="lazy">
+                        <img src="img/hero-bg.jpg" alt="SIPA &amp; IO Listrik" loading="lazy">
+                     </div>
+                     <div class="d-flex align-items-center gap-2 mb-2">
+                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
+                              class="fa-solid fa-faucet-drip"></i></div>
+                        <h3 class="fs-5 fw-semibold mb-0">SIPA &amp; IO Listrik</h3>
+                     </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Pengurusan izin pengusahaan air tanah (SIPA) dan izin operasi pembangkit tenaga listrik mandiri.</p>
+                     <span class="ftag mt-auto align-self-start">Izin Air &amp; Listrik</span>
+                  </a>
+               </div>
+               <div class="col-md-4 rv" style="transition-delay:.25s">
+                  <a href="jasa-implementasi-rkl-rpl.html" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit">
+                     <div class="srv-img-wrap">
+                        <img src="img/about2.jpg" alt="Implementasi RKL-RPL" loading="lazy">
                      </div>
                      <div class="d-flex align-items-center gap-2 mb-2">
                         <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
                               class="fa-solid fa-chart-line"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Konsultasi &amp; Analitik Data</h3>
+                        <h3 class="fs-5 fw-semibold mb-0">Implementasi RKL-RPL</h3>
                      </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Dashboard laporan real-time dan pendampingan
-                        transformasi digital berbasis data.</p>
-                     <span class="ftag mt-auto align-self-start">Business Intelligence</span>
-                  </div>
-               </div>
-               <div class="col-md-4 rv" style="transition-delay:.25s">
-                  <div class="gc p-4 h-100 d-flex flex-column">
-                     <div class="srv-img-wrap">
-                        <img src="img/about2.jpg" alt="Pemeliharaan &amp; Dukungan 24/7" loading="lazy">
-                     </div>
-                     <div class="d-flex align-items-center gap-2 mb-2">
-                        <div class="ftico mb-0" style="width:38px;height:38px;font-size:.9rem;border-radius:10px"><i
-                              class="fa-solid fa-shield-check"></i></div>
-                        <h3 class="fs-5 fw-semibold mb-0">Pemeliharaan &amp; Dukungan</h3>
-                     </div>
-                     <p style="font-size:.875rem;color:var(--tx2)">Pemantauan berkala, pembaruan keamanan rutin, dan
-                        pendampingan tim yang responsif.</p>
-                     <span class="ftag mt-auto align-self-start">Dukungan 24/7</span>
-                  </div>
+                     <p style="font-size:.875rem;color:var(--tx2)">Pemantauan lingkungan semesteran, sampling lab terakreditasi KAN, dan pelaporan ke sistem SIMPEL KLHK.</p>
+                     <span class="ftag mt-auto align-self-start">Pelaporan Berkala</span>
+                  </a>
                </div>
             </div>
 
@@ -1728,8 +1985,7 @@
                   </p>
                   <div
                      class="d-flex align-items-center justify-content-center justify-content-lg-start gap-3 flex-wrap">
-                     <!-- Letakkan file PDF Anda di docs/Company-Profile-AdiJasaKreasi.pdf atau sesuaikan href berikut -->
-                     <a id="sitePdfLink" href="docs/Company-Profile-AdiJasaKreasi.pdf" download="Company-Profile-AdiJasaKreasi.pdf"
+                     <a id="sitePdfLink" href="dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf" download="Lengkap (Edisi 2026) Profil Perusahaan PT Adi Jasa Kreasi.pdf"
                         class="bgrd btn px-4 py-3 fs-6">
                         <i class="fa-solid fa-file-arrow-down me-2"></i><span data-i18n="cta_b1">Download Brosur
                            PDF</span>
@@ -1740,14 +1996,16 @@
                   </div>
                </div>
                <div class="col-lg-5">
-                  <div class="brochure-mockup">
+                  <div class="brochure-mockup" role="button" tabindex="0" aria-label="Buka Pratinjau Company Profile PDF"
+                     onclick="openPdfBookModal()"
+                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPdfBookModal();}">
                      <div class="brochure-cover">
                         <div class="brochure-pdf-big">
                            <i class="fa-solid fa-file-pdf"></i>
                         </div>
                         <span class="brochure-pdf-label">Company Profile &bull; PDF</span>
-                        <span class="brochure-pdf-pill"><i class="fa-solid fa-file-pdf me-1"
-                              style="color:var(--pur)"></i> PDF Official</span>
+                        <span class="brochure-pdf-pill"><i class="fa-solid fa-book-open me-1"
+                              style="color:var(--pur)"></i> Klik untuk Baca</span>
                      </div>
                      <div class="d-flex align-items-center gap-3 mb-3">
                         <img src="img/logo.avif" alt="AdiJasaKreasi"
@@ -1787,14 +2045,6 @@
                      Konsultan lingkungan hidup dan perizinan teknis berizin resmi untuk mendukung kepatuhan dan
                      keberlanjutan bisnis Anda.
                   </p>
-                  <form class="d-flex flex-wrap gap-2 mt-3" onsubmit="subscribeNewsletter(event)">
-                     <input class="nli" id="nlEmail" type="email" placeholder="email@perusahaan.co.id"
-                        style="min-width:0;flex:1 1 160px;max-width:230px" required>
-                     <button type="submit" class="bgrd btn px-3 py-2" style="font-size:.85rem;white-space:nowrap"
-                        data-i18n="foot_sub_btn">Langganan</button>
-                  </form>
-                  <div id="nlMsg" style="font-size:.76rem;color:#34d399;margin-top:6px;display:none"
-                     data-i18n="foot_sub_ok">Terima kasih! Anda terdaftar untuk info regulasi terbaru.</div>
                </div>
                <div class="col-6 col-md-2 fcol">
                   <h5 data-i18n="foot_c1">Perusahaan</h5>
@@ -1846,10 +2096,10 @@
                      All rights reserved.</p>
                </div>
                <div class="col-md-4 d-flex justify-content-center justify-content-md-end gap-2">
-                  <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
-                  <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                  <a href="mailto:info@adijasakreasi.co.id" class="sico" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                  <a href="#" class="sico" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                   <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                  <a href="#" class="sico" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="sico" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                </div>
             </div>
          </div>
@@ -2204,23 +2454,6 @@
          document.getElementById('contactForm').reset();
       }
 
-      function subscribeNewsletter(e) {
-         e.preventDefault();
-         const inp = document.getElementById('nlEmail');
-         const msg = document.getElementById('nlMsg');
-         const email = inp.value.trim();
-         if (!email) return;
-         try {
-            const subs = JSON.parse(localStorage.getItem('nexusSubscribers') || '[]');
-            if (!subs.some(s => s.email === email)) {
-               subs.unshift({ id: 'sub' + Date.now(), email, date: new Date().toISOString().slice(0, 10) });
-               localStorage.setItem('nexusSubscribers', JSON.stringify(subs));
-            }
-         } catch (_) { }
-         msg.style.display = 'block';
-         inp.value = '';
-      }
-
       function escSite(str) {
          return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
@@ -2307,9 +2540,21 @@
                   sg.removeAttribute('data-motion-grid');
                   const activeSv = cfg.services.filter(s => s.active !== false);
                   const defaultSrvImgs = ['img/about1.avif', 'img/off-img.jpg', 'img/banner-img.jpg', 'img/about1.jpg', 'img/hero-bg.jpg', 'img/about2.jpg'];
+                  const resolveServiceHref = (s) => {
+                     if (s.link) return s.link;
+                     const t = String(s.title || '').toLowerCase();
+                     if (/amdal|ukl|delh/.test(t)) return 'jasa-amdal.html';
+                     if (/pertek|bmal|ipal/.test(t)) return 'jasa-pertek-bmal.html';
+                     if (/rintek|lb3/.test(t)) return 'jasa-rintek.html';
+                     if (/rkl|rpl|implementasi/.test(t)) return 'jasa-implementasi-rkl-rpl.html';
+                     if (/io\s*listrik|listrik|electricity/.test(t)) return 'jasa-io-listrik.html';
+                     if (/\bsipa\b|air tanah/.test(t)) return 'jasa-sipa.html';
+                     if (/\bslo\b|laik operasi/.test(t)) return 'jasa-slo.html';
+                     return '#contact';
+                  };
                   sg.innerHTML = activeSv.map((s, idx) => `
                         <div class="col-md-4 rv in" style="transition-delay:${idx * 0.05}s">
-                           <div class="gc p-4 h-100 d-flex flex-column">
+                           <a href="${escSite(resolveServiceHref(s))}" class="gc p-4 h-100 d-flex flex-column text-decoration-none" style="color:inherit;cursor:pointer">
                               <div class="srv-img-wrap">
                                  <img src="${escSite(s.img || defaultSrvImgs[idx % defaultSrvImgs.length])}" alt="${escSite(s.title)}" loading="lazy">
                               </div>
@@ -2319,7 +2564,7 @@
                               </div>
                               <p style="font-size:.875rem;color:var(--tx2)">${escSite(s.desc)}</p>
                               <span class="ftag mt-auto align-self-start">${escSite(s.tag)}</span>
-                           </div>
+                           </a>
                         </div>
                      `).join('');
                }
@@ -2354,6 +2599,7 @@
             let changed = false;
             if (parsed.brand === 'Incididunt') { parsed.brand = 'AdiJasaKreasi'; changed = true; }
             if (!parsed.logo || parsed.logo === 'img/company-logo.svg') { parsed.logo = 'img/logo.avif'; changed = true; }
+            if (!parsed.pdfUrl || parsed.pdfUrl === 'docs/Company-Profile-AdiJasaKreasi.pdf') { parsed.pdfUrl = 'dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf'; changed = true; }
             if (changed) localStorage.setItem('nexusSiteConfig', JSON.stringify(parsed));
          }
       } catch (_) { }
@@ -2560,6 +2806,339 @@
                e.preventDefault();
                lenis.scrollTo(target, { offset: -86 });
             });
+         });
+      })();
+   </script>
+
+   <!-- PDF Book Flipbook Modal -->
+   <div id="pdfBookModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitleText">
+      <div class="pdf-modal-toolbar">
+         <div class="pdf-modal-title">
+            <i class="fa-solid fa-book-open text-warning"></i>
+            <span id="pdfModalTitleText">Company Profile PT Adi Jasa Kreasi (Edisi 2026)</span>
+         </div>
+         <div class="pdf-modal-controls">
+            <button type="button" class="pdf-modal-btn" id="pdfPrevBtn" onclick="pdfPrevPage()" aria-label="Halaman Sebelumnya">
+               <i class="fa-solid fa-chevron-left"></i><span class="btn-label"> Sebelumnya</span>
+            </button>
+            <span class="pdf-page-indicator" id="pdfPageInfo">Memuat...</span>
+            <button type="button" class="pdf-modal-btn" id="pdfNextBtn" onclick="pdfNextPage()" aria-label="Halaman Berikutnya">
+               <span class="btn-label">Berikutnya </span><i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <a id="pdfModalDownloadBtn" href="dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf"
+               download class="pdf-modal-btn" aria-label="Unduh PDF">
+               <i class="fa-solid fa-download"></i><span class="btn-label"> Unduh</span>
+            </a>
+            <button type="button" class="pdf-modal-btn is-close" onclick="closePdfBookModal()" aria-label="Tutup Pratinjau">
+               <i class="fa-solid fa-xmark"></i><span class="btn-label"> Tutup</span>
+            </button>
+         </div>
+      </div>
+      <div class="pdf-modal-body">
+         <button type="button" class="pdf-nav-float prev" id="pdfFloatPrev" onclick="pdfPrevPage()" aria-label="Halaman Sebelumnya">
+            <i class="fa-solid fa-chevron-left"></i>
+         </button>
+         <div id="pdfBookLoader">
+            <div class="pdf-spinner"></div>
+            <div id="pdfLoaderText">Menyiapkan halaman buku PDF...</div>
+         </div>
+         <div id="pdfBookStage"></div>
+         <iframe id="pdfFallbackFrame" title="Company Profile PDF"></iframe>
+         <button type="button" class="pdf-nav-float next" id="pdfFloatNext" onclick="pdfNextPage()" aria-label="Halaman Berikutnya">
+            <i class="fa-solid fa-chevron-right"></i>
+         </button>
+      </div>
+      <div class="pdf-modal-hint" id="pdfModalHint">
+         Sorot sudut halaman dengan kursor atau geser (swipe) kiri/kanan di layar sentuh untuk membalik halaman buku
+      </div>
+   </div>
+
+   <script src="dokumen/pages/manifest.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+   <script>
+      (function () {
+         const DEFAULT_PDF_URL = 'dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf';
+         let pageFlipInstance = null;
+         let loadedPdfUrl = '';
+         let totalPages = 0;
+         let currentPageIndex = 0;
+         let resizeTimer = null;
+
+         function getActivePdfUrl() {
+            const linkEl = document.getElementById('sitePdfLink');
+            const href = linkEl ? linkEl.getAttribute('href') : '';
+            if (!href || href === '#') return DEFAULT_PDF_URL;
+            return href;
+         }
+
+         function isDefaultCompanyProfile(url) {
+            try {
+               const decoded = decodeURIComponent(url || '');
+               return decoded.includes('Profil Perusahaan PT Adi Jasa Kreasi.pdf') || url === DEFAULT_PDF_URL;
+            } catch (e) {
+               return url === DEFAULT_PDF_URL;
+            }
+         }
+
+         function updatePageIndicator(currentIndex) {
+            const infoEl = document.getElementById('pdfPageInfo');
+            if (!infoEl) return;
+            if (!totalPages) {
+               infoEl.textContent = '';
+               return;
+            }
+            const pageNum = Math.min(totalPages, Math.max(1, (currentIndex || 0) + 1));
+            infoEl.textContent = 'Hal ' + pageNum + ' / ' + totalPages;
+         }
+
+         function showFallbackIframe(url) {
+            const loader = document.getElementById('pdfBookLoader');
+            const stage = document.getElementById('pdfBookStage');
+            const frame = document.getElementById('pdfFallbackFrame');
+            const prevBtn = document.getElementById('pdfPrevBtn');
+            const nextBtn = document.getElementById('pdfNextBtn');
+            const floatPrev = document.getElementById('pdfFloatPrev');
+            const floatNext = document.getElementById('pdfFloatNext');
+            const infoEl = document.getElementById('pdfPageInfo');
+            const hintEl = document.getElementById('pdfModalHint');
+
+            if (loader) loader.classList.add('is-hidden');
+            if (stage) stage.style.display = 'none';
+            if (prevBtn) prevBtn.style.display = 'none';
+            if (nextBtn) nextBtn.style.display = 'none';
+            if (floatPrev) floatPrev.style.display = 'none';
+            if (floatNext) floatNext.style.display = 'none';
+            if (infoEl) infoEl.textContent = 'Mode Pratinjau Browser';
+            if (hintEl) hintEl.textContent = 'Gunakan kontrol pratinjau atau tombol Unduh untuk menyimpan dokumen PDF';
+            if (frame) {
+               frame.src = url;
+               frame.style.display = 'block';
+            }
+         }
+
+         function computeBookDimensions(aspect) {
+            const stage = document.getElementById('pdfBookStage');
+            const isMobile = window.innerWidth < 768;
+            const availW = (stage && stage.clientWidth > 60)
+               ? stage.clientWidth
+               : Math.max(260, window.innerWidth - (isMobile ? 24 : 136));
+            const availH = (stage && stage.clientHeight > 120)
+               ? stage.clientHeight
+               : Math.max(280, window.innerHeight - 130);
+
+            const maxH = Math.max(240, availH - 6);
+            const maxSingleW = isMobile
+               ? Math.max(220, availW - 6)
+               : Math.max(240, Math.floor((availW - 8) / 2));
+
+            let pageH = maxH;
+            let pageW = Math.floor(pageH * aspect);
+            if (pageW > maxSingleW) {
+               pageW = maxSingleW;
+               pageH = Math.floor(pageW / aspect);
+            }
+            return { pageW, pageH, isMobile };
+         }
+
+         function mountPageFlip(bookEl, pageW, pageH, isMobile, startPage) {
+            pageFlipInstance = new St.PageFlip(bookEl, {
+               width: pageW,
+               height: pageH,
+               size: 'fixed',
+               drawShadow: true,
+               maxShadowOpacity: 0.55,
+               showCover: true,
+               mobileScrollSupport: false,
+               usePortrait: isMobile,
+               useMouseEvents: true,
+               showPageCorners: true,
+               flippingTime: 750,
+               swipeDistance: 25,
+               clickEventForward: false,
+               startPage: startPage || 0
+            });
+
+            pageFlipInstance.loadFromHTML(bookEl.querySelectorAll('.pdf-book-page'));
+            pageFlipInstance.on('flip', function (e) {
+               currentPageIndex = e.data || 0;
+               updatePageIndicator(currentPageIndex);
+            });
+         }
+
+         async function initFlipbook(url, startPage) {
+            const loader = document.getElementById('pdfBookLoader');
+            const loaderText = document.getElementById('pdfLoaderText');
+            const stage = document.getElementById('pdfBookStage');
+            const frame = document.getElementById('pdfFallbackFrame');
+            const prevBtn = document.getElementById('pdfPrevBtn');
+            const nextBtn = document.getElementById('pdfNextBtn');
+            const floatPrev = document.getElementById('pdfFloatPrev');
+            const floatNext = document.getElementById('pdfFloatNext');
+            const hintEl = document.getElementById('pdfModalHint');
+
+            if (frame) {
+               frame.style.display = 'none';
+               frame.src = '';
+            }
+            if (stage) stage.style.display = 'flex';
+            if (prevBtn) prevBtn.style.display = '';
+            if (nextBtn) nextBtn.style.display = '';
+            if (floatPrev) floatPrev.style.display = '';
+            if (floatNext) floatNext.style.display = '';
+            if (hintEl) hintEl.textContent = 'Sorot sudut halaman dengan kursor atau geser (swipe) kiri/kanan di layar sentuh untuk membalik halaman buku';
+
+            if (!window.St || !window.St.PageFlip) {
+               showFallbackIframe(url);
+               return;
+            }
+
+            if (loader) loader.classList.remove('is-hidden');
+            if (loaderText) loaderText.textContent = 'Menyiapkan buku interaktif...';
+
+            if (pageFlipInstance) {
+               try { pageFlipInstance.destroy(); } catch (e) { }
+               pageFlipInstance = null;
+            }
+            stage.innerHTML = '';
+
+            // Mode Utama: Halaman WebP pre-render (bekerja offline file:// maupun online tanpa scroll atas-bawah)
+            if (Array.isArray(window.PDF_BOOK_PAGES) && window.PDF_BOOK_PAGES.length > 0 && isDefaultCompanyProfile(url)) {
+               const pages = window.PDF_BOOK_PAGES;
+               totalPages = pages.length;
+               const dims = computeBookDimensions(1200 / 1695);
+
+               const bookEl = document.createElement('div');
+               bookEl.id = 'pdfFlipBookRoot';
+               stage.appendChild(bookEl);
+
+               pages.forEach(function (src, idx) {
+                  const pageDiv = document.createElement('div');
+                  pageDiv.className = 'pdf-book-page';
+                  if (idx === 0 || idx === pages.length - 1) {
+                     pageDiv.setAttribute('data-density', 'hard');
+                  }
+                  const img = document.createElement('img');
+                  img.src = src;
+                  img.alt = 'Halaman ' + (idx + 1);
+                  img.decoding = 'async';
+                  img.loading = idx < 4 ? 'eager' : 'lazy';
+                  pageDiv.appendChild(img);
+                  bookEl.appendChild(pageDiv);
+               });
+
+               mountPageFlip(bookEl, dims.pageW, dims.pageH, dims.isMobile, startPage || 0);
+               loadedPdfUrl = url;
+               currentPageIndex = startPage || 0;
+               updatePageIndicator(currentPageIndex);
+               if (loader) loader.classList.add('is-hidden');
+               return;
+            }
+
+            // Fallback untuk PDF custom via PDF.js
+            if (!window.pdfjsLib) {
+               showFallbackIframe(url);
+               return;
+            }
+
+            try {
+               pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+               const pdfDoc = await pdfjsLib.getDocument(url).promise;
+               totalPages = pdfDoc.numPages;
+
+               const firstPage = await pdfDoc.getPage(1);
+               const baseVp = firstPage.getViewport({ scale: 1 });
+               const dims = computeBookDimensions(baseVp.width / baseVp.height);
+
+               const renderScale = Math.min(2, Math.max(1.25, (dims.pageW * (window.devicePixelRatio || 1)) / baseVp.width));
+               const bookEl = document.createElement('div');
+               bookEl.id = 'pdfFlipBookRoot';
+               stage.appendChild(bookEl);
+
+               for (let i = 1; i <= totalPages; i++) {
+                  if (loaderText) loaderText.textContent = 'Menyiapkan halaman ' + i + ' dari ' + totalPages + '...';
+                  const page = await pdfDoc.getPage(i);
+                  const vp = page.getViewport({ scale: renderScale });
+                  const pageDiv = document.createElement('div');
+                  pageDiv.className = 'pdf-book-page';
+                  if (i === 1 || i === totalPages) pageDiv.setAttribute('data-density', 'hard');
+
+                  const canvas = document.createElement('canvas');
+                  canvas.width = Math.floor(vp.width);
+                  canvas.height = Math.floor(vp.height);
+                  const ctx = canvas.getContext('2d', { alpha: false });
+                  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+                  pageDiv.appendChild(canvas);
+                  bookEl.appendChild(pageDiv);
+               }
+
+               mountPageFlip(bookEl, dims.pageW, dims.pageH, dims.isMobile);
+               loadedPdfUrl = url;
+               updatePageIndicator(0);
+               if (loader) loader.classList.add('is-hidden');
+            } catch (err) {
+               console.warn('PDF flipbook fallback ke iframe:', err);
+               showFallbackIframe(url);
+            }
+         }
+
+         window.openPdfBookModal = function () {
+            const modal = document.getElementById('pdfBookModal');
+            if (!modal) return;
+            const url = getActivePdfUrl();
+            const dlBtn = document.getElementById('pdfModalDownloadBtn');
+            if (dlBtn) dlBtn.setAttribute('href', url);
+
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+            if (window.lenis && typeof window.lenis.stop === 'function') window.lenis.stop();
+
+            requestAnimationFrame(function () {
+               if (!pageFlipInstance || loadedPdfUrl !== url) {
+                  initFlipbook(url, currentPageIndex);
+               }
+            });
+         };
+
+         window.addEventListener('resize', function () {
+            const modal = document.getElementById('pdfBookModal');
+            if (!modal || !modal.classList.contains('is-open') || !pageFlipInstance) return;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+               const url = getActivePdfUrl();
+               initFlipbook(url, currentPageIndex);
+            }, 220);
+         });
+
+         window.closePdfBookModal = function () {
+            const modal = document.getElementById('pdfBookModal');
+            if (!modal) return;
+            modal.classList.remove('is-open');
+            document.body.style.overflow = '';
+            if (window.lenis && typeof window.lenis.start === 'function') window.lenis.start();
+         };
+
+         window.pdfPrevPage = function () {
+            if (pageFlipInstance) pageFlipInstance.flipPrev();
+         };
+
+         window.pdfNextPage = function () {
+            if (pageFlipInstance) pageFlipInstance.flipNext();
+         };
+
+         document.addEventListener('keydown', function (e) {
+            const modal = document.getElementById('pdfBookModal');
+            if (!modal || !modal.classList.contains('is-open')) return;
+            if (e.key === 'Escape') {
+               closePdfBookModal();
+            } else if (e.key === 'ArrowLeft') {
+               e.preventDefault();
+               pdfPrevPage();
+            } else if (e.key === 'ArrowRight') {
+               e.preventDefault();
+               pdfNextPage();
+            }
          });
       })();
    </script>

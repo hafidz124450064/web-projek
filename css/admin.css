@@ -48,7 +48,7 @@ html.fs-large {
 }
 
 body {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   background: var(--bg);
   color: var(--tx);
   line-height: 1.65;
@@ -123,7 +123,7 @@ a {
   background: var(--bg3);
   color: var(--tx);
   font-size: 0.96rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   outline: none;
   transition: 0.2s;
 }

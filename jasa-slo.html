@@ -599,15 +599,6 @@
                <p style="font-size:.875rem;color:var(--tx3);line-height:1.65;max-width:300px">
                   <span data-i18n="foot_desc">Konsultan lingkungan hidup dan perizinan teknis berizin resmi untuk mendukung kepatuhan dan keberlanjutan bisnis Anda.</span>
                </p>
-               <form class="d-flex flex-wrap gap-2 mt-3" onsubmit="subscribeNewsletter(event)">
-                  <input class="nli" id="nlEmail" type="email" placeholder="email@perusahaan.co.id"
-                     style="min-width:0;flex:1 1 160px;max-width:230px" required>
-                  <button type="submit" class="bgrd btn px-3 py-2" style="font-size:.85rem;white-space:nowrap">
-                     <span data-i18n="foot_sub_btn">Langganan</span></button>
-               </form>
-               <div id="nlMsg" style="font-size:.76rem;color:#0b3b1e;font-weight:600;margin-top:6px;display:none">
-                  <span data-i18n="foot_sub_ok">Terima kasih! Anda terdaftar untuk info regulasi terbaru.</span>
-               </div>
             </div>
             <div class="col-6 col-md-2 fcol">
                <h5 data-i18n="foot_c1">Perusahaan</h5>
@@ -656,10 +647,10 @@
                <p id="siteCopyright" style="font-size:.8rem;color:var(--tx3);margin:0">&copy; 2026 AdiJasaKreasi. All rights reserved.</p>
             </div>
             <div class="col-md-4 d-flex justify-content-center justify-content-md-end gap-2">
-               <a href="#" class="sico" aria-label="X"><i class="fa-brands fa-twitter"></i></a>
-               <a href="#" class="sico" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+               <a href="mailto:info@adijasakreasi.co.id" class="sico" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+               <a href="#" class="sico" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                <a href="#" class="sico" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-               <a href="#" class="sico" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+               <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="sico" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
          </div>
       </div>
@@ -721,15 +712,6 @@
          document.getElementById('barIcon').style.display = mbOpen ? 'none' : 'inline';
          document.getElementById('xIcon').style.display = mbOpen ? 'inline' : 'none';
       });
-
-      function subscribeNewsletter(e) {
-         e.preventDefault();
-         const inp = document.getElementById('nlEmail');
-         const msg = document.getElementById('nlMsg');
-         if (inp && msg && inp.value.trim()) {
-            msg.style.display = 'block';
-            inp.value = '';
-         }
       }
 
       function applySiteConfig(cfgOverride) {

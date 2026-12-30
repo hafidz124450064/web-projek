@@ -682,7 +682,7 @@
             cpDesc: 'PT Adi Jasa Kreasi menghadirkan layanan penyusunan dokumen lingkungan, persetujuan teknis, dan perizinan operasional bersama tenaga ahli bersertifikat BNSP dan Kementerian LHK.',
             vision: 'Menjadi konsultan lingkungan hidup dan perizinan teknis yang terpercaya, profesional, dan solutif bagi perusahaan maupun instansi secara berkelanjutan.',
             mission: 'Menghadirkan kajian teknis yang akurat, proses pendampingan yang transparan, serta kepastian layanan hingga persetujuan dan izin resmi diterbitkan.',
-            pdfUrl: 'docs/Company-Profile-AdiJasaKreasi.pdf',
+            pdfUrl: 'dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf',
             brochureCover: 'img/about1.avif',
             brochureSub: 'Pelajari profil perusahaan, daftar layanan utama, serta portofolio mitra kami dalam satu dokumen PDF resmi yang siap dibagikan kepada tim Anda.',
             bnsp1: '37000 1321.01 00026295 2025',
@@ -696,12 +696,13 @@
             hours: 'Senin – Jumat, 08:30 – 17:00 WIB',
             mapUrl: 'https://www.google.com/maps?q=Jakarta,Indonesia&output=embed',
             services: [
-               { id: 's1', icon: 'fa-leaf', img: 'img/about1.avif', title: 'AMDAL / UKL-UPL / DELH', desc: 'Penyusunan dokumen kajian dan pengelolaan dampak lingkungan hidup sesuai PP No. 22 Tahun 2021.', tag: 'Persetujuan Lingkungan', active: true },
-               { id: 's2', icon: 'fa-certificate', img: 'img/off-img.jpg', title: 'SLO (Sertifikat Laik Operasi)', desc: 'Audit teknis, uji kinerja, dan pengurusan sertifikat laik operasi untuk IPAL, emisi, maupun instalasi listrik.', tag: 'Kelaikan Operasi', active: true },
-               { id: 's3', icon: 'fa-droplet', img: 'img/banner-img.jpg', title: 'PERTEK BMAL / IPAL', desc: 'Kajian persetujuan teknis pemenuhan baku mutu air limbah serta perencanaan desain unit IPAL.', tag: 'Air Limbah & IPAL', active: true },
-               { id: 's4', icon: 'fa-biohazard', img: 'img/about1.jpg', title: 'RINTEK TPS Limbah B3', desc: 'Penyusunan rincian teknis dan perencanaan standar bangunan penyimpanan sementara limbah B3.', tag: 'Pengelolaan LB3', active: true },
-               { id: 's5', icon: 'fa-bolt', img: 'img/hero-bg.jpg', title: 'SIPA & IO Listrik', desc: 'Pengurusan izin pengusahaan air tanah (SIPA) dan izin operasi pembangkit tenaga listrik mandiri.', tag: 'Izin Air & Listrik', active: true },
-               { id: 's6', icon: 'fa-chart-line', img: 'img/about2.jpg', title: 'Implementasi RKL-RPL', desc: 'Pemantauan lingkungan semesteran, sampling lab terakreditasi KAN, dan pelaporan ke sistem SIMPEL KLHK.', tag: 'Pelaporan Berkala', active: true }
+               { id: 's1', icon: 'fa-seedling', img: 'img/jasa-amdal.avif', link: 'jasa-amdal.html', title: 'AMDAL/UKL-UPL/DELH', desc: 'Membangun pondasi awal perizinan lingkungan bagi infrastruktur yang sedang dibangun/selesai dibangun', tag: 'Jasa', active: true },
+               { id: 's2', icon: 'fa-biohazard', img: 'img/jasa-rintek.avif', link: 'jasa-rintek.html', title: 'RINTEK', desc: 'Menganalisis dan merancang Teknis TPS Limbah B3 untuk memastikan Penyimpanan Limbah B3 terkendali.', tag: 'Jasa', active: true },
+               { id: 's3', icon: 'fa-droplet', img: 'img/jasa-pertek.avif', link: 'jasa-pertek-bmal.html', title: 'PERTEK BMAL/IPAL', desc: 'Menganalisis IPAL secara teknis untuk memastikan Baku Mutu Air Limbah terkendali.', tag: 'Jasa', active: true },
+               { id: 's4', icon: 'fa-chart-line', img: 'img/jasa-rkl.avif', link: 'jasa-implementasi-rkl-rpl.html', title: 'IMPLEMENTASI RKL-RPL', desc: 'Memastikan kondisi lingkungan di dalam dan sekitar infrastruktur perusahaan tiap semester.', tag: 'Jasa', active: true },
+               { id: 's5', icon: 'fa-faucet-drip', img: 'img/jasa-sipa.avif', link: 'jasa-sipa.html', title: 'SIPA', desc: 'Memastikan Penggunaan Air Tanah pada infrastruktur perusahaan memberikan dampak baik bagi lingkungan.', tag: 'Jasa', active: true },
+               { id: 's6', icon: 'fa-solar-panel', img: 'img/jasa-io-listrik.avif', link: 'jasa-io-listrik.html', title: 'IO LISTRIK', desc: 'Melakukan pengecekan kelistrikan mandiri (Genset) pada infrastruktur perusahaan untuk memberikan rasa aman dalam mengoperasikannya.', tag: 'Jasa', active: true },
+               { id: 's7', icon: 'fa-certificate', img: 'img/jasa-slo.avif', link: 'jasa-slo.html', title: 'SLO', desc: 'Memastikan sistem dalam infrastruktur perusahaan layak untuk dioperasikan.', tag: 'Jasa', active: true }
             ],
             clients: [
                { id: 'cl1', name: 'Kejaksaan Agung', logo: 'img/clients/logo-kejagung.avif', active: true },
@@ -774,6 +775,7 @@
                let dirty = false;
                if (s.brand === 'Incididunt') { s.brand = 'AdiJasaKreasi'; dirty = true; }
                if (!s.logo || s.logo === 'img/company-logo.svg') { s.logo = 'img/logo.avif'; dirty = true; }
+               if (!s.pdfUrl || s.pdfUrl === 'docs/Company-Profile-AdiJasaKreasi.pdf') { s.pdfUrl = 'dokumen/Lengkap%20(Edisi%202026)%20Profil%20Perusahaan%20PT%20Adi%20Jasa%20Kreasi.pdf'; dirty = true; }
                if (dirty) writeStore(KEYS.site, s);
             }
             if (!localStorage.getItem(KEYS.consults)) writeStore(KEYS.consults, DEFAULT_CONSULTS);
@@ -1313,8 +1315,9 @@
                   </div>
                   <div class="row g-2 align-items-center">
                      <div class="col-md-5"><input class="adm-inp py-2" value="${esc(s.title)}" placeholder="Title" oninput="editingSiteConfig.services[${idx}].title = this.value"></div>
-                     <div class="col-md-4"><input class="adm-inp py-2" value="${esc(s.tag)}" placeholder="Badge tag" oninput="editingSiteConfig.services[${idx}].tag = this.value"></div>
-                     <div class="col-md-3"><input class="adm-inp py-2" value="${esc(s.icon)}" placeholder="fa-code" oninput="editingSiteConfig.services[${idx}].icon = this.value"></div>
+                     <div class="col-md-3"><input class="adm-inp py-2" value="${esc(s.tag)}" placeholder="Badge tag" oninput="editingSiteConfig.services[${idx}].tag = this.value"></div>
+                     <div class="col-md-2"><input class="adm-inp py-2" value="${esc(s.icon)}" placeholder="fa-code" oninput="editingSiteConfig.services[${idx}].icon = this.value"></div>
+                     <div class="col-md-2"><input class="adm-inp py-2" value="${esc(s.link || '')}" placeholder="jasa-amdal.html" title="Link halaman tujuan" oninput="editingSiteConfig.services[${idx}].link = this.value"></div>
                      <div class="col-md-8"><input class="adm-inp py-2" id="srvImgUrl${idx}" value="${esc(imgVal)}" placeholder="img/about1.avif or URL" oninput="editingSiteConfig.services[${idx}].img = this.value; document.getElementById('srvImgPrev${idx}').src = this.value || 'img/about1.avif'"></div>
                      <div class="col-md-4 d-flex align-items-center gap-2">
                         <img id="srvImgPrev${idx}" src="${esc(imgVal)}" alt="Preview" style="width:52px;height:36px;object-fit:cover;border-radius:8px;border:1px solid var(--bd)">

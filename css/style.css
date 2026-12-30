@@ -14,6 +14,8 @@
   --on-grad: #06180d;
   --nav: 72px;
   --dsb: 240px;
+  --bs-font-sans-serif: "Arial", sans-serif;
+  --bs-body-font-family: "Arial", sans-serif;
 }
 .lm {
   --bg: #f3fbf3;
@@ -71,6 +73,19 @@ html.lm body {
 a {
   text-decoration: none;
   color: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+input,
+button,
+select,
+textarea {
+  font-family: "Arial", sans-serif;
 }
 .gt {
   background: var(--grad);
@@ -394,7 +409,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
   color: var(--tx2);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -546,7 +561,7 @@ a {
   background: transparent;
   border: none;
   width: 100%;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   text-align: left;
   transition: 0.2s;
 }
@@ -714,7 +729,7 @@ a {
   background: transparent;
   border: none;
   width: 100%;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   text-align: left;
   transition: 0.2s;
 }
@@ -1036,7 +1051,7 @@ a {
 .acco .accordion-button {
   background: var(--sf);
   color: var(--tx);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   font-weight: 600;
   font-size: 0.94rem;
   box-shadow: none;
@@ -1131,7 +1146,7 @@ a {
   background: var(--sf);
   color: var(--tx);
   font-size: 0.83rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   outline: none;
   flex: 1;
 }
@@ -1168,7 +1183,7 @@ a {
   padding: 20px 24px;
 }
 .offcanvas-title {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   font-weight: 700;
   color: var(--tx);
 }
@@ -1188,7 +1203,7 @@ a {
   background: rgba(255, 255, 255, 0.04);
   color: var(--tx);
   font-size: 1rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   outline: none;
   transition: 0.2s;
   margin-bottom: 14px;
@@ -1227,7 +1242,7 @@ a {
   border: 1px solid var(--bd2);
   background: var(--sf);
   color: var(--tx2);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
   transition: 0.2s;
@@ -1253,7 +1268,7 @@ a {
   border-radius: 9px;
   font-size: 0.88rem;
   font-weight: 600;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   cursor: pointer;
   transition: 0.2s;
   background: transparent;
@@ -1320,7 +1335,7 @@ a {
   background: var(--sf);
   color: var(--tx);
   font-size: 0.85rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   outline: none;
 }
 .db-top-search input:focus {
@@ -1413,7 +1428,7 @@ a {
   border: none;
   width: 100%;
   background: transparent;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   text-align: left;
   transition: 0.2s;
   position: relative;
@@ -1636,7 +1651,7 @@ a {
   background: var(--bg3);
   color: var(--tx);
   font-size: 0.875rem;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   outline: none;
   resize: none;
   max-height: 100px;
@@ -1894,7 +1909,7 @@ a {
   border: none;
   background: transparent;
   width: calc(100% - 16px);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Arial", sans-serif;
   text-align: left;
 }
 .profile-menu-item i {
